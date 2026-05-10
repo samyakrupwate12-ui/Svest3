@@ -823,112 +823,6 @@ const questions: Question[] = [
 
 ];
 
-export const testSeries: TestSeries[] = [
-  {
-    id: "nism-ra",
-    name: "NISM Series XV: Research Analyst",
-    description: "Covers fundamental analysis, technical analysis, valuation, research report preparation, and SEBI regulations for research analysts.",
-    totalQuestions: 100,
-    duration: 120,
-    passingPercentage: 60,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-   questions: questions
-  },
-  {
-    id: "nism-mfd",
-    name: "NISM Series V-A: Mutual Fund Distributor",
-    description: "Covers mutual fund basics, NAV, scheme types, regulations, investor services, and tax aspects of mutual fund investments.",
-    totalQuestions: 100,
-    duration: 120,
-    passingPercentage: 50,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-    questions: [...questions].sort(() => Math.random() - 0.5)
-  },
-  {
-    id: "nism-ed",
-    name: "NISM Series VIII: Equity Derivatives",
-    description: "Covers futures, options, risk management, hedging strategies, and derivatives market regulations.",
-    totalQuestions: 100,
-    duration: 120,
-    passingPercentage: 60,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-    questions: [...questions].sort(() => Math.random() - 0.5)
-  },
-  {
-    id: "nism-ia",
-    name: "NISM Series X-A: Investment Adviser",
-    description: "Covers investment advisory, financial planning, securities analysis, and SEBI Investment Adviser regulations.",
-    totalQuestions: 100,
-    duration: 120,
-    passingPercentage: 60,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-    questions: [...questions].sort(() => Math.random() - 0.5)
-  },
-
-];
-  {
-    id: "nism-ra-mock2",
-    name: "NISM RA: Mock Test 2",
-    description: "NISM Series XV Research Analyst practice set with 61 questions covering regulations, valuation, financial analysis and more.",
-    totalQuestions: 61,
-    duration: 120,
-    passingPercentage: 60,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-    questions: mock2Questions
-  },
-  {
-    id: "nism-ra-mock3",
-    name: "NISM RA: Mock Test 3",
-    description: "NISM Series XV Research Analyst practice set with 92 questions covering all exam topics.",
-    totalQuestions: 92,
-    duration: 120,
-    passingPercentage: 60,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-    questions: mock3Questions
-  },
-  {
-    id: "nism-ra-mock4",
-    name: "NISM RA: Mock Test 4",
-    description: "NISM Series XV Research Analyst practice set with 86 questions covering all exam topics.",
-    totalQuestions: 86,
-    duration: 120,
-    passingPercentage: 60,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-    questions: mock4Questions
-  },
-  {
-    id: "nism-ra-mock5",
-    name: "NISM RA: Mock Test 5",
-    description: "NISM Series XV Research Analyst practice set with 88 questions covering all exam topics.",
-    totalQuestions: 88,
-    duration: 120,
-    passingPercentage: 60,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-    questions: mock5Questions
-  },
-  {
-    id: "nism-ra-mock6",
-    name: "NISM RA: Mock Test 6",
-    description: "NISM Series XV Research Analyst practice set with 91 questions covering all exam topics.",
-    totalQuestions: 91,
-    duration: 120,
-    passingPercentage: 60,
-    marksPerQuestion: 1,
-    negativeMarking: 0.25,
-    questions: mock6Questions
-  },
-];
-
-
-
 const mock2Questions: Question[] = [
   {
     id: 1001,
@@ -4285,5 +4179,107 @@ const mock6Questions: Question[] = [
     correct: "C",
     explanation: "The correct answer is C. Data collection and its analysis",
     topic: "NISM RA Practice"
+  }
+];
+
+export const testSeries: TestSeries[] = [
+  {
+    id: "nism-ra",
+    name: "NISM Series XV: Research Analyst",
+    description: "Covers fundamental analysis, technical analysis, valuation, research report preparation, and SEBI regulations for research analysts.",
+    totalQuestions: questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: questions
+  },
+  {
+    id: "nism-ra-mock2",
+    name: "NISM RA: Mock Test 2",
+    description: "NISM Series XV Research Analyst practice set covering regulations, valuation, financial analysis and more.",
+    totalQuestions: mock2Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock2Questions
+  },
+  {
+    id: "nism-ra-mock3",
+    name: "NISM RA: Mock Test 3",
+    description: "NISM Series XV Research Analyst practice set covering all exam topics.",
+    totalQuestions: mock3Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock3Questions
+  },
+  {
+    id: "nism-ra-mock4",
+    name: "NISM RA: Mock Test 4",
+    description: "NISM Series XV Research Analyst practice set covering all exam topics.",
+    totalQuestions: mock4Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock4Questions
+  },
+  {
+    id: "nism-ra-mock5",
+    name: "NISM RA: Mock Test 5",
+    description: "NISM Series XV Research Analyst practice set covering all exam topics.",
+    totalQuestions: mock5Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock5Questions
+  },
+  {
+    id: "nism-ra-mock6",
+    name: "NISM RA: Mock Test 6",
+    description: "NISM Series XV Research Analyst practice set covering all exam topics.",
+    totalQuestions: mock6Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock6Questions
+  },
+  {
+    id: "nism-mfd",
+    name: "NISM Series V-A: Mutual Fund Distributor",
+    description: "Covers mutual fund basics, NAV, scheme types, regulations, investor services, and tax aspects of mutual fund investments.",
+    totalQuestions: questions.length,
+    duration: 120,
+    passingPercentage: 50,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: [...questions].sort(() => Math.random() - 0.5)
+  },
+  {
+    id: "nism-ed",
+    name: "NISM Series VIII: Equity Derivatives",
+    description: "Covers futures, options, risk management, hedging strategies, and derivatives market regulations.",
+    totalQuestions: questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: [...questions].sort(() => Math.random() - 0.5)
+  },
+  {
+    id: "nism-ia",
+    name: "NISM Series X-A: Investment Adviser",
+    description: "Covers investment advisory, financial planning, securities analysis, and SEBI Investment Adviser regulations.",
+    totalQuestions: questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: [...questions].sort(() => Math.random() - 0.5)
   }
 ];
