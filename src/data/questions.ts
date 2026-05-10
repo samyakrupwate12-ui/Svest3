@@ -867,9 +867,9 @@ export const testSeries: TestSeries[] = [
     marksPerQuestion: 1,
     negativeMarking: 0.25,
     questions: [...questions].sort(() => Math.random() - 0.5)
-  }
+  },
 
-// ===== NEW TEST SERIES ENTRIES (add these inside testSeries array) =====
+];
   {
     id: "nism-ra-mock2",
     name: "NISM RA: Mock Test 2",
@@ -927,7 +927,7 @@ export const testSeries: TestSeries[] = [
   },
 ];
 
-// ===== MOCK 2 QUESTIONS =====
+
 
 const mock2Questions: Question[] = [
   {
