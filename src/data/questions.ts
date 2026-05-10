@@ -833,7 +833,7 @@ export const testSeries: TestSeries[] = [
     passingPercentage: 60,
     marksPerQuestion: 1,
     negativeMarking: 0.25,
-    questions
+   questions: questions
   },
   {
     id: "nism-mfd",
