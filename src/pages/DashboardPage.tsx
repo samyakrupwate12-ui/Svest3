@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { supabase } from '../lib/supabase';
 import { testSeries } from '../data/questions';
 import { TrendingUp, LogOut, Clock, BookOpen, Award, ChevronRight, ChartBar as BarChart2, CircleCheck as CheckCircle, Circle as XCircle, Target, User } from 'lucide-react';
 
@@ -29,31 +28,20 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!user) return;
-    Promise.all([fetchAttempts(), fetchProfile()]);
-  }, [user]);
 
-  const fetchProfile = async () => {
-    if (!user) return;
-    const { data } = await supabase
-      .from('profiles')
-      .select('full_name')
-      .eq('id', user.id)
-      .maybeSingle();
-    if (data) setProfileName(data.full_name);
-  };
+    setProfileName(user.fullName || user.email || 'Aspirant');
 
-  const fetchAttempts = async () => {
-    if (!user) return;
-    const { data } = await supabase
-      .from('test_attempts')
-      .select('*')
-      .eq('user_id', user.id)
-      .not('submitted_at', 'is', null)
-      .order('submitted_at', { ascending: false })
-      .limit(10);
-    setAttempts(data || []);
+    const savedAttempts = localStorage.getItem('svest_attempts');
+
+    try {
+      if (savedAttempts) setAttempts(JSON.parse(savedAttempts));
+      else setAttempts([]);
+    } catch {
+      setAttempts([]);
+    }
+
     setLoading(false);
-  };
+  }, [user]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -62,9 +50,7 @@ export default function DashboardPage() {
 
   const bestScore = attempts.length > 0 ? Math.max(...attempts.map(a => a.percentage)) : 0;
   const totalAttempts = attempts.length;
-  const avgScore = attempts.length > 0
-    ? (attempts.reduce((sum, a) => sum + a.percentage, 0) / attempts.length)
-    : 0;
+  const avgScore = attempts.length > 0 ? attempts.reduce((sum, a) => sum + a.percentage, 0) / attempts.length : 0;
 
   const formatTime = (seconds: number) => {
     const h = Math.floor(seconds / 3600);
@@ -75,7 +61,6 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-gray-950 text-white">
-      {/* Navbar */}
       <nav className="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -84,6 +69,7 @@ export default function DashboardPage() {
             </div>
             <span className="font-bold text-white text-lg">SVEST</span>
           </div>
+
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-2 text-gray-400 text-sm">
               <User size={14} />
@@ -101,7 +87,6 @@ export default function DashboardPage() {
       </nav>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        {/* Header */}
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white mb-1">
             Welcome back, {profileName ? profileName.split(' ')[0] : 'Aspirant'}
@@ -109,7 +94,6 @@ export default function DashboardPage() {
           <p className="text-gray-400">Track your preparation and attempt mock tests</p>
         </div>
 
-        {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
           {[
             { label: 'Tests Attempted', value: totalAttempts, icon: BookOpen, color: 'text-blue-400', bg: 'bg-blue-950' },
@@ -128,22 +112,19 @@ export default function DashboardPage() {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Available Tests */}
           <div className="lg:col-span-2">
             <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
               <BookOpen size={18} className="text-blue-400" />
               Available Mock Tests
             </h2>
+
             <div className="space-y-3">
               {testSeries.map((series) => {
-                const attempts_for = attempts.filter(a => a.test_id === series.id);
-                const best = attempts_for.length > 0 ? Math.max(...attempts_for.map(a => a.percentage)) : null;
+                const attemptsFor = attempts.filter(a => a.test_id === series.id);
+                const best = attemptsFor.length > 0 ? Math.max(...attemptsFor.map(a => a.percentage)) : null;
 
                 return (
-                  <div
-                    key={series.id}
-                    className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700 transition-all group"
-                  >
+                  <div key={series.id} className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700 transition-all group">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -156,7 +137,9 @@ export default function DashboardPage() {
                             </span>
                           )}
                         </div>
+
                         <p className="text-gray-500 text-xs mb-4 leading-relaxed">{series.description}</p>
+
                         <div className="flex flex-wrap gap-4 text-xs text-gray-400">
                           <span className="flex items-center gap-1"><Clock size={12} />{series.duration} mins</span>
                           <span className="flex items-center gap-1"><BookOpen size={12} />{series.totalQuestions} questions</span>
@@ -164,6 +147,7 @@ export default function DashboardPage() {
                           <span className="flex items-center gap-1"><XCircle size={12} />-{series.negativeMarking * 100}% penalty</span>
                         </div>
                       </div>
+
                       <button
                         onClick={() => navigate(`/exam/${series.id}`)}
                         className="flex-shrink-0 flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors"
@@ -178,20 +162,15 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Recent History */}
           <div>
             <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
               <BarChart2 size={18} className="text-blue-400" />
               Recent Attempts
             </h2>
+
             {loading ? (
-              <div className="space-y-3">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="bg-gray-900 border border-gray-800 rounded-xl p-4 animate-pulse">
-                    <div className="h-3 bg-gray-700 rounded w-3/4 mb-2" />
-                    <div className="h-3 bg-gray-700 rounded w-1/2" />
-                  </div>
-                ))}
+              <div className="bg-gray-900 border border-gray-800 rounded-xl p-8 text-center">
+                <p className="text-gray-500 text-sm">Loading...</p>
               </div>
             ) : attempts.length === 0 ? (
               <div className="bg-gray-900 border border-gray-800 rounded-xl p-8 text-center">
@@ -219,6 +198,7 @@ export default function DashboardPage() {
                         </span>
                       )}
                     </div>
+
                     <div className="flex items-center justify-between">
                       <span className={`text-xl font-bold ${attempt.passed ? 'text-green-400' : 'text-red-400'}`}>
                         {attempt.percentage.toFixed(1)}%
@@ -228,6 +208,7 @@ export default function DashboardPage() {
                         {formatTime(attempt.time_taken_seconds)}
                       </span>
                     </div>
+
                     <div className="mt-2 w-full bg-gray-800 rounded-full h-1.5">
                       <div
                         className={`h-1.5 rounded-full ${attempt.passed ? 'bg-green-500' : 'bg-red-500'}`}

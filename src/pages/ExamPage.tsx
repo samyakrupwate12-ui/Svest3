@@ -1,7 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
-import { supabase } from '../lib/supabase';
 import { testSeries } from '../data/questions';
 import { Flag, ChevronLeft, ChevronRight, Clock, Send, TriangleAlert as AlertTriangle, X, Menu } from 'lucide-react';
 
@@ -15,7 +13,6 @@ interface ExamState {
 
 export default function ExamPage() {
   const { testId } = useParams<{ testId: string }>();
-  const { user } = useAuth();
   const navigate = useNavigate();
 
   const series = testSeries.find(s => s.id === testId);
@@ -38,7 +35,6 @@ export default function ExamPage() {
   const currentIndex = questions.findIndex(q => q.id === state.currentQuestion);
 
   useEffect(() => {
-    // Mark first question as not-answered when visited
     setState(prev => ({
       ...prev,
       statuses: {
@@ -68,7 +64,6 @@ export default function ExamPage() {
   };
 
   const goToQuestion = (id: number) => {
-    // Mark current as visited if not-visited
     setState(prev => {
       const current = prev.statuses[id];
       return {
@@ -155,8 +150,10 @@ export default function ExamPage() {
     const percentage = (score / maxScore) * 100;
     const passed = percentage >= (series?.passingPercentage || 60);
 
-    const { data, error } = await supabase.from('test_attempts').insert({
-      user_id: user!.id,
+    const attemptId = Date.now().toString();
+
+    const result = {
+      id: attemptId,
       test_id: testId!,
       test_name: series?.name || '',
       submitted_at: new Date().toISOString(),
@@ -171,12 +168,16 @@ export default function ExamPage() {
       passed,
       time_taken_seconds: timeTaken,
       answers: state.answers
-    }).select().single();
+    };
 
-    if (!error && data) {
-      navigate(`/results/${data.id}`);
-    }
-  }, [submitting, state, questions, series, testId, user, navigate]);
+    localStorage.setItem('svest_result', JSON.stringify(result));
+
+    const savedAttempts = localStorage.getItem('svest_attempts');
+    const attempts = savedAttempts ? JSON.parse(savedAttempts) : [];
+    localStorage.setItem('svest_attempts', JSON.stringify([result, ...attempts]));
+
+    navigate(`/results/${attemptId}`);
+  }, [submitting, state, questions, series, testId, navigate]);
 
   const statusCounts = {
     answered: Object.values(state.statuses).filter(s => s === 'answered').length,
@@ -203,13 +204,9 @@ export default function ExamPage() {
 
   return (
     <div className="min-h-screen bg-gray-950 text-white flex flex-col">
-      {/* Header */}
       <header className="bg-gray-900 border-b border-gray-800 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-3 min-w-0">
-          <button
-            onClick={() => setShowNav(true)}
-            className="lg:hidden p-1.5 rounded-lg hover:bg-gray-800 text-gray-400"
-          >
+          <button onClick={() => setShowNav(true)} className="lg:hidden p-1.5 rounded-lg hover:bg-gray-800 text-gray-400">
             <Menu size={18} />
           </button>
           <div className="min-w-0">
@@ -223,10 +220,7 @@ export default function ExamPage() {
             <Clock size={15} />
             <span className="text-sm">{formatTime(timeLeft)}</span>
           </div>
-          <button
-            onClick={() => setShowSubmitModal(true)}
-            className="flex items-center gap-1.5 bg-green-700 hover:bg-green-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors"
-          >
+          <button onClick={() => setShowSubmitModal(true)} className="flex items-center gap-1.5 bg-green-700 hover:bg-green-600 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
             <Send size={13} />
             <span className="hidden sm:inline">Submit</span>
           </button>
@@ -234,10 +228,8 @@ export default function ExamPage() {
       </header>
 
       <div className="flex flex-1 overflow-hidden">
-        {/* Question Panel */}
         <main className="flex-1 overflow-y-auto p-4 lg:p-6">
           <div className="max-w-3xl mx-auto">
-            {/* Topic badge */}
             <div className="flex items-center gap-2 mb-4">
               <span className="text-xs bg-blue-950 text-blue-300 px-2.5 py-1 rounded-full border border-blue-800">
                 {currentQ.topic}
@@ -247,7 +239,6 @@ export default function ExamPage() {
               </span>
             </div>
 
-            {/* Question */}
             <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 mb-5">
               <div className="flex gap-3">
                 <span className="text-blue-400 font-bold text-sm flex-shrink-0">Q{currentIndex + 1}.</span>
@@ -255,7 +246,6 @@ export default function ExamPage() {
               </div>
             </div>
 
-            {/* Options */}
             <div className="space-y-3 mb-6">
               {currentQ.options.map((option) => {
                 const isSelected = state.answers[currentQ.id] === option.id;
@@ -280,38 +270,23 @@ export default function ExamPage() {
               })}
             </div>
 
-            {/* Action buttons */}
             <div className="flex flex-wrap gap-3">
-              <button
-                onClick={markForReview}
-                className="flex items-center gap-2 bg-violet-900 hover:bg-violet-800 border border-violet-700 text-violet-200 text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
-              >
+              <button onClick={markForReview} className="flex items-center gap-2 bg-violet-900 hover:bg-violet-800 border border-violet-700 text-violet-200 text-sm font-medium px-4 py-2.5 rounded-lg transition-colors">
                 <Flag size={14} />
                 Mark for Review
               </button>
 
               {state.answers[currentQ.id] && (
-                <button
-                  onClick={clearAnswer}
-                  className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-400 text-sm px-4 py-2.5 rounded-lg transition-colors"
-                >
+                <button onClick={clearAnswer} className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-400 text-sm px-4 py-2.5 rounded-lg transition-colors">
                   Clear Response
                 </button>
               )}
 
               <div className="flex items-center gap-2 ml-auto">
-                <button
-                  onClick={() => currentIndex > 0 && goToQuestion(questions[currentIndex - 1].id)}
-                  disabled={currentIndex === 0}
-                  className="flex items-center gap-1.5 bg-gray-800 hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed border border-gray-700 text-gray-300 text-sm px-4 py-2.5 rounded-lg transition-colors"
-                >
+                <button onClick={() => currentIndex > 0 && goToQuestion(questions[currentIndex - 1].id)} disabled={currentIndex === 0} className="flex items-center gap-1.5 bg-gray-800 hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed border border-gray-700 text-gray-300 text-sm px-4 py-2.5 rounded-lg transition-colors">
                   <ChevronLeft size={15} /> Prev
                 </button>
-                <button
-                  onClick={saveAndNext}
-                  disabled={currentIndex === questions.length - 1}
-                  className="flex items-center gap-1.5 bg-blue-700 hover:bg-blue-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors"
-                >
+                <button onClick={saveAndNext} disabled={currentIndex === questions.length - 1} className="flex items-center gap-1.5 bg-blue-700 hover:bg-blue-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
                   Save & Next <ChevronRight size={15} />
                 </button>
               </div>
@@ -319,43 +294,21 @@ export default function ExamPage() {
           </div>
         </main>
 
-        {/* Desktop Navigation Panel */}
         <aside className="hidden lg:flex w-72 bg-gray-900 border-l border-gray-800 flex-col">
           <div className="p-4 border-b border-gray-800">
             <h3 className="text-white font-semibold text-sm mb-3">Question Palette</h3>
-            <div className="grid grid-cols-2 gap-y-1.5 gap-x-2 text-xs text-gray-400">
-              {[
-                { color: 'bg-green-600', label: 'Answered', count: statusCounts.answered },
-                { color: 'bg-red-700', label: 'Not Answered', count: statusCounts.notAnswered },
-                { color: 'bg-violet-700', label: 'Marked Review', count: statusCounts.markedReview },
-                { color: 'bg-gray-700', label: 'Not Visited', count: statusCounts.notVisited },
-              ].map(item => (
-                <div key={item.label} className="flex items-center gap-1.5">
-                  <div className={`w-3 h-3 rounded-sm ${item.color}`} />
-                  <span className="leading-tight">{item.label} ({item.count})</span>
-                </div>
-              ))}
-            </div>
           </div>
           <div className="flex-1 overflow-y-auto p-4">
             <div className="grid grid-cols-5 gap-1.5">
               {questions.map((q, idx) => (
-                <button
-                  key={q.id}
-                  onClick={() => goToQuestion(q.id)}
-                  className={getStatusStyle(state.statuses[q.id], q.id === state.currentQuestion)}
-                  title={`Question ${idx + 1}`}
-                >
+                <button key={q.id} onClick={() => goToQuestion(q.id)} className={getStatusStyle(state.statuses[q.id], q.id === state.currentQuestion)}>
                   {idx + 1}
                 </button>
               ))}
             </div>
           </div>
           <div className="p-4 border-t border-gray-800">
-            <button
-              onClick={() => setShowSubmitModal(true)}
-              className="w-full flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition-colors text-sm"
-            >
+            <button onClick={() => setShowSubmitModal(true)} className="w-full flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition-colors text-sm">
               <Send size={15} />
               Submit Test
             </button>
@@ -363,7 +316,6 @@ export default function ExamPage() {
         </aside>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {showNav && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowNav(false)} />
@@ -374,39 +326,17 @@ export default function ExamPage() {
                 <X size={18} />
               </button>
             </div>
-            <div className="p-4 border-b border-gray-800">
-              <div className="grid grid-cols-2 gap-y-1.5 gap-x-2 text-xs text-gray-400">
-                {[
-                  { color: 'bg-green-600', label: 'Answered', count: statusCounts.answered },
-                  { color: 'bg-red-700', label: 'Not Answered', count: statusCounts.notAnswered },
-                  { color: 'bg-violet-700', label: 'Marked Review', count: statusCounts.markedReview },
-                  { color: 'bg-gray-700', label: 'Not Visited', count: statusCounts.notVisited },
-                ].map(item => (
-                  <div key={item.label} className="flex items-center gap-1.5">
-                    <div className={`w-3 h-3 rounded-sm ${item.color}`} />
-                    <span className="leading-tight">{item.label} ({item.count})</span>
-                  </div>
-                ))}
-              </div>
-            </div>
             <div className="flex-1 overflow-y-auto p-4">
               <div className="grid grid-cols-5 gap-1.5">
                 {questions.map((q, idx) => (
-                  <button
-                    key={q.id}
-                    onClick={() => goToQuestion(q.id)}
-                    className={getStatusStyle(state.statuses[q.id], q.id === state.currentQuestion)}
-                  >
+                  <button key={q.id} onClick={() => goToQuestion(q.id)} className={getStatusStyle(state.statuses[q.id], q.id === state.currentQuestion)}>
                     {idx + 1}
                   </button>
                 ))}
               </div>
             </div>
             <div className="p-4 border-t border-gray-800">
-              <button
-                onClick={() => { setShowNav(false); setShowSubmitModal(true); }}
-                className="w-full flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition-colors text-sm"
-              >
+              <button onClick={() => { setShowNav(false); setShowSubmitModal(true); }} className="w-full flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition-colors text-sm">
                 <Send size={15} />
                 Submit Test
               </button>
@@ -415,7 +345,6 @@ export default function ExamPage() {
         </div>
       )}
 
-      {/* Submit Confirmation Modal */}
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70" onClick={() => setShowSubmitModal(false)} />
@@ -426,35 +355,13 @@ export default function ExamPage() {
             <h3 className="text-white font-bold text-lg text-center mb-2">Submit Test?</h3>
             <p className="text-gray-400 text-sm text-center mb-5">
               You have answered <strong className="text-white">{statusCounts.answered}</strong> of{' '}
-              <strong className="text-white">{questions.length}</strong> questions.{' '}
-              <strong className="text-white">{statusCounts.notAnswered + statusCounts.notVisited}</strong> questions unattempted.
+              <strong className="text-white">{questions.length}</strong> questions.
             </p>
-            <div className="grid grid-cols-3 gap-2 text-center text-xs mb-6">
-              <div className="bg-green-950 rounded-lg p-2">
-                <div className="text-green-400 font-bold text-lg">{statusCounts.answered}</div>
-                <div className="text-green-600">Answered</div>
-              </div>
-              <div className="bg-red-950 rounded-lg p-2">
-                <div className="text-red-400 font-bold text-lg">{statusCounts.notAnswered}</div>
-                <div className="text-red-600">Unattempted</div>
-              </div>
-              <div className="bg-violet-950 rounded-lg p-2">
-                <div className="text-violet-400 font-bold text-lg">{statusCounts.markedReview}</div>
-                <div className="text-violet-600">Marked</div>
-              </div>
-            </div>
             <div className="flex gap-3">
-              <button
-                onClick={() => setShowSubmitModal(false)}
-                className="flex-1 py-2.5 rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 text-sm transition-colors"
-              >
+              <button onClick={() => setShowSubmitModal(false)} className="flex-1 py-2.5 rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 text-sm transition-colors">
                 Cancel
               </button>
-              <button
-                onClick={handleSubmit}
-                disabled={submitting}
-                className="flex-1 py-2.5 rounded-lg bg-green-700 hover:bg-green-600 disabled:opacity-60 text-white font-semibold text-sm transition-colors"
-              >
+              <button onClick={handleSubmit} disabled={submitting} className="flex-1 py-2.5 rounded-lg bg-green-700 hover:bg-green-600 disabled:opacity-60 text-white font-semibold text-sm transition-colors">
                 {submitting ? 'Submitting...' : 'Submit Now'}
               </button>
             </div>

@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
 import { testSeries } from '../data/questions';
 import { CircleCheck as CheckCircle, Circle as XCircle, CircleMinus as MinusCircle, TrendingUp, Trophy, Clock, ChartBar as BarChart2, ChevronDown, ChevronUp, Hop as Home, RotateCcw, BookOpen } from 'lucide-react';
 
@@ -34,15 +33,15 @@ export default function ResultsPage() {
     fetchResult();
   }, [attemptId]);
 
-  const fetchResult = async () => {
-    const { data } = await supabase
-      .from('test_attempts')
-      .select('*')
-      .eq('id', attemptId)
-      .maybeSingle();
-    setResult(data);
-    setLoading(false);
-  };
+const fetchResult = async () => {
+  const savedResult = localStorage.getItem('svest_result');
+
+  if (savedResult) {
+    setResult(JSON.parse(savedResult));
+  }
+
+  setLoading(false);
+};
 
   if (loading) {
     return (
