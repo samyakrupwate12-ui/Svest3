@@ -18,7 +18,15 @@ export default function HomePage() {
             <span className="font-bold text-white text-lg tracking-tight">SVEST</span>
           </div>
           <div className="flex items-center gap-3">
-            {user ? (
+
+  <button
+    onClick={() => navigate('/about')}
+    className="text-gray-400 hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+  >
+    About
+  </button>
+
+  {user ? (
               <button
                 onClick={() => navigate('/dashboard')}
                 className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"

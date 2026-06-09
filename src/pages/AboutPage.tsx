@@ -1,0 +1,90 @@
+import { Link } from 'react-router-dom';
+
+export default function AboutPage() {
+  return (
+    <div className="min-h-screen bg-gray-950 text-white px-6 py-10">
+      <div className="max-w-5xl mx-auto">
+
+        <div className="mb-10">
+          <Link to="/" className="text-blue-400 hover:text-blue-300">
+            ← Back to Home
+          </Link>
+        </div>
+
+        <section className="text-center mb-14">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">About SVEST</h1>
+          <p className="text-gray-300 text-lg max-w-3xl mx-auto">
+            SVEST is a modern exam preparation platform designed to help students and professionals prepare for certification exams through realistic mock tests and performance-based learning.
+          </p>
+        </section>
+
+        <section className="bg-gray-900 rounded-2xl p-8 mb-10 border border-gray-800">
+          <h2 className="text-2xl font-bold mb-4">Our Story</h2>
+          <p className="text-gray-300 leading-relaxed">
+            SVEST was created with a simple idea: many certification aspirants have access to study material but lack a realistic platform to test their knowledge under exam conditions.
+            Our platform helps users improve speed, accuracy, confidence, and exam readiness for exams like NISM, IRDAI, Mutual Fund Distributor, and other finance-related certifications.
+          </p>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-2xl font-bold mb-6 text-center">Meet Our Team</h2>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+              <h3 className="text-xl font-bold">Samyak Rupwate</h3>
+              <p className="text-blue-400 mb-3">Founder & Product Lead</p>
+              <p className="text-gray-300">
+                Samyak founded SVEST with a vision to transform certification exam preparation through technology-driven learning solutions.
+              </p>
+            </div>
+
+            <div className="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+              <h3 className="text-xl font-bold">Vedika Rupwate</h3>
+              <p className="text-blue-400 mb-3">Co-Founder, Marketing & Operations</p>
+              <p className="text-gray-300">
+                Vedika manages marketing strategy, user engagement, partnerships, and operational activities to grow SVEST.
+              </p>
+            </div>
+
+            <div className="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+              <h3 className="text-xl font-bold">Pooja Sharma</h3>
+              <p className="text-blue-400 mb-3">Co-Founder, Content & Research</p>
+              <p className="text-gray-300">
+                Pooja focuses on content development, research, mock test quality, and exam-relevant study material.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="grid md:grid-cols-2 gap-6 mb-10">
+          <div className="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+            <h2 className="text-2xl font-bold mb-3">Our Mission</h2>
+            <p className="text-gray-300">
+              To make professional certification preparation simple, affordable, and accessible through high-quality mock tests and real exam-like practice.
+            </p>
+          </div>
+
+          <div className="bg-gray-900 rounded-2xl p-6 border border-gray-800">
+            <h2 className="text-2xl font-bold mb-3">Our Vision</h2>
+            <p className="text-gray-300">
+              To become India's trusted exam preparation platform for finance, insurance, and professional certification aspirants.
+            </p>
+          </div>
+        </section>
+
+        <section className="bg-gray-900 rounded-2xl p-8 border border-gray-800">
+          <h2 className="text-2xl font-bold mb-4">Why Choose SVEST?</h2>
+          <div className="grid md:grid-cols-2 gap-3 text-gray-300">
+            <p>✅ Real exam-like experience</p>
+            <p>✅ Comprehensive mock tests</p>
+            <p>✅ Performance tracking</p>
+            <p>✅ User-friendly interface</p>
+            <p>✅ Finance & insurance focused</p>
+            <p>✅ Accessible anytime, anywhere</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  );
+}
