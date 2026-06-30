@@ -6,6 +6,7 @@ import DashboardPage from './pages/DashboardPage';
 import ExamPage from './pages/ExamPage';
 import ResultsPage from './pages/ResultsPage';
 import AboutPage from './pages/AboutPage';
+import NismCertifications from './pages/NismCertifications';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -45,6 +46,12 @@ function AppRoutes() {
 
       {/* About Page */}
       <Route path="/about" element={<AboutPage />} />
+
+      {/* NISM Certifications Page */}
+      <Route
+        path="/nism-certifications"
+        element={<NismCertifications />}
+      />
 
       <Route
         path="/login"
