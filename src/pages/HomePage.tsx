@@ -25,6 +25,12 @@ export default function HomePage() {
   >
     About
   </button>
+<button
+  onClick={() => navigate('/nism-certifications')}
+  className="text-gray-400 hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+>
+  Learn
+</button>
 
   {user ? (
               <button
