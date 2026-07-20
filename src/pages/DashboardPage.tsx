@@ -118,51 +118,41 @@ export default function DashboardPage() {
               Available Mock Tests
             </h2>
 
-            <div className="space-y-3">
-              {testSeries.map((series) => {
-                const attemptsFor = attempts.filter(a => a.test_id === series.id);
-                const best = attemptsFor.length > 0 ? Math.max(...attemptsFor.map(a => a.percentage)) : null;
+           <div className="space-y-6">
 
-                return (
-                  <div key={series.id} className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700 transition-all group">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap mb-1">
-                          <h3 className="font-semibold text-white text-sm group-hover:text-blue-300 transition-colors">
-                            {series.name}
-                          </h3>
-                          {best !== null && (
-                            <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${best >= series.passingPercentage ? 'bg-green-950 text-green-400' : 'bg-red-950 text-red-400'}`}>
-                              Best: {best.toFixed(1)}%
-                            </span>
-                          )}
-                        </div>
+  <div
+    onClick={() => navigate("/research-analyst")}
+    className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700 transition-all cursor-pointer group"
+  >
 
-                        <p className="text-gray-500 text-xs mb-4 leading-relaxed">{series.description}</p>
+    <div className="flex items-center justify-between">
 
-                        <div className="flex flex-wrap gap-4 text-xs text-gray-400">
-                          <span className="flex items-center gap-1"><Clock size={12} />{series.duration} mins</span>
-                          <span className="flex items-center gap-1"><BookOpen size={12} />{series.totalQuestions} questions</span>
-                          <span className="flex items-center gap-1"><Target size={12} />Pass: {series.passingPercentage}%</span>
-                          <span className="flex items-center gap-1"><XCircle size={12} />-{series.negativeMarking * 100}% penalty</span>
-                        </div>
-                      </div>
+      <div>
+        <h3 className="text-white font-semibold text-lg group-hover:text-blue-300">
+          NISM Research Analyst
+        </h3>
 
-                      <button
-                        onClick={() => navigate(`/exam/${series.id}`)}
-                        className="flex-shrink-0 flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors"
-                      >
-                        Start Test
-                        <ChevronRight size={14} />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+        <p className="text-gray-500 text-sm mt-2">
+          Practice with 5 Research Analyst mock tests
+        </p>
 
-          <div>
+        <div className="flex items-center gap-2 mt-4 text-xs text-gray-400">
+          <BookOpen size={14}/>
+          5 Mock Tests
+        </div>
+
+      </div>
+
+      <ChevronRight 
+        size={22}
+        className="text-gray-500 group-hover:text-blue-400"
+      />
+
+    </div>
+
+  </div>
+
+</div>
             <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
               <BarChart2 size={18} className="text-blue-400" />
               Recent Attempts
