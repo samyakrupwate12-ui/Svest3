@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react';
 
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { allMocks } from '../data/allMocks';
-import { TrendingUp, LogOut, Clock, BookOpen, Award, ChevronRight, ChartBar as BarChart2, CircleCheck as CheckCircle, Circle as XCircle, Target, User } from 'lucide-react';
+import { testSeries } from '../data/questions';
+import { mocks } from '../data/mockList';
+import { TrendingUp, LogOut, Clock, BookOpen, Award, ChevronRight, ChevronDown, ChartBar as BarChart2, CircleCheck as CheckCircle, Circle as XCircle, Target, User } from 'lucide-react';
 
 interface Attempt {
   id: string;
@@ -26,6 +27,7 @@ export default function DashboardPage() {
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [loading, setLoading] = useState(true);
   const [profileName, setProfileName] = useState('');
+  const [expandedCategory, setExpandedCategory] = useState<'ra' | 'mf' | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -58,6 +60,94 @@ export default function DashboardPage() {
     const m = Math.floor((seconds % 3600) / 60);
     if (h > 0) return `${h}h ${m}m`;
     return `${m}m`;
+  };
+
+  const toggleCategory = (category: 'ra' | 'mf') => {
+    setExpandedCategory((prev) => (prev === category ? null : category));
+  };
+
+  // Renders one mock test card. Shared by both the RA and MF sections below
+  // so the design/behavior stays identical to the original single-list version.
+  const renderMockCard = (series: any) => {
+    const attemptsFor = attempts.filter(
+      (a) => a.test_id === series.id
+    );
+
+    const best = attemptsFor.length > 0
+      ? Math.max(...attemptsFor.map(a => a.percentage))
+      : null;
+
+    return (
+      <div
+        key={series.id}
+        className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700 transition-all"
+      >
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h3 className="text-white font-semibold">
+              {series.name}
+            </h3>
+
+            <p className="text-gray-500 text-sm mt-1">
+              {series.description}
+            </p>
+
+            <div className="flex gap-4 text-xs text-gray-400 mt-3">
+              <span>⏱ {series.duration} mins</span>
+              <span>📚 {series.totalQuestions} Questions</span>
+              <span>🎯 Pass: {series.passingPercentage}%</span>
+              {series.negativeMarking > 0 && (
+                <span>❌ Negative: {series.negativeMarking}</span>
+              )}
+            </div>
+
+            {best !== null && (
+              <div className="text-green-400 text-xs mt-2">
+                Best Score: {best.toFixed(1)}%
+              </div>
+            )}
+          </div>
+
+          <button
+            onClick={() => navigate(`/exam/${series.id}`)}
+            className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg text-sm font-semibold"
+          >
+            Start Test
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  // Renders a clickable category header card (RA or MF). Clicking it
+  // toggles whether that category's mock list is shown beneath it.
+  const renderCategoryHeader = (
+    category: 'ra' | 'mf',
+    emoji: string,
+    title: string,
+    count: number
+  ) => {
+    const isExpanded = expandedCategory === category;
+
+    return (
+      <button
+        onClick={() => toggleCategory(category)}
+        className="w-full bg-gray-900 border border-gray-800 rounded-xl p-5 flex items-center justify-between hover:border-blue-700 transition-all text-left"
+      >
+        <div className="flex items-center gap-3">
+          <span className="text-2xl">{emoji}</span>
+          <div>
+            <h3 className="text-white font-semibold">{title}</h3>
+            <p className="text-gray-500 text-xs mt-0.5">{count} mock{count !== 1 ? 's' : ''}</p>
+          </div>
+        </div>
+        {isExpanded ? (
+          <ChevronDown size={20} className="text-gray-400" />
+        ) : (
+          <ChevronRight size={20} className="text-gray-400" />
+        )}
+      </button>
+    );
   };
 
   return (
@@ -120,56 +210,25 @@ export default function DashboardPage() {
             </h2>
 
             <div className="space-y-4">
-              {allMocks.map((series) => {
-                const attemptsFor = attempts.filter(
-                  (a) => a.test_id === series.id
-                );
-
-                const best = attemptsFor.length > 0
-                  ? Math.max(...attemptsFor.map(a => a.percentage))
-                  : null;
-
-                return (
-                  <div
-                    key={series.id}
-                    className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700 transition-all"
-                  >
-                    <div className="flex items-center justify-between gap-4">
-                      <div>
-                        <h3 className="text-white font-semibold">
-                          {series.name}
-                        </h3>
-
-                        <p className="text-gray-500 text-sm mt-1">
-                          {series.description}
-                        </p>
-
-                        <div className="flex gap-4 text-xs text-gray-400 mt-3">
-                          <span>⏱ {series.duration} mins</span>
-                          <span>📚 {series.totalQuestions} Questions</span>
-                          <span>🎯 Pass: {series.passingPercentage}%</span>
-                          {series.negativeMarking > 0 && (
-                            <span>❌ Negative: {series.negativeMarking}</span>
-                          )}
-                        </div>
-
-                        {best !== null && (
-                          <div className="text-green-400 text-xs mt-2">
-                            Best Score: {best.toFixed(1)}%
-                          </div>
-                        )}
-                      </div>
-
-                      <button
-                        onClick={() => navigate(`/exam/${series.id}`)}
-                        className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg text-sm font-semibold"
-                      >
-                        Start Test
-                      </button>
-                    </div>
+              {/* NISM Research Analyst category */}
+              <div>
+                {renderCategoryHeader('ra', '📈', 'NISM Research Analyst', testSeries.length)}
+                {expandedCategory === 'ra' && (
+                  <div className="space-y-4 mt-4 pl-2">
+                    {testSeries.map((series) => renderMockCard(series))}
                   </div>
-                );
-              })}
+                )}
+              </div>
+
+              {/* NISM Mutual Fund category */}
+              <div>
+                {renderCategoryHeader('mf', '📊', 'NISM Mutual Fund', mocks.length)}
+                {expandedCategory === 'mf' && (
+                  <div className="space-y-4 mt-4 pl-2">
+                    {mocks.map((series) => renderMockCard(series))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
