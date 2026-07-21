@@ -1,0 +1,1205 @@
+{
+  "mock_test_title": "Mock Test 5",
+  "questions": [
+    {
+      "number": 1,
+      "unit": "Distribution Channels",
+      "question": "Which distribution channel involves online platforms?",
+      "options": {
+        "a": "Direct distribution",
+        "b": "Stock exchange platform (MF Utility, BSE Star MF, NSE NMF)",
+        "c": "Bank counters only",
+        "d": "Postal service"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 2,
+      "unit": "Distribution Channels",
+      "question": "AMFI Code of Conduct applies to:",
+      "options": {
+        "a": "AMC only",
+        "b": "Trustees only",
+        "c": "All distributors and intermediaries",
+        "d": "Custodians only"
+      },
+      "answer": "c"
+    },
+    {
+      "number": 3,
+      "unit": "Distribution Channels",
+      "question": "Trail commission means:",
+      "options": {
+        "a": "One-time upfront fee",
+        "b": "Ongoing commission linked to AUM brought by distributor",
+        "c": "Investor dividend payout",
+        "d": "Trustee fee"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 4,
+      "unit": "Distribution Channels",
+      "question": "SEBI banned upfront commission to:",
+      "options": {
+        "a": "Reduce mis-selling",
+        "b": "Increase distributor income",
+        "c": "Support banks",
+        "d": "Reduce expense ratio of custodians"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 5,
+      "unit": "Distribution Channels",
+      "question": "Robo-advisory platforms provide:",
+      "options": {
+        "a": "Automated investment advice using algorithms",
+        "b": "Tax audit services",
+        "c": "Portfolio custody",
+        "d": "Dividend processing"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 6,
+      "unit": "Distribution Channels",
+      "question": "Direct plan investments are credited with:",
+      "options": {
+        "a": "Higher TER",
+        "b": "Lower expense ratio due to no distribution cost",
+        "c": "Extra tax benefits",
+        "d": "Guaranteed returns"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 7,
+      "unit": "Distribution Channels",
+      "question": "Distributor due diligence is the responsibility of:",
+      "options": {
+        "a": "AMFI",
+        "b": "AMC",
+        "c": "SEBI",
+        "d": "RBI"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 8,
+      "unit": "Distribution Channels",
+      "question": "ARN registration is issued by:",
+      "options": {
+        "a": "SEBI",
+        "b": "AMFI",
+        "c": "RBI",
+        "d": "Ministry of Finance"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 9,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "NAV is calculated as:",
+      "options": {
+        "a": "Market value of investments – liabilities ÷ number of units",
+        "b": "Book value of assets ÷ liabilities",
+        "c": "Equity value ÷ debt value",
+        "d": "TER ÷ number of units"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 10,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "NAV is published:",
+      "options": {
+        "a": "Daily",
+        "b": "Weekly",
+        "c": "Monthly",
+        "d": "Quarterly"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 11,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "TER (Total Expense Ratio) includes:",
+      "options": {
+        "a": "Management fees, marketing, registrar, custodian, audit fees",
+        "b": "Investor profits",
+        "c": "Brokerage paid to investors",
+        "d": "Taxes only"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 12,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Maximum TER allowed for equity funds is approx.:",
+      "options": {
+        "a": "1%",
+        "b": "2.25%",
+        "c": "3%",
+        "d": "5%"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 13,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Exit load is charged when:",
+      "options": {
+        "a": "Investor exits scheme before minimum period",
+        "b": "AMC pays distributors",
+        "c": "Custodian changes portfolio",
+        "d": "NAV is declared"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 14,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Entry load is:",
+      "options": {
+        "a": "Banned by SEBI since 2009",
+        "b": "Mandatory for all funds",
+        "c": "Paid to trustees",
+        "d": "Part of NAV"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 15,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "NAV reflects:",
+      "options": {
+        "a": "Intrinsic per unit value of scheme",
+        "b": "AMC net worth",
+        "c": "Stock exchange index value",
+        "d": "Distributor commission"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 16,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "TER is charged to:",
+      "options": {
+        "a": "Investor directly via invoice",
+        "b": "Scheme itself, reflected in NAV",
+        "c": "Trustees",
+        "d": "SEBI"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 17,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Which of these increases TER?",
+      "options": {
+        "a": "Higher AUM",
+        "b": "Lower AUM",
+        "c": "Direct plan",
+        "d": "Index funds"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 18,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Index funds and ETFs typically have:",
+      "options": {
+        "a": "Higher TER",
+        "b": "Lower TER",
+        "c": "No TER",
+        "d": "Negative TER"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 19,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Expense ratio of direct plan is:",
+      "options": {
+        "a": "Higher than regular",
+        "b": "Lower than regular",
+        "c": "Equal to regular",
+        "d": "Zero"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 20,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Impact of expense ratio is:",
+      "options": {
+        "a": "Reflected in scheme NAV daily",
+        "b": "Paid as dividend",
+        "c": "Shown in distributor earnings",
+        "d": "Ignored in returns"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 21,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "If NAV is ₹20, face value is ₹10, number of units 10 lakh, scheme AUM is:",
+      "options": {
+        "a": "₹2 crore",
+        "b": "₹10 crore",
+        "c": "₹20 crore",
+        "d": "₹200 crore"
+      },
+      "answer": "c"
+    },
+    {
+      "number": 22,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Load charges are:",
+      "options": {
+        "a": "Included in NAV",
+        "b": "Collected separately from investors",
+        "c": "Paid by custodian",
+        "d": "Paid by SEBI"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 23,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "Maximum permissible TER depends on:",
+      "options": {
+        "a": "Scheme AUM slabs",
+        "b": "AMC profit levels",
+        "c": "Custodian fee",
+        "d": "RBI repo rate"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 24,
+      "unit": "Unit 7: NAV, TER & Pricing of Units",
+      "question": "NAV of liquid funds is computed:",
+      "options": {
+        "a": "2 decimal places",
+        "b": "4 decimal places",
+        "c": "Rounded to nearest rupee",
+        "d": "6 decimal places"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 25,
+      "unit": "Unit 8: Taxation",
+      "question": "Short-term capital gain (STCG) on equity funds is taxed at:",
+      "options": {
+        "a": "5%",
+        "b": "10%",
+        "c": "15%",
+        "d": "20%"
+      },
+      "answer": "c"
+    },
+    {
+      "number": 26,
+      "unit": "Unit 8: Taxation",
+      "question": "Long-term capital gain (LTCG) on equity funds is taxed at:",
+      "options": {
+        "a": "10% above ₹1 lakh per year",
+        "b": "20% with indexation",
+        "c": "15%",
+        "d": "Tax-free"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 27,
+      "unit": "Unit 8: Taxation",
+      "question": "Dividend income from mutual funds is:",
+      "options": {
+        "a": "Tax-free to investors",
+        "b": "Taxable in hands of investors as per slab",
+        "c": "Taxed at flat 10%",
+        "d": "Deducted by AMC as dividend tax"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 28,
+      "unit": "Unit 8: Taxation",
+      "question": "Indexation benefit is available for:",
+      "options": {
+        "a": "Equity funds",
+        "b": "Debt funds (if long-term)",
+        "c": "ELSS",
+        "d": "All mutual funds"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 29,
+      "unit": "Unit 8: Taxation",
+      "question": "TDS is applicable on MF dividends paid to resident investors above:",
+      "options": {
+        "a": "₹2,500",
+        "b": "₹5,000",
+        "c": "₹10,000",
+        "d": "₹50,000"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 30,
+      "unit": "Unit 8: Taxation",
+      "question": "STCG on debt funds is taxed at:",
+      "options": {
+        "a": "Investor’s income slab rate",
+        "b": "10% flat",
+        "c": "15%",
+        "d": "20% with indexation"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 31,
+      "unit": "Unit 8: Taxation",
+      "question": "Securities Transaction Tax (STT) is applicable on:",
+      "options": {
+        "a": "Purchase of debt fund units",
+        "b": "Redemption of equity-oriented MF units",
+        "c": "Dividend received",
+        "d": "Indexation calculation"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 32,
+      "unit": "Unit 8: Taxation",
+      "question": "NRI investors face TDS on MF redemptions at:",
+      "options": {
+        "a": "5%",
+        "b": "10% / 20% depending on capital gains type",
+        "c": "15%",
+        "d": "30% flat"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 33,
+      "unit": "Unit 9: Investor Services",
+      "question": "The minimum application amount in most MF NFOs is:",
+      "options": {
+        "a": "₹500",
+        "b": "₹1,000",
+        "c": "₹5,000",
+        "d": "₹10,000"
+      },
+      "answer": "c"
+    },
+    {
+      "number": 34,
+      "unit": "Unit 9: Investor Services",
+      "question": "Additional purchase in open-ended funds usually allowed from:",
+      "options": {
+        "a": "₹100",
+        "b": "₹500",
+        "c": "₹1,000",
+        "d": "₹10,000"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 35,
+      "unit": "Unit 9: Investor Services",
+      "question": "Cut-off time for equity fund purchases (to get same-day NAV) is:",
+      "options": {
+        "a": "1:30 pm",
+        "b": "2:00 pm",
+        "c": "3:00 pm",
+        "d": "4:00 pm"
+      },
+      "answer": "c"
+    },
+    {
+      "number": 36,
+      "unit": "Unit 9: Investor Services",
+      "question": "Cut-off time for liquid fund redemptions is:",
+      "options": {
+        "a": "12:00 pm",
+        "b": "1:00 pm",
+        "c": "2:00 pm",
+        "d": "3:00 pm"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 37,
+      "unit": "Unit 9: Investor Services",
+      "question": "Switch transaction means:",
+      "options": {
+        "a": "Transfer of units from one scheme to another within same AMC",
+        "b": "Redemption and repurchase across AMCs",
+        "c": "Transfer to bank account",
+        "d": "Dividend payout"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 38,
+      "unit": "Unit 9: Investor Services",
+      "question": "SIP stands for:",
+      "options": {
+        "a": "Systematic Investment Plan",
+        "b": "Scheme Investment Policy",
+        "c": "Securities Investment Product",
+        "d": "Standard Income Plan"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 39,
+      "unit": "Unit 9: Investor Services",
+      "question": "STP refers to:",
+      "options": {
+        "a": "Systematic Transfer Plan",
+        "b": "Securities Trading Policy",
+        "c": "Short-term Portfolio",
+        "d": "Standard Tax Plan"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 40,
+      "unit": "Unit 9: Investor Services",
+      "question": "SWP means:",
+      "options": {
+        "a": "Systematic Withdrawal Plan",
+        "b": "Standard Wealth Plan",
+        "c": "Securities Wealth Product",
+        "d": "Short-term Withdrawal Policy"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 41,
+      "unit": "Unit 9: Investor Services",
+      "question": "Nomination facility is available up to:",
+      "options": {
+        "a": "1 nominee",
+        "b": "2 nominees",
+        "c": "3 nominees",
+        "d": "Unlimited nominees"
+      },
+      "answer": "c"
+    },
+    {
+      "number": 42,
+      "unit": "Unit 9: Investor Services",
+      "question": "In case of joint holding, mode of holding can be:",
+      "options": {
+        "a": "Either or Survivor",
+        "b": "Joint",
+        "c": "Anyone or Survivor",
+        "d": "All of the above"
+      },
+      "answer": "d"
+    },
+    {
+      "number": 43,
+      "unit": "Unit 9: Investor Services",
+      "question": "KYC is mandatory for:",
+      "options": {
+        "a": "All first-time MF investors",
+        "b": "Only NRIs",
+        "c": "Only minors",
+        "d": "Only HNIs"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 44,
+      "unit": "Unit 9: Investor Services",
+      "question": "Non-financial transactions include:",
+      "options": {
+        "a": "Change of bank mandate",
+        "b": "Redemption",
+        "c": "Switch",
+        "d": "SIP instalment"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 45,
+      "unit": "Unit 9: Investor Services",
+      "question": "Which document is issued as proof of MF unit holding?",
+      "options": {
+        "a": "Unit certificate / Statement of Account",
+        "b": "Share certificate",
+        "c": "AMC license",
+        "d": "Dividend voucher"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 46,
+      "unit": "Unit 9: Investor Services",
+      "question": "e-KYC limit for investment per year using Aadhaar OTP is:",
+      "options": {
+        "a": "₹25,000",
+        "b": "₹50,000",
+        "c": "₹1,00,000",
+        "d": "₹2,00,000"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 47,
+      "unit": "Unit 9: Investor Services",
+      "question": "Minor’s MF investment is operated by:",
+      "options": {
+        "a": "Custodian",
+        "b": "Guardian (parent or court appointed)",
+        "c": "Distributor",
+        "d": "RTA"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 48,
+      "unit": "Unit 9: Investor Services",
+      "question": "Minimum lock-in for ELSS is:",
+      "options": {
+        "a": "1 year",
+        "b": "2 years",
+        "c": "3 years",
+        "d": "5 years"
+      },
+      "answer": "c"
+    },
+    {
+      "number": 49,
+      "unit": "Unit 9: Investor Services",
+      "question": "Redemption proceeds are paid within:",
+      "options": {
+        "a": "1 business day for liquid funds, 3 business days for others",
+        "b": "7 business days",
+        "c": "10 business days",
+        "d": "15 business days"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 50,
+      "unit": "Unit 9: Investor Services",
+      "question": "Switch from one scheme to another is treated as:",
+      "options": {
+        "a": "Redemption + fresh purchase (capital gains tax applicable)",
+        "b": "Internal transfer tax-free",
+        "c": "Only fresh purchase",
+        "d": "Only redemption"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 51,
+      "unit": "Unit 9: Investor Services",
+      "question": "Which is a non-cash mode of MF purchase?",
+      "options": {
+        "a": "Cheque / DD",
+        "b": "Net banking, UPI",
+        "c": "NEFT/RTGS",
+        "d": "All of the above"
+      },
+      "answer": "d"
+    },
+    {
+      "number": 52,
+      "unit": "Unit 9: Investor Services",
+      "question": "Investors can invest via stock exchange platforms through:",
+      "options": {
+        "a": "Brokers with MF empanelment",
+        "b": "Custodians",
+        "c": "RTAs",
+        "d": "Trustees"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 53,
+      "unit": "Unit 9: Investor Services",
+      "question": "Redemption request once submitted can be:",
+      "options": {
+        "a": "Cancelled before cut-off",
+        "b": "Not cancelled at all",
+        "c": "Modified after NAV",
+        "d": "Approved by custodian"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 54,
+      "unit": "Unit 9: Investor Services",
+      "question": "Consolidated Account Statement (CAS) is issued:",
+      "options": {
+        "a": "Monthly by depositories",
+        "b": "Quarterly by SEBI",
+        "c": "Annually by AMC",
+        "d": "Half-yearly by Trustees"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 55,
+      "unit": "Unit 9: Investor Services",
+      "question": "Which of these is NOT a facility for investors?",
+      "options": {
+        "a": "SIP",
+        "b": "SWP",
+        "c": "STP",
+        "d": "RBI Repo"
+      },
+      "answer": "d"
+    },
+    {
+      "number": 56,
+      "unit": "Unit 9: Investor Services",
+      "question": "Nominee’s right arises:",
+      "options": {
+        "a": "Only on death of unit holder",
+        "b": "Immediately after nomination",
+        "c": "On transfer of units",
+        "d": "On redemption"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 57,
+      "unit": "Unit 9: Investor Services",
+      "question": "In case of transmission, documents required include:",
+      "options": {
+        "a": "Death certificate + KYC of nominee",
+        "b": "Annual report",
+        "c": "SEBI approval",
+        "d": "AMFI certificate"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 58,
+      "unit": "Unit 9: Investor Services",
+      "question": "CAS includes details of:",
+      "options": {
+        "a": "All MF and demat holdings under PAN",
+        "b": "Bank statement",
+        "c": "Tax statement",
+        "d": "Insurance policies"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 59,
+      "unit": "Unit 9: Investor Services",
+      "question": "Investor grievance redressal is first handled by:",
+      "options": {
+        "a": "AMC Investor Service Centre",
+        "b": "SEBI SCORES",
+        "c": "AMFI",
+        "d": "Trustees"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 60,
+      "unit": "Unit 9: Investor Services",
+      "question": "FATCA declaration is mandatory for:",
+      "options": {
+        "a": "All investors",
+        "b": "Only NRIs",
+        "c": "Only corporates",
+        "d": "Only trustees"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 61,
+      "unit": "Unit 9: Investor Services",
+      "question": "Switch facility is applicable:",
+      "options": {
+        "a": "Within schemes of same AMC",
+        "b": "Across all AMCs freely",
+        "c": "Only for debt to equity",
+        "d": "Only for equity to debt"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 62,
+      "unit": "Unit 9: Investor Services",
+      "question": "SIP can be registered for minimum of:",
+      "options": {
+        "a": "1 month",
+        "b": "3 months",
+        "c": "6 months",
+        "d": "12 months"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 63,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Beta measures:",
+      "options": {
+        "a": "Market risk (systematic risk)",
+        "b": "Company specific risk",
+        "c": "Inflation risk",
+        "d": "Default risk"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 64,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Standard deviation measures:",
+      "options": {
+        "a": "Volatility of returns",
+        "b": "Benchmark performance",
+        "c": "Portfolio diversification",
+        "d": "AMC profits"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 65,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Sharpe ratio is calculated as:",
+      "options": {
+        "a": "(Portfolio return – Risk-free return) ÷ Standard deviation",
+        "b": "Risk-free ÷ NAV",
+        "c": "Beta × Return",
+        "d": "Expense ratio ÷ AUM"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 66,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Sortino ratio differs from Sharpe as it:",
+      "options": {
+        "a": "Considers only downside deviation",
+        "b": "Uses beta instead of SD",
+        "c": "Ignores risk-free rate",
+        "d": "Is same as Sharpe"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 67,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Information ratio measures:",
+      "options": {
+        "a": "Active return vs benchmark tracking error",
+        "b": "Standard deviation",
+        "c": "Liquidity",
+        "d": "Default probability"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 68,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Tracking error is relevant for:",
+      "options": {
+        "a": "Index funds",
+        "b": "Liquid funds",
+        "c": "Arbitrage funds",
+        "d": "ELSS"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 69,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Jensen’s Alpha measures:",
+      "options": {
+        "a": "Excess return over CAPM expected return",
+        "b": "Standard deviation of portfolio",
+        "c": "Inflation-adjusted NAV",
+        "d": "Dividend growth"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 70,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Higher R-squared indicates:",
+      "options": {
+        "a": "Portfolio closely follows benchmark",
+        "b": "Higher credit risk",
+        "c": "Poor diversification",
+        "d": "Better taxation"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 71,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Risk-adjusted return measures help:",
+      "options": {
+        "a": "Compare funds on same scale",
+        "b": "Eliminate expense ratio",
+        "c": "Guarantee profits",
+        "d": "Increase TER"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 72,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Systematic risk is also known as:",
+      "options": {
+        "a": "Market risk",
+        "b": "Company risk",
+        "c": "Operational risk",
+        "d": "Liquidity risk"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 73,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Unsystematic risk is also known as:",
+      "options": {
+        "a": "Diversifiable risk",
+        "b": "Non-diversifiable risk",
+        "c": "Market risk",
+        "d": "Default-free risk"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 74,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Which type of risk cannot be eliminated by diversification?",
+      "options": {
+        "a": "Market risk",
+        "b": "Company risk",
+        "c": "Credit risk",
+        "d": "Liquidity risk"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 75,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Which of these funds has lowest risk?",
+      "options": {
+        "a": "Small-cap equity",
+        "b": "Mid-cap equity",
+        "c": "Gilt fund",
+        "d": "Arbitrage fund"
+      },
+      "answer": "d"
+    },
+    {
+      "number": 76,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Inflation risk affects:",
+      "options": {
+        "a": "Purchasing power of returns",
+        "b": "AMC profits",
+        "c": "Custodian fees",
+        "d": "TER"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 77,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Credit risk is:",
+      "options": {
+        "a": "Risk of issuer default",
+        "b": "Market risk",
+        "c": "Inflation risk",
+        "d": "Liquidity risk"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 78,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Duration measures sensitivity of bond price to:",
+      "options": {
+        "a": "Interest rate changes",
+        "b": "Inflation",
+        "c": "Credit risk",
+        "d": "Liquidity"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 79,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Longer duration bond means:",
+      "options": {
+        "a": "Higher interest rate risk",
+        "b": "Lower interest rate risk",
+        "c": "No risk",
+        "d": "Guaranteed return"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 80,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Modified duration is:",
+      "options": {
+        "a": "Percentage change in bond price for 1% change in yield",
+        "b": "Standard deviation of bond",
+        "c": "Index return measure",
+        "d": "Expense ratio measure"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 81,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Which risk is high in debt funds investing in lower-rated papers?",
+      "options": {
+        "a": "Credit risk",
+        "b": "Market risk",
+        "c": "Inflation risk",
+        "d": "Operational risk"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 82,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Liquidity risk arises when:",
+      "options": {
+        "a": "Security cannot be sold quickly without price impact",
+        "b": "AMC has no profit",
+        "c": "SEBI bans NAV",
+        "d": "Index falls"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 83,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Performance attribution is used to:",
+      "options": {
+        "a": "Identify sources of fund performance vs benchmark",
+        "b": "Guarantee profits",
+        "c": "Increase TER",
+        "d": "Eliminate taxes"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 84,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Which risk is eliminated in overnight funds?",
+      "options": {
+        "a": "Credit risk",
+        "b": "Interest rate risk (almost negligible)",
+        "c": "Inflation risk",
+        "d": "Systematic risk"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 85,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Past performance of MF is:",
+      "options": {
+        "a": "Not guarantee of future performance",
+        "b": "Guarantee of future",
+        "c": "Irrelevant",
+        "d": "Tax-free"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 86,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Which risk arises from changes in government regulations?",
+      "options": {
+        "a": "Regulatory risk",
+        "b": "Market risk",
+        "c": "Credit risk",
+        "d": "Operational risk"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 87,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Risk-adjusted return is important for:",
+      "options": {
+        "a": "Comparing funds with similar return but different risk",
+        "b": "Eliminating TER",
+        "c": "Ignoring benchmark",
+        "d": "Distributor commissions"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 88,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Fund volatility is measured by:",
+      "options": {
+        "a": "Standard deviation",
+        "b": "Expense ratio",
+        "c": "Beta",
+        "d": "Alpha"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 89,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Diversification reduces:",
+      "options": {
+        "a": "Unsystematic risk",
+        "b": "Market risk",
+        "c": "Inflation",
+        "d": "Duration"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 90,
+      "unit": "Unit 10: Risk, Return & Performance",
+      "question": "Risk-adjusted return metric used for debt funds:",
+      "options": {
+        "a": "Sharpe & Sortino ratios",
+        "b": "Alpha",
+        "c": "Tracking error",
+        "d": "R-squared"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 91,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "Risk appetite is influenced by:",
+      "options": {
+        "a": "Age, income, financial goals",
+        "b": "Only AMC choice",
+        "c": "Custodian charges",
+        "d": "Benchmark index"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 92,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "Conservative investors typically prefer:",
+      "options": {
+        "a": "Small-cap funds",
+        "b": "Liquid / debt funds",
+        "c": "Sectoral equity funds",
+        "d": "Thematic funds"
+      },
+      "answer": "b"
+    },
+    {
+      "number": 93,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "Behavioural bias where investors hold losing stocks too long:",
+      "options": {
+        "a": "Loss aversion",
+        "b": "Herding",
+        "c": "Overconfidence",
+        "d": "Anchoring"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 94,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "Herding bias is when:",
+      "options": {
+        "a": "Investors follow actions of majority",
+        "b": "Investors avoid following others",
+        "c": "Investors depend on NAV only",
+        "d": "Trustees buy shares"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 95,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "Overconfidence bias leads investors to:",
+      "options": {
+        "a": "Underestimate risks",
+        "b": "Take conservative stance",
+        "c": "Avoid equity",
+        "d": "Sell too early"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 96,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "Anchoring bias refers to:",
+      "options": {
+        "a": "Relying too heavily on initial reference point",
+        "b": "Ignoring initial investment",
+        "c": "Selling fast",
+        "d": "Herd behaviour"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 97,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "Recency bias occurs when investors:",
+      "options": {
+        "a": "Give too much weight to recent events",
+        "b": "Ignore past data",
+        "c": "Avoid new information",
+        "d": "Overestimate duration"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 98,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "Which of these is an investor protection measure?",
+      "options": {
+        "a": "SEBI regulation",
+        "b": "AMFI code",
+        "c": "Disclosure norms",
+        "d": "All of the above"
+      },
+      "answer": "d"
+    },
+    {
+      "number": 99,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "HNI investors usually prefer:",
+      "options": {
+        "a": "PMS and AIFs",
+        "b": "Only liquid funds",
+        "c": "Only recurring deposits",
+        "d": "Only sovereign gold bonds"
+      },
+      "answer": "a"
+    },
+    {
+      "number": 100,
+      "unit": "Unit 11: Mutual Fund Investors & Behavioural Finance",
+      "question": "NRIs can invest in Indian mutual funds subject to:",
+      "options": {
+        "a": "FEMA regulations",
+        "b": "SEBI ban",
+        "c": "RBI ban",
+        "d": "No restriction"
+      },
+      "answer": "a"
+    }
+  ]
+}

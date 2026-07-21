@@ -1,27 +1,99 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { testSeries } from '../data/questions';
+import { allMocks } from '../data/allMocks';
 import { Flag, ChevronLeft, ChevronRight, Clock, Send, TriangleAlert as AlertTriangle, X, Menu } from 'lucide-react';
 
 type QuestionStatus = 'not-visited' | 'not-answered' | 'answered' | 'marked-review' | 'answered-marked';
 
 interface ExamState {
-  answers: Record<number, string>;
-  statuses: Record<number, QuestionStatus>;
-  currentQuestion: number;
+  answers: Record<string, string>;
+  statuses: Record<string, QuestionStatus>;
+  currentQuestion: string;
+}
+
+// Normalizes an option into a consistent { id, text } shape,
+// even if a mock file supplies plain strings instead of objects.
+function normalizeOption(option: any, index: number) {
+  if (typeof option === 'string') {
+    return { id: String.fromCharCode(65 + index), text: option };
+  }
+  return { id: String(option.id), text: option.text };
+}
+
+// Normalizes the `options` field into a flat [{id, text}] array regardless
+// of whether the source mock stored options as:
+//   - an array of strings                (RA-style-ish)
+//   - an array of {id, text} objects
+//   - an object keyed by letter, e.g. { a: "...", b: "...", c: "...", d: "..." }  (mock5)
+function normalizeOptions(rawOptions: any) {
+  if (Array.isArray(rawOptions)) {
+    return rawOptions.map((opt, i) => normalizeOption(opt, i));
+  }
+  if (rawOptions && typeof rawOptions === 'object') {
+    // mock5 shape: { a: "text", b: "text", c: "text", d: "text" }
+    return Object.entries(rawOptions).map(([key, text]) => ({
+      id: key,
+      text: String(text),
+    }));
+  }
+  return [];
+}
+
+// Normalizes a raw question object into the shape ExamPage renders,
+// regardless of which mock source it came from. Handles the known shapes:
+//   RA style:   { id, text, options: [{id,text}], correct, topic }
+//   MF style A: { id, question, options: string[], answer }              (mock1, mock2 wrapper chunks)
+//   MF style B: { question_number, question, options: string[], correct_answer } (mock2 tail chunk)
+//   MF style C: { number, question, options: {a,b,c,d}, answer }         (mock5)
+function normalizeQuestion(q: any, index: number) {
+  const id = String(q.id ?? q.question_number ?? q.number ?? index + 1);
+  const text = q.text ?? q.question ?? '';
+  const options = normalizeOptions(q.options);
+
+  // `correct` must match an option's id. RA mocks already store it that way.
+  let correct = q.correct;
+
+  if (correct === undefined && q.correct_answer !== undefined) {
+    // MF style B: correct_answer holds the full option TEXT -> resolve to id
+    const match = options.find((o: any) => o.text === q.correct_answer);
+    correct = match ? match.id : q.correct_answer;
+  } else if (correct === undefined && q.answer !== undefined) {
+    // MF styles A & C: `answer` may hold either the full option TEXT
+    // (mock1/mock2) or the option KEY itself, e.g. "a"/"b" (mock5).
+    const matchesId = options.some((o: any) => o.id === q.answer);
+    if (matchesId) {
+      correct = q.answer;
+    } else {
+      const match = options.find((o: any) => o.text === q.answer);
+      correct = match ? match.id : q.answer;
+    }
+  }
+
+  return {
+    ...q,
+    id,
+    text,
+    options,
+    correct,
+    topic: q.topic ?? q.unit ?? 'General',
+  };
 }
 
 export default function ExamPage() {
   const { testId } = useParams<{ testId: string }>();
   const navigate = useNavigate();
 
-  const series = testSeries.find(s => s.id === testId);
-  const questions = series?.questions || [];
+  // Normalize ID comparison so it works whether mock IDs are strings or numbers
+  // (this was the root cause of the blank page: RA mocks used one ID type,
+  // Mutual Fund mocks used another, so === silently failed to match).
+  const series = allMocks.find(s => String(s.id) === String(testId));
+
+  const questions = (series?.questions || []).map((q: any, idx: number) => normalizeQuestion(q, idx));
 
   const [state, setState] = useState<ExamState>(() => {
-    const statuses: Record<number, QuestionStatus> = {};
+    const statuses: Record<string, QuestionStatus> = {};
     questions.forEach((q) => { statuses[q.id] = 'not-visited'; });
-    return { answers: {}, statuses, currentQuestion: questions[0]?.id || 1 };
+    return { answers: {}, statuses, currentQuestion: questions[0]?.id ?? '' };
   });
 
   const totalSeconds = (series?.duration || 120) * 60;
@@ -35,16 +107,18 @@ export default function ExamPage() {
   const currentIndex = questions.findIndex(q => q.id === state.currentQuestion);
 
   useEffect(() => {
+    if (!questions[0]) return;
     setState(prev => ({
       ...prev,
       statuses: {
         ...prev.statuses,
-        [questions[0]?.id]: prev.statuses[questions[0]?.id] === 'not-visited'
+        [questions[0].id]: prev.statuses[questions[0].id] === 'not-visited'
           ? 'not-answered'
-          : prev.statuses[questions[0]?.id]
+          : prev.statuses[questions[0].id]
       }
     }));
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [series?.id]);
 
   useEffect(() => {
     if (timeLeft <= 0) {
@@ -63,7 +137,7 @@ export default function ExamPage() {
     return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
   };
 
-  const goToQuestion = (id: number) => {
+  const goToQuestion = (id: string) => {
     setState(prev => {
       const current = prev.statuses[id];
       return {
@@ -139,7 +213,9 @@ export default function ExamPage() {
       const answer = state.answers[q.id];
       if (answer) {
         attempted++;
-        if (answer === q.correct) correct++;
+        // Normalize both sides so "A" === "A" regardless of how the
+        // mock's `correct` field was typed (string id vs option index).
+        if (String(answer) === String(q.correct)) correct++;
         else incorrect++;
       }
     });
@@ -200,7 +276,46 @@ export default function ExamPage() {
 
   const timerColor = timeLeft < 300 ? 'text-red-400' : timeLeft < 600 ? 'text-amber-400' : 'text-white';
 
-  if (!series || !currentQ) return null;
+  // Instead of silently returning null (which produced the blank/black screen),
+  // show a visible, actionable error. This makes any future mock-data mismatch
+  // immediately obvious instead of a mystery blank page.
+  if (!series || !currentQ) {
+    return (
+      <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center p-6">
+        <div className="max-w-lg w-full bg-gray-900 border border-red-800 rounded-xl p-6">
+          <div className="flex items-center gap-2 mb-3">
+            <AlertTriangle size={20} className="text-red-400" />
+            <h2 className="font-bold text-lg">Test data not found</h2>
+          </div>
+          {!series ? (
+            <>
+              <p className="text-gray-400 text-sm mb-3">
+                No mock series matches testId <code className="text-red-300">"{testId}"</code>.
+              </p>
+              <p className="text-gray-500 text-xs mb-1">Available IDs:</p>
+              <ul className="text-xs text-gray-400 list-disc list-inside max-h-40 overflow-y-auto">
+                {allMocks.map((m: any) => (
+                  <li key={String(m.id)}><code>{String(m.id)}</code></li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="text-gray-400 text-sm">
+              Series "{series.name}" was found but has no valid questions array, or its
+              current question id ("{state.currentQuestion}") doesn't match any question id.
+              Check that every question object has a unique <code>id</code> field.
+            </p>
+          )}
+          <button
+            onClick={() => navigate('/')}
+            className="mt-4 w-full py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm border border-gray-700"
+          >
+            Back to Dashboard
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-950 text-white flex flex-col">

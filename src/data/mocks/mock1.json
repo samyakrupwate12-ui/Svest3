@@ -1,0 +1,1191 @@
+[
+  {
+    "mock_id": "mock_1",
+    "title": "NISM Mutual Fund Mock Test 1",
+    "questions": [
+      {
+        "id": 1,
+        "question": "When should an investor adopt a strategy of limiting his equity exposure via equity index funds?",
+        "options": [
+          "In the Accumulation phase",
+          "In the Retirement phase",
+          "In the Sudden wealth phase",
+          "None of the above"
+        ],
+        "answer": "In the Retirement phase",
+        "explanation": ""
+      },
+      {
+        "id": 2,
+        "question": "State True or False - The Thematic funds will always have a wider exposure than Sector funds.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": ""
+      },
+      {
+        "id": 3,
+        "question": "The mechanism used to ensure that the cutoff timing is strictly followed is called __________.",
+        "options": [
+          "Stamp time",
+          "Time verification",
+          "Time stamping",
+          "Auditing"
+        ],
+        "answer": "Time stamping",
+        "explanation": ""
+      },
+      {
+        "id": 4,
+        "question": "The auditor appointed to audit the scheme accounts is the same as the auditor of the AMC accounts - State True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": ""
+      },
+      {
+        "id": 5,
+        "question": "When the interest rates are rising, the bond funds which have short average maturity are more likely to outperform - State True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": ""
+      },
+      {
+        "id": 6,
+        "question": "Can an investor transact directly through the websites of some mutual fund companies?",
+        "options": [
+          "Yes, they can buy / sell units on the MFs website",
+          "No, this is not allowed in India"
+        ],
+        "answer": "Yes, they can buy / sell units on the MFs website",
+        "explanation": ""
+      },
+      {
+        "id": 7,
+        "question": "Investors in India are usually highly organised in managing their financial transactions and taking decisions related to Financial Planning - State True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": ""
+      },
+      {
+        "id": 8,
+        "question": "Usually active funds give higher returns as investors bear a higher fund management expense - State True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": ""
+      },
+      {
+        "id": 9,
+        "question": "A person gets sudden wealth by winning a big lottery. Which of the below options is NOT advisable for him?",
+        "options": [
+          "Investment in STP for investing in equities",
+          "Investment in liquid fund for a short period",
+          "Investment of the full amount in equities",
+          "Revisiting his financial plan"
+        ],
+        "answer": "Investment of the full amount in equities",
+        "explanation": ""
+      },
+      {
+        "id": 10,
+        "question": "Which of the following is an important aspect of an OFFER DOCUMENT?",
+        "options": [
+          "To inform the investors about the AMC's views on Stock Markets",
+          "To inform the investors on the performance of the scheme",
+          "To provide a comparison of the schemes",
+          "To inform the investors on the detailed information about the scheme"
+        ],
+        "answer": "To inform the investors on the detailed information about the scheme",
+        "explanation": ""
+      },
+      {
+        "id": 11,
+        "question": "Who should invest more in liquid funds: Mr. A, who has a small business OR Mr. B, who is senior manager with a multinational company?",
+        "options": [
+          "Mr. A",
+          "Mr. B"
+        ],
+        "answer": "Mr. A",
+        "explanation": ""
+      },
+      {
+        "id": 12,
+        "question": "The distributors are mainly compensated through __________ by the mutual funds.",
+        "options": [
+          "commissions",
+          "salaries",
+          "portfolio profits",
+          "annual fees"
+        ],
+        "answer": "commissions",
+        "explanation": ""
+      },
+      {
+        "id": 13,
+        "question": "An investor gives a local cheque of Rs 3 crore for investment in Gilt scheme at 11.30 am. What would be the applicable NAV for this investment?",
+        "options": [
+          "The closing NAV of the day preceding the date of application",
+          "The closing NAV of the next working day",
+          "The closing NAV of the application day",
+          "The NAV of the business day on which the funds are available for utilisation"
+        ],
+        "answer": "The NAV of the business day on which the funds are available for utilisation",
+        "explanation": ""
+      },
+      {
+        "id": 14,
+        "question": "When the Capital Base of an investor rises, his or her risk appetite will tend to __________.",
+        "options": [
+          "decrease",
+          "increase",
+          "remain same",
+          "change randomly"
+        ],
+        "answer": "increase",
+        "explanation": ""
+      },
+      {
+        "id": 15,
+        "question": "The Offer Document will NOT give any information on __________.",
+        "options": [
+          "The risk factors of the scheme",
+          "The name of stocks in which the scheme is likely to invest",
+          "Investment objectives of the scheme",
+          "The features of the portfolio of the scheme"
+        ],
+        "answer": "The name of stocks in which the scheme is likely to invest",
+        "explanation": ""
+      },
+      {
+        "id": 16,
+        "question": "Which of the below investors will require the approval of board before investing in mutual funds?",
+        "options": [
+          "Non Resident investors",
+          "Institutional investors",
+          "High Networth investors",
+          "Retail investors"
+        ],
+        "answer": "Institutional investors",
+        "explanation": ""
+      },
+      {
+        "id": 17,
+        "question": "State True or False - Gilt schemes have more risks than liquid schemes as their NAV fluctuates more due to changes in the yield market.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": ""
+      },
+      {
+        "id": 18,
+        "question": "The stock exchanges which provide mutual fund trading facilities also have to provide for settlement guarantee - State True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": ""
+      },
+      {
+        "id": 19,
+        "question": "By investing in mutual funds an investor uses the services of __________.",
+        "options": [
+          "a professional actuary",
+          "a professional insurance agent",
+          "a professional investment manager",
+          "a professional tax planner"
+        ],
+        "answer": "a professional investment manager",
+        "explanation": ""
+      },
+      {
+        "id": 20,
+        "question": "In which type of fund is the risk of investor not selecting the correct sector maximum?",
+        "options": [
+          "Thematic Funds",
+          "Sector Funds",
+          "Arbitrage Funds",
+          "Index Funds"
+        ],
+        "answer": "Sector Funds",
+        "explanation": ""
+      },
+      {
+        "id": 21,
+        "question": "Tactical Asset Allocation is suitable only for seasoned investors operating with large investible surpluses - State True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": ""
+      },
+      {
+        "id": 22,
+        "question": "At which price a Close Ended fund can be sold?",
+        "options": [
+          "At a price higher than NAV",
+          "At a price lower than NAV",
+          "At a price same as NAV",
+          "At a price which can be higher or lower or same as NAV"
+        ],
+        "answer": "At a price which can be higher or lower or same as NAV",
+        "explanation": ""
+      },
+      {
+        "id": 23,
+        "question": "__________ is not a fair selling practice by a mutual fund distributor.",
+        "options": [
+          "Informing the investor of the various investment options",
+          "Carefully understanding the clients financial needs",
+          "Encouraging the churning of investments",
+          "Giving personalised after sales service"
+        ],
+        "answer": "Encouraging the churning of investments",
+        "explanation": ""
+      },
+      {
+        "id": 24,
+        "question": "When compared to Goal based financial planning, Comprehensive financial planning requires more time commitment - State True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": ""
+      },
+      {
+        "id": 25,
+        "question": "The NAV of a mutual fund unit changes every day due to changes in __________.",
+        "options": [
+          "number of investors in the mutual fund",
+          "market value of the mutual fund portfolio",
+          "the size of the portfolio",
+          "the units remaining in the portfolio"
+        ],
+        "answer": "market value of the mutual fund portfolio",
+        "explanation": ""
+      }
+    ]
+  },
+  {
+    "mock_id": "mock_1",
+    "title": "NISM Mutual Fund Mock Test 1",
+    "questions": [
+      {
+        "id": 26,
+        "question": "Which one is the Self Regulatory Organisation (SRO) for the mutual fund industry?",
+        "options": [
+          "SEBI",
+          "Sponsors",
+          "Trustees",
+          "None of the above"
+        ],
+        "answer": "None of the above",
+        "explanation": ""
+      },
+      {
+        "id": 27,
+        "question": "Which of the following have the highest credit risk?",
+        "options": [
+          "Money Market Fund",
+          "Junk Bond",
+          "G-Sec Fund",
+          "Income Fund"
+        ],
+        "answer": "Junk Bond",
+        "explanation": ""
+      },
+      {
+        "id": 28,
+        "question": "Condensed financial information for schemes launched in last 3 financial years is mentioned in the __________.",
+        "options": [
+          "Scheme Information Document (SID)",
+          "Statement of Additional Information (SAI)",
+          "Fact Sheet",
+          "Prospectus"
+        ],
+        "answer": "Statement of Additional Information (SAI)",
+        "explanation": ""
+      },
+      {
+        "id": 29,
+        "question": "What is the investment range in equity instruments for a Conservative hybrid fund?",
+        "options": [
+          "Between 20 percent and 30 percent of total assets",
+          "Between 30 percent and 40 percent of total assets",
+          "Between 10 percent and 25 percent of total assets",
+          "Between 5 percent and 20 percent of total assets"
+        ],
+        "answer": "Between 10 percent and 25 percent of total assets",
+        "explanation": ""
+      },
+      {
+        "id": 30,
+        "question": "The NFO price of a mutual fund scheme was Rs. 10 and its current Net Asset Value (NAV) is Rs. 8. What would happen if the transactions were to happen at NFO price?",
+        "options": [
+          "The new investors as well as the existing investors in this scheme would stand to lose",
+          "The new investors as well as the existing investors in this scheme would stand to gain",
+          "The new investors stand to gain at the cost of existing investors",
+          "The new investors stand to lose at the cost of existing investors"
+        ],
+        "answer": "The new investors stand to gain at the cost of existing investors",
+        "explanation": ""
+      },
+      {
+        "id": 31,
+        "question": "Mr. Anand has Rs. 5 lakhs to invest but he may need money in the short term. In which of these funds should he NOT invest?",
+        "options": [
+          "Liquid Fund",
+          "Money-market fund",
+          "Index fund",
+          "Overnight fund"
+        ],
+        "answer": "Index fund",
+        "explanation": ""
+      },
+      {
+        "id": 32,
+        "question": "Identify which among the following is the first step in the sequence of creating a mutual fund product?",
+        "options": [
+          "Launching the New Fund Offer (NFO)",
+          "Filing of Scheme Information Document (SID) with SEBI for observation",
+          "Launch of advertising and public relations campaigns by AMC",
+          "Approval of Trustees and AMC board for the new product and drafting of SID"
+        ],
+        "answer": "Approval of Trustees and AMC board for the new product and drafting of SID",
+        "explanation": ""
+      },
+      {
+        "id": 33,
+        "question": "Identify the TRUE statement with respect to Time Horizon to the financial goal.",
+        "options": [
+          "Longer the horizon to the goal, the ability to take risk is higher",
+          "Longer the horizon to the goal, the ability to take risk is lower",
+          "Shorter the horizon to the goal, the ability to take risk is higher",
+          "Time horizon has no link to financial goals"
+        ],
+        "answer": "Longer the horizon to the goal, the ability to take risk is higher",
+        "explanation": ""
+      },
+      {
+        "id": 34,
+        "question": "Mutual funds CANNOT distribute income / dividend out of __________.",
+        "options": [
+          "Dividends which are received from equity investments",
+          "Unrealised appreciation in value of investments",
+          "Income accruals",
+          "Realised gains from sale of investments"
+        ],
+        "answer": "Unrealised appreciation in value of investments",
+        "explanation": ""
+      },
+      {
+        "id": 35,
+        "question": "State whether the statement is True or False - Investment in Income Distribution cum Capital Withdrawal re-investment option grows faster than Growth option as the investor gets additional units.",
+        "options": [
+          "Its true for all categories of mutual fund schemes",
+          "Its false for all categories of mutual fund schemes",
+          "Its true only for equity funds",
+          "It depends on whether the fund is open-end or close-end"
+        ],
+        "answer": "Its false for all categories of mutual fund schemes",
+        "explanation": ""
+      },
+      {
+        "id": 36,
+        "question": "How will the AMC / R&T agent process an application for subscribing to mutual fund units if the ARN is wrongly mentioned in it?",
+        "options": [
+          "It will be processed as a direct plan application",
+          "It will be rejected as incomplete application",
+          "It will be considered as an incomplete application and sent back for completion",
+          "It will be treated as a regular plan subject to the error being corrected in the required time frame"
+        ],
+        "answer": "It will be treated as a regular plan subject to the error being corrected in the required time frame",
+        "explanation": ""
+      },
+      {
+        "id": 37,
+        "question": "A Closed-end fund will have a __________.",
+        "options": [
+          "Fixed Dividend pay-out ratio",
+          "Fixed Unit Capital",
+          "Fixed Net Asset Value (NAV)",
+          "Fixed Asset Under Management (AUM)"
+        ],
+        "answer": "Fixed Unit Capital",
+        "explanation": ""
+      },
+      {
+        "id": 38,
+        "question": "What would be the impact on an International fund investing in US stocks when the US Dollar appreciates against Indian Rupee?",
+        "options": [
+          "The NAV of the scheme in Indian Rupees will appreciate",
+          "The NAV of the scheme in Indian Rupees will depreciate",
+          "No impact on the fund as its investing in stocks and not currency"
+        ],
+        "answer": "The NAV of the scheme in Indian Rupees will appreciate",
+        "explanation": ""
+      },
+      {
+        "id": 39,
+        "question": "Identify the FALSE statement/s:\n1. A mutual fund investing across many countries will keep its benchmark index which is based on US equity markets.\n2. For Gold ETF, gold prices will be the ideal benchmark.",
+        "options": [
+          "Only 1 is false",
+          "Only 2 is false",
+          "Both 1 and 2 are false"
+        ],
+        "answer": "Only 1 is false",
+        "explanation": ""
+      },
+      {
+        "id": 40,
+        "question": "The __________ is used by the fund manager to communicate their views on the economy and the markets to the investors.",
+        "options": [
+          "Key Information Memorandum (KIM)",
+          "Statement of Additional Information (SAI)",
+          "Scheme Information Document (SID)",
+          "Fund Factsheet"
+        ],
+        "answer": "Fund Factsheet",
+        "explanation": ""
+      },
+      {
+        "id": 41,
+        "question": "SEBI has to approve the Scheme Related Documents in __________.",
+        "options": [
+          "7 days",
+          "15 days",
+          "1 month",
+          "SEBI does not approve the Scheme Related Documents. It only gives its observations"
+        ],
+        "answer": "SEBI does not approve the Scheme Related Documents. It only gives its observations",
+        "explanation": ""
+      },
+      {
+        "id": 42,
+        "question": "When has the investor in mutual funds provide information under the Foreign Account Tax Compliance Act (FATCA)?",
+        "options": [
+          "When the investment is made through a foreign bank account",
+          "When the investor's folio was a NRI account before change",
+          "When the investor's place of birth is other than India",
+          "When the investor is a resident of USA or UK only"
+        ],
+        "answer": "When the investor's place of birth is other than India",
+        "explanation": ""
+      },
+      {
+        "id": 43,
+        "question": "Key Information Memorandum (KIM) and Scheme Information Document (SID) are two broad types of scheme documents - State whether True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": ""
+      },
+      {
+        "id": 44,
+        "question": "As per SEBI guidelines, __________ is/are vested with the responsibility of developing indices as benchmark for debt mutual fund schemes.",
+        "options": [
+          "AMFI",
+          "Research and rating agencies",
+          "The mutual fund themselves",
+          "The risk management department of the AMC's"
+        ],
+        "answer": "Research and rating agencies",
+        "explanation": ""
+      },
+      {
+        "id": 45,
+        "question": "All transactions of purchase and sale of securities by key personnel of the AMC, who are directly involved in investment operations shall be disclosed to the compliance officer of the member at least on __________.",
+        "options": [
+          "Weekly basis",
+          "Monthly basis",
+          "Half-Yearly basis",
+          "Yearly basis"
+        ],
+        "answer": "Weekly basis",
+        "explanation": ""
+      },
+      {
+        "id": 46,
+        "question": "The benchmark for a debt mutual fund scheme could be chosen on the basis of Scheme Type and Scheme Size. - State whether True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": ""
+      },
+      {
+        "id": 47,
+        "question": "Which of the following do not impact the calculation of Net Asset Value (NAV)?",
+        "options": [
+          "Change in value of investments held by the scheme",
+          "Daily accrual of expenses",
+          "Daily accrual of income",
+          "Change in the number of investors in the fund"
+        ],
+        "answer": "Change in the number of investors in the fund",
+        "explanation": ""
+      },
+      {
+        "id": 48,
+        "question": "Dividing an individual's portfolio allocation between Core portfolio and Satellite portfolio is dependent on the risk profile of the investor - State whether True or False?",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": ""
+      },
+      {
+        "id": 49,
+        "question": "Can an investor redeem any amount from a Segregated Portfolio? If Yes, than what are the restrictions?",
+        "options": [
+          "There is no restriction on redemptions from a Segregated Portfolio",
+          "Only 25% of the value of current investments can be redeemed from a Segregated Portfolio",
+          "Only 50% of the value of current investments can be redeemed from a Segregated Portfolio",
+          "An investor cannot redeem any amount from a Segregated Portfolio from the AMC"
+        ],
+        "answer": "An investor cannot redeem any amount from a Segregated Portfolio from the AMC",
+        "explanation": ""
+      },
+      {
+        "id": 50,
+        "question": "Which of these can be a benchmark for a Banking Fund?",
+        "options": [
+          "S&P BSE FMCG Index",
+          "S&P BSE Auto",
+          "S&P BSE Bankex",
+          "S&P BSE 500"
+        ],
+        "answer": "S&P BSE Bankex",
+        "explanation": ""
+      }
+    ]
+  },
+  {
+    "mock_id": "mock_1",
+    "title": "NISM Mutual Fund Mock Test 1",
+    "questions": [
+      {
+        "id": 51,
+        "question": "For units of Equity Linked Savings Scheme (ELSS), the lock-in period is __________.",
+        "options": [
+          "three years from the date of original investment",
+          "three years from the date of original investment, even in case of subsequent purchases by SIP",
+          "three years from the date of original investment for each individual unit for purchases made by SIP",
+          "There is no lock-in period if tax exemption is claimed"
+        ],
+        "answer": "three years from the date of original investment for each individual unit for purchases made by SIP",
+        "explanation": ""
+      },
+      {
+        "id": 52,
+        "question": "Which distributor will be covered under the due diligence process of the Asset Management Company as mandated by SEBI?",
+        "options": [
+          "A distributor who has presence in more than 10 locations",
+          "A distributor who has AUM of over Rs. 100 crores from non-institutional investors",
+          "A distributor who has received commission of over Rs 25 lakhs from one mutual fund",
+          "All of the above"
+        ],
+        "answer": "All of the above",
+        "explanation": ""
+      },
+      {
+        "id": 53,
+        "question": "While the SID, SAI and KIM need to be updated periodically, the interim changes are updated by the AMC through the issuance __________.",
+        "options": [
+          "Fact Sheet",
+          "Director's Report",
+          "Auditor's Report",
+          "Addendum"
+        ],
+        "answer": "Addendum",
+        "explanation": ""
+      },
+      {
+        "id": 54,
+        "question": "What does a higher portfolio turnover imply?",
+        "options": [
+          "It implies higher transaction costs",
+          "It implies higher capital gains",
+          "It implies lower capital gains",
+          "It implies a long term orientation of the fund"
+        ],
+        "answer": "It implies higher transaction costs",
+        "explanation": ""
+      },
+      {
+        "id": 55,
+        "question": "Mr. Ashu holds his mutual fund units in demat form. If he wants to change his nominee or his bank account, he has to contact the __________ and complete the required procedure.",
+        "options": [
+          "Stock Exchange",
+          "Depository Participant",
+          "R&T agent of the mutual fund",
+          "AMC / Mutual fund"
+        ],
+        "answer": "Depository Participant",
+        "explanation": ""
+      },
+      {
+        "id": 56,
+        "question": "Identify the TRUE statement with respect to a Gilt Fund?",
+        "options": [
+          "The minimum investment in G-secs (as a percentage of total assets) is 70%",
+          "The minimum investment in G-secs (as a percentage of total assets) is 75%",
+          "The minimum investment in G-secs (as a percentage of total assets) is 80%",
+          "The minimum investment in G-secs (as a percentage of total assets) is 85%"
+        ],
+        "answer": "The minimum investment in G-secs (as a percentage of total assets) is 80%",
+        "explanation": ""
+      },
+      {
+        "id": 57,
+        "question": "What is the Net Asset Value (NAV) after dividend payment called?",
+        "options": [
+          "ex-Dividend NAV",
+          "ex-Load NAV",
+          "cum-Dividend NAV",
+          "Net - NAV"
+        ],
+        "answer": "ex-Dividend NAV",
+        "explanation": ""
+      },
+      {
+        "id": 58,
+        "question": "Identify the true statement as per AMFI's Code of Conduct for Intermediaries of Mutual Funds.",
+        "options": [
+          "Intermediaries should rebate some of the commission received by them to the investors",
+          "Intermediaries should abstain from making negative statements about any Asset Management Company or scheme",
+          "Intermediaries should split applications so that they can earn higher transaction charges"
+        ],
+        "answer": "Intermediaries should abstain from making negative statements about any Asset Management Company or scheme",
+        "explanation": ""
+      },
+      {
+        "id": 59,
+        "question": "Which of these statements is true with respect to a Switch transaction?",
+        "options": [
+          "Switch transaction is allowed only after one year from date of purchase",
+          "Switch transaction is similar to a purchase transaction",
+          "Switch transaction is similar to a sale transaction",
+          "Switch transaction is a redemption from one mutual fund scheme and simultaneous purchase in to another scheme"
+        ],
+        "answer": "Switch transaction is a redemption from one mutual fund scheme and simultaneous purchase in to another scheme",
+        "explanation": ""
+      },
+      {
+        "id": 60,
+        "question": "Which of these statement is TRUE with respect to Cut-off timings?",
+        "options": [
+          "Cut-off timings are prescribed by SEBI from time to time",
+          "Cut-off timings are agreed upon between the AMC and the Collection centers",
+          "Cut-off timings are different from AMC to AMC",
+          "Cut-off timings are different for different RTAs"
+        ],
+        "answer": "Cut-off timings are prescribed by SEBI from time to time",
+        "explanation": ""
+      },
+      {
+        "id": 61,
+        "question": "__________ risk arises because of difference in price movement of the derivative vis-a-vis that of the security being hedged.",
+        "options": [
+          "Model Risk",
+          "Basis Risk",
+          "Market Liquidity Risk",
+          "Credit Risk"
+        ],
+        "answer": "Basis Risk",
+        "explanation": ""
+      },
+      {
+        "id": 62,
+        "question": "Identify the TRUE statement(s): a. A diversified index will have a Beta of 1 b. Unsystematic risk can be measured by Beta c. A portfolio which has Beta of less than 1 is less risky than the market",
+        "options": [
+          "a and b",
+          "a and c",
+          "b and c",
+          "Only b"
+        ],
+        "answer": "a and c",
+        "explanation": ""
+      },
+      {
+        "id": 63,
+        "question": "The indices based on Government securities will be an appropriate benchmark for which type of funds?",
+        "options": [
+          "Credit Risk Funds",
+          "Gilt Funds",
+          "Money Market Funds",
+          "Liquid Funds"
+        ],
+        "answer": "Gilt Funds",
+        "explanation": ""
+      },
+      {
+        "id": 64,
+        "question": "Mr. X has invested Rs. 2,00,000 in a 370 day FMP and on maturity he received Rs. 2,15,832. What is the capital gain in this transaction?",
+        "options": [
+          "Rs. 7916",
+          "Rs. 13750",
+          "Rs. 15832",
+          "Insufficient Data"
+        ],
+        "answer": "Rs. 15832",
+        "explanation": ""
+      },
+      {
+        "id": 65,
+        "question": "Identify from the following what is not considered as a scheme fundamental attribute?",
+        "options": [
+          "Type of scheme",
+          "Investment objective",
+          "Investment pattern",
+          "Name of fund manager"
+        ],
+        "answer": "Name of fund manager",
+        "explanation": ""
+      },
+      {
+        "id": 66,
+        "question": "Mr. A is an existing investor in a mutual fund scheme and he is now investing Rs. 5000 in the direct plan of the scheme. What will be his net investment in the scheme after considering the transaction charges?",
+        "options": [
+          "Rs. 4950",
+          "Rs. 4900",
+          "Rs. 4875",
+          "Rs. 5000"
+        ],
+        "answer": "Rs. 5000",
+        "explanation": ""
+      },
+      {
+        "id": 67,
+        "question": "In which of these cases will the 'lock-in' in a retirement fund be lower than the prescribed 5 years?",
+        "options": [
+          "When the retirement age is earlier than 5 years from the date of investment",
+          "When the age of the investor at the time of making initial investment is not less than 50 years",
+          "When the targeted corpus is achieved before 5 years",
+          "All of the above"
+        ],
+        "answer": "When the retirement age is earlier than 5 years from the date of investment",
+        "explanation": ""
+      },
+      {
+        "id": 68,
+        "question": "Distributors can 'opt-out' of charging transaction charges __________.",
+        "options": [
+          "at AMC level",
+          "at investor level",
+          "at scheme level",
+          "at distributor level"
+        ],
+        "answer": "at distributor level",
+        "explanation": ""
+      },
+      {
+        "id": 69,
+        "question": "__________ invest in those securities which have maturity matching the maturity of the scheme.",
+        "options": [
+          "Fixed Maturity Plans",
+          "Exchange Traded Funds",
+          "ELSS Funds",
+          "High Yield Funds"
+        ],
+        "answer": "Fixed Maturity Plans",
+        "explanation": ""
+      },
+      {
+        "id": 70,
+        "question": "A person wants to create a synthetic index. Guide him as to in which of these categories the weightage of equity index would be the lowest?",
+        "options": [
+          "Super aggressive hybrid fund",
+          "Aggressive hybrid fund",
+          "Balanced hybrid fund",
+          "Conservative hybrid fund"
+        ],
+        "answer": "Conservative hybrid fund",
+        "explanation": ""
+      },
+      {
+        "id": 71,
+        "question": "What are the guidelines issued by AMFI for intermediaries known as?",
+        "options": [
+          "SEBI Brokers and Intermediaries guidelines",
+          "Know Your Distributor guidelines",
+          "AMFI Guidelines & Norms for Intermediaries (AGNI)"
+        ],
+        "answer": "AMFI Guidelines & Norms for Intermediaries (AGNI)",
+        "explanation": ""
+      },
+      {
+        "id": 72,
+        "question": "Identify the true statement with respect to measuring returns for Mutual Funds schemes.\n1. Simple Return can be calculated using the formula : Sale Price - Cost Price / Sale Price\n2. Compounded Annual Growth Rate 'CAGR' technique has been prescribed by SEBI when dividend is paid and compounding is to be considered\n3. CAGR is the recognized standard for calculating returns for investment horizon of greater than or equal to 1 year",
+        "options": [
+          "1 and 2",
+          "2 and 3",
+          "1 and 3",
+          "1,2 and 3"
+        ],
+        "answer": "2 and 3",
+        "explanation": ""
+      },
+      {
+        "id": 73,
+        "question": "Identify the TRUE statement.\n1. Retail investors can buy units of Gold ETF\n2. Banks as well as Mutual Funds, both offer gold deposit schemes\n3. Gold ETF is a closed ended fund and so the holdings are not for perpetuity",
+        "options": [
+          "Only statement 1 is true",
+          "Only statement 2 is true",
+          "Only statement 3 is true",
+          "All 1,2 and 3 are true"
+        ],
+        "answer": "Only statement 1 is true",
+        "explanation": ""
+      },
+      {
+        "id": 74,
+        "question": "The minimum investment limit in equity/equity related instruments of large cap companies for a Large Cap mutual fund scheme is __________ of total assets.",
+        "options": [
+          "70%",
+          "80%",
+          "85%",
+          "90%"
+        ],
+        "answer": "80%",
+        "explanation": ""
+      },
+      {
+        "id": 75,
+        "question": "A board resolution for investing in a mutual fund scheme is compulsorily required by __________.",
+        "options": [
+          "Non Resident Indians - NRIs",
+          "Hindu Undivided Family - HUF",
+          "Institutional Investors",
+          "Minors"
+        ],
+        "answer": "Institutional Investors",
+        "explanation": ""
+      }
+    ]
+  },
+  {
+    "mock_id": "mock_1",
+    "title": "NISM Mutual Fund Mock Test 1",
+    "questions": [
+      {
+        "id": 76,
+        "question": "__________ can be used in lieu of dividend payouts.",
+        "options": [
+          "Systematic Withdrawal Plan (SWP)",
+          "Systematic Transfer Plan (STP)",
+          "Systematic Investment Plan (SIP)",
+          "Total Redemption"
+        ],
+        "answer": "Systematic Withdrawal Plan (SWP)",
+        "explanation": ""
+      },
+      {
+        "id": 77,
+        "question": "What is the maximum permissible limit of investment a single investor can have in a scheme?",
+        "options": [
+          "5% of the corpus",
+          "10% of the corpus",
+          "20% of the corpus",
+          "25% of the corpus"
+        ],
+        "answer": "25% of the corpus",
+        "explanation": ""
+      },
+      {
+        "id": 78,
+        "question": "Which of these statement(s) is/are TRUE?\n1. There cannot be a price impact on mutual fund units due to portfolio rebalancing and/or liquidity demands on account of redemptions.\n2. Market liquidity of mutual fund units can get impacted on account of company/sector/sector related events",
+        "options": [
+          "Only 1",
+          "Only 2",
+          "Both 1 and 2"
+        ],
+        "answer": "Only 2",
+        "explanation": ""
+      },
+      {
+        "id": 79,
+        "question": "Where should the change in status of an individual from a Resident to a Non-Resident Indian updated for mutual fund investments?",
+        "options": [
+          "It should be updated with the Registrar and Transfer Agent",
+          "It should be updated with the KYC Registration Agency",
+          "It should be updated with the directly with the Mutual Fund",
+          "It can be updated with any of the three options provided"
+        ],
+        "answer": "It should be updated with the KYC Registration Agency",
+        "explanation": ""
+      },
+      {
+        "id": 80,
+        "question": "The Asset Management Company primarily compensates the mutual fund distributors through __________.",
+        "options": [
+          "Commissions",
+          "Salaries",
+          "Salary + Commission",
+          "Share in AMC's profit"
+        ],
+        "answer": "Commissions",
+        "explanation": ""
+      },
+      {
+        "id": 81,
+        "question": "The choice of benchmark for a Debt Scheme could be chosen on the basis of:\n1. Scheme Size\n2. Scheme Type\n3. Investment Universe",
+        "options": [
+          "Both 1 and 2",
+          "Both 2 and 3",
+          "Both 1 and 3",
+          "All 1,2 and 3"
+        ],
+        "answer": "Both 2 and 3",
+        "explanation": ""
+      },
+      {
+        "id": 82,
+        "question": "What is the investment in equity and equity related instruments in a Balanced Hybrid Fund?",
+        "options": [
+          "Between 20% to 30% of total assets",
+          "Between 10% to 20% of total assets",
+          "Between 40% to 60% of total assets",
+          "Between 60% to 80% of total assets"
+        ],
+        "answer": "Between 40% to 60% of total assets",
+        "explanation": ""
+      },
+      {
+        "id": 83,
+        "question": "For which mutual fund distributors is a due diligence process mandated by SEBI?",
+        "options": [
+          "A mutual fund distributor who services more than 25 investors",
+          "A mutual fund distributor who receives commission of over Rs. 50 Lakhs from a single mutual fund",
+          "A mutual fund distributor who brings in investments from investors of over Rs. 1 crore for a single mutual fund",
+          "All of the above"
+        ],
+        "answer": "All of the above",
+        "explanation": ""
+      },
+      {
+        "id": 84,
+        "question": "Identify the TRUE statements - A) Unsystematic risk is measured by its Beta B) The diversified stock index has a Beta of 1 C) An investment with a beta of 0.7 will move 7 percent when markets move by 10 percent",
+        "options": [
+          "A and B are true",
+          "B and C are true",
+          "A and C are true",
+          "All A, B and C are true"
+        ],
+        "answer": "B and C are true",
+        "explanation": ""
+      },
+      {
+        "id": 85,
+        "question": "As per SEBI Code of Conduct, mutual fund schemes portfolios should be managed in the interest of __________.",
+        "options": [
+          "Trustees",
+          "Sponsors",
+          "Brokers",
+          "All classes of unit holders"
+        ],
+        "answer": "All classes of unit holders",
+        "explanation": ""
+      },
+      {
+        "id": 86,
+        "question": "The Key Information Memorandum (KIM) is an abridged version of which of these documents?",
+        "options": [
+          "The yearly statement of the portfolio of the fund",
+          "The half yearly statement of the financial statement of the fund",
+          "The annual accounts of the fund",
+          "Scheme related documents SID and SAI"
+        ],
+        "answer": "Scheme related documents SID and SAI",
+        "explanation": ""
+      },
+      {
+        "id": 87,
+        "question": "Investments have to be made only through authorized signatories for investments by __________.",
+        "options": [
+          "Institutional investors",
+          "Hindu Undivided Family (HUF)",
+          "Non Resident Indians (NRI)",
+          "High net worth individuals (HNI)"
+        ],
+        "answer": "Institutional investors",
+        "explanation": ""
+      },
+      {
+        "id": 88,
+        "question": "If an investor claims his unclaimed redemption amount after 3 years than the payment will be based on the __________.",
+        "options": [
+          "average of the NAVs i.e. current NAV and NAV at the time of original redemption",
+          "current NAV",
+          "NAV at the end of three years",
+          "NAV at the time of original redemption"
+        ],
+        "answer": "NAV at the time of original redemption",
+        "explanation": ""
+      },
+      {
+        "id": 89,
+        "question": "Identify the factor which must be considered to determine the asset allocation for an investor?",
+        "options": [
+          "Financial goals of the investor and his financial situation",
+          "AUM of the scheme",
+          "Scheme expenses",
+          "Past performance of the scheme"
+        ],
+        "answer": "Financial goals of the investor and his financial situation",
+        "explanation": ""
+      },
+      {
+        "id": 90,
+        "question": "Identify which of these is a function of Association of Mutual Funds in India's (AMFI)?",
+        "options": [
+          "To calculate the correct NAVs",
+          "To make available the AUM, NAV and other important data of the mutual fund industry",
+          "To regulate and control insider trading",
+          "To manage the Investor Protection Fund"
+        ],
+        "answer": "To make available the AUM, NAV and other important data of the mutual fund industry",
+        "explanation": ""
+      },
+      {
+        "id": 91,
+        "question": "An investor is interested in buying some units of a Close ended fund after the NFO is over. How can he buy the same?",
+        "options": [
+          "He can buy the units on the stock exchange from market makers appointed by the mutual fund",
+          "He can buy the units on the stock exchange from other investors who were allotted the units and are interested in selling",
+          "He can buy the units from the mutual fund itself when they open the sale at periodic intervals as announced by the fund",
+          "He cannot buy units of a close ended fund"
+        ],
+        "answer": "He can buy the units on the stock exchange from other investors who were allotted the units and are interested in selling",
+        "explanation": ""
+      },
+      {
+        "id": 92,
+        "question": "Identify the true statement with respect to investments in mutual funds through Stock Exchanges?",
+        "options": [
+          "Stock exchanges have now become another important channel for mutual fund companies to sell their units to investors",
+          "One can buy mutual fund units on stock exchange but cannot sell them on stock exchange",
+          "The mutual fund units purchased through a exchange have a mandatory lock-in period of 30 days",
+          "None of the above are true"
+        ],
+        "answer": "Stock exchanges have now become another important channel for mutual fund companies to sell their units to investors",
+        "explanation": ""
+      },
+      {
+        "id": 93,
+        "question": "In case of __________, the Net Asset Value has to be declared for upto 4 decimal points.",
+        "options": [
+          "Mid Cap and Small Cap Funds",
+          "Liquid Funds",
+          "Aggressive Hybrid Funds",
+          "ELSS Funds"
+        ],
+        "answer": "Liquid Funds",
+        "explanation": ""
+      },
+      {
+        "id": 94,
+        "question": "Identify the FALSE statement.\nA - Authorised signatories have to sign the request for transactions of institutional investors in mutual funds.\nB - Even if the Memorandum of Association and Articles of Association does not permit investment in mutual funds, the company can invest in mutual fund on the basis of a Board Resolution.",
+        "options": [
+          "Statement A is false",
+          "Statement B is false",
+          "Both statements A and B are false"
+        ],
+        "answer": "Statement B is false",
+        "explanation": ""
+      },
+      {
+        "id": 95,
+        "question": "On what basis will the payment be made to an investor who claims his erstwhile unclaimed redemption amount within three years?",
+        "options": [
+          "The amount paid will based on the prevailing NAV after adding the income earned on the unclaimed profits",
+          "The amount paid will based on the NAV at the time of original redemption plus income earned on the unclaimed amount",
+          "The amount paid will based on the average of the NAV at the time original redemption and todays NAV after accounting for income earned and penalty if any"
+        ],
+        "answer": "The amount paid will based on the NAV at the time of original redemption plus income earned on the unclaimed amount",
+        "explanation": ""
+      },
+      {
+        "id": 96,
+        "question": "The form for registering a change in the default bank account has to be signed __________.",
+        "options": [
+          "by the first holder only",
+          "by all the holders of the folio",
+          "according to the mode of holding of the folio",
+          "by all the holders of the bank account"
+        ],
+        "answer": "according to the mode of holding of the folio",
+        "explanation": ""
+      },
+      {
+        "id": 97,
+        "question": "Some of the costs incurred by the Asset Management Companies to manage the mutual fund schemes can be charged to __________ in proportion to their holding of units in the scheme.",
+        "options": [
+          "Distributors",
+          "Stock Brokers",
+          "Unit holders",
+          "Independent Financial Advisors"
+        ],
+        "answer": "Unit holders",
+        "explanation": ""
+      },
+      {
+        "id": 98,
+        "question": "Identify the FALSE statement.\n1. Arbitrage funds can invest in both Futures/Options(F&O) and cash markets.\n2. The only objective of an Arbitrage fund is to provide capital appreciation.\n3. Arbitrage funds have lower risk compared to Equity Funds.",
+        "options": [
+          "Only 1",
+          "Only 2",
+          "Both 2 and 3",
+          "Both 1 and 3"
+        ],
+        "answer": "Only 2",
+        "explanation": ""
+      },
+      {
+        "id": 99,
+        "question": "When can mutual funds charge an additional expense of 0.30% of daily net assets of the scheme?",
+        "options": [
+          "If the new inflows from beyond top 30 cities are at least (a) 30 percent of gross new inflows in the scheme or (b) 15 percent of the average assets under management (year to date) of the scheme, whichever is higher",
+          "If the new inflows from beyond top 30 cities are at least (a) 20 percent of gross new inflows in the scheme or (b) 5 percent of the average assets under management (year to date) of the scheme, whichever is higher",
+          "If the new inflows from beyond top 15 cities are at least (a) 25 percent of gross new inflows in the scheme or (b) 15 percent of the average assets under management (year to date) of the scheme, whichever is higher",
+          "If the new inflows from beyond top 15 cities are at least (a) 10 percent of gross new inflows in the scheme or (b) 5 percent of the average assets under management (year to date) of the scheme, whichever is higher"
+        ],
+        "answer": "If the new inflows from beyond top 30 cities are at least (a) 30 percent of gross new inflows in the scheme or (b) 15 percent of the average assets under management (year to date) of the scheme, whichever is higher",
+        "explanation": ""
+      },
+      {
+        "id": 100,
+        "question": "Mrs. Neeta needs Rs. 5,00,000 in 3 years from now. The interest rate is 6%. By which formula can we calculate the amount which is required to be invested today to achieve the goal?",
+        "options": [
+          "500000 * (1+0.06)*3",
+          "500000 / (1+0.06)*3",
+          "500000 * (1+0.06)^3",
+          "500000 / (1+0.06)^3"
+        ],
+        "answer": "500000 / (1+0.06)^3",
+        "explanation": ""
+      }
+    ]
+  }
+]

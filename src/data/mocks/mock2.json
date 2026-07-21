@@ -1,0 +1,1131 @@
+[
+  {
+    "mock_id": "mock_2",
+    "title": "NISM Mutual Fund Mock Test 2",
+    "questions": [
+      {
+        "id": 1,
+        "question": "Which of these statement(s) is/are TRUE? A) If the mutual fund units are held in demat form, they cannot be converted in to physical form. B) When a mutual fund is redeemed or when there is a dividend pay-out, the amount will be credited to the bank account linked to the demat account for those mutual fund investors who opt for demat units.",
+        "options": [
+          "Only A is correct",
+          "Only B is correct",
+          "Both A and B are correct"
+        ],
+        "answer": "Only B is correct",
+        "explanation": ""
+      },
+      {
+        "id": 2,
+        "question": "What is the maximum percentage of holding can a single investor have in a mutual fund scheme?",
+        "options": [
+          "5%",
+          "10%",
+          "20%",
+          "25%"
+        ],
+        "answer": "25%",
+        "explanation": ""
+      },
+      {
+        "id": 3,
+        "question": "In a Contra Fund, the minimum investment in equity & equity related instruments shall be ________ of total assets.",
+        "options": [
+          "40 percent",
+          "50 percent",
+          "55 percent",
+          "65 percent"
+        ],
+        "answer": "65 percent",
+        "explanation": ""
+      },
+      {
+        "id": 4,
+        "question": "Who is NOT authorised to attest the documents submitted for Know Your Customer compliance, in case originals are not produced at the time of KYC?",
+        "options": [
+          "Notary Public",
+          "Manager of a Scheduled Commercial Bank",
+          "Mutual Fund distributor",
+          "Gazetted Officer"
+        ],
+        "answer": "Mutual Fund distributor",
+        "explanation": ""
+      },
+      {
+        "id": 5,
+        "question": "_________ is not a mutual fund distribution channel.",
+        "options": [
+          "Branches of Public sector banks",
+          "Branches of Reserve Bank of India",
+          "Branches of Private sector banks",
+          "Branches of Foreign banks"
+        ],
+        "answer": "Branches of Reserve Bank of India",
+        "explanation": ""
+      },
+      {
+        "id": 6,
+        "question": "Identify the true statement(s) - A) An Addendum must accompany the KIM. B) Addendum is considered to be a part of the Scheme Related Documents.",
+        "options": [
+          "Only A is true",
+          "Only B is true",
+          "Both A and B are true",
+          "None of them are true"
+        ],
+        "answer": "Both A and B are true",
+        "explanation": ""
+      },
+      {
+        "id": 7,
+        "question": "In which document is a commentary on the current state of economy and markets is also generally provided?",
+        "options": [
+          "Statement of Additional Information (SAI)",
+          "Key Information Memorandum (KIM)",
+          "Fund Fact Sheet",
+          "Scheme Information Document (SID)"
+        ],
+        "answer": "Fund Fact Sheet",
+        "explanation": ""
+      },
+      {
+        "id": 8,
+        "question": "A mutual fund scheme performance must always be measured relative to the _________.",
+        "options": [
+          "Asset class",
+          "Index",
+          "Investment objective",
+          "Benchmark"
+        ],
+        "answer": "Benchmark",
+        "explanation": ""
+      },
+      {
+        "id": 9,
+        "question": "Identify the true statement(s) with respect to benchmark for Sector Funds. A) Its ideal to benchmark a sector fund against an index representing the respective sector. B) Its advisable to benchmark a sector fund against a diversified fund to get the correct picture.",
+        "options": [
+          "Only A is true",
+          "Only B is true",
+          "Both A and B are true"
+        ],
+        "answer": "Only A is true",
+        "explanation": ""
+      },
+      {
+        "id": 10,
+        "question": "_________ forms the basis of appointment of a distributor by an AMC.",
+        "options": [
+          "SEBI approval",
+          "Agreement between the investor and the distributor",
+          "Power of attorney from the AMC",
+          "An agreement between the AMC and the distributor"
+        ],
+        "answer": "An agreement between the AMC and the distributor",
+        "explanation": ""
+      },
+      {
+        "id": 11,
+        "question": "Identify the true statement(s) with respect to stamping of application for Non Financial transactions of a mutual fund. A) Time stamping is relevant. B) Date stamping is pertinent. C) Date and Time stamping is done.",
+        "options": [
+          "All A, B and C are true",
+          "Only A and B are true",
+          "Only B and C are true",
+          "Only A and C are true"
+        ],
+        "answer": "Only B and C are true",
+        "explanation": ""
+      },
+      {
+        "id": 12,
+        "question": "A synopsis of the scheme related information documents is found in the _________.",
+        "options": [
+          "Statement of Additional Information - SAI",
+          "Articles of Association",
+          "Trust Deed",
+          "Key Information Memorandum - KIM"
+        ],
+        "answer": "Key Information Memorandum - KIM",
+        "explanation": ""
+      },
+      {
+        "id": 13,
+        "question": "What is the investment range for the mutual fund house to invest in debt instruments for a Balanced Hybrid Fund?",
+        "options": [
+          "20 percent and 40 percent",
+          "40 percent and 60 percent",
+          "10 percent and 30 percent",
+          "20 percent and 50 percent"
+        ],
+        "answer": "40 percent and 60 percent",
+        "explanation": ""
+      },
+      {
+        "id": 14,
+        "question": "What does 'Asset Allocation' mean?",
+        "options": [
+          "Allocating a portfolio to cash",
+          "Allocating various mutual funds to investors",
+          "Allocating units to unit holders",
+          "Allocating a portfolio to different asset classes"
+        ],
+        "answer": "Allocating a portfolio to different asset classes",
+        "explanation": ""
+      },
+      {
+        "id": 15,
+        "question": "For which of the following fund can NSE's MIBOR be used as an benchmark?",
+        "options": [
+          "ELSS Fund",
+          "Liquid Fund",
+          "5 year constant maturity G-sec fund",
+          "Long duration fund"
+        ],
+        "answer": "Liquid Fund",
+        "explanation": ""
+      },
+      {
+        "id": 16,
+        "question": "What is fixed in a Closed-end fund?",
+        "options": [
+          "The Net Asset Value",
+          "The Rate of Return",
+          "The Unit Capital",
+          "The Market Price"
+        ],
+        "answer": "The Unit Capital",
+        "explanation": ""
+      },
+      {
+        "id": 17,
+        "question": "Which document has the statutory information about the mutual fund or AMC, that is offering the scheme.",
+        "options": [
+          "Scheme Information Document (SID)",
+          "Statement of Additional Information (SAI)",
+          "Red Herring Prospectus",
+          "Fund Fact Sheet"
+        ],
+        "answer": "Statement of Additional Information (SAI)",
+        "explanation": ""
+      },
+      {
+        "id": 18,
+        "question": "Short term capital loss from an investment can be set off against _________.",
+        "options": [
+          "short term capital gains only",
+          "short term capital gain or long term capital gain",
+          "long term capital gains only",
+          "short term capital loss cannot be set off"
+        ],
+        "answer": "short term capital gain or long term capital gain",
+        "explanation": ""
+      },
+      {
+        "id": 19,
+        "question": "In case a fund manager is managing more than six funds, then _________ in all performance related advertisements.",
+        "options": [
+          "the total number of schemes managed by him has to be disclosed",
+          "performance data need not be given",
+          "performance data of top 2 and bottom 2 schemes has to be disclosed",
+          "performance data of top 3 and bottom 3 schemes has to be disclosed"
+        ],
+        "answer": "performance data of top 3 and bottom 3 schemes has to be disclosed",
+        "explanation": ""
+      },
+      {
+        "id": 20,
+        "question": "Among these funds, which will have the lowest Interest Rate Risk?",
+        "options": [
+          "Money market fund",
+          "Diversified Equity Fund",
+          "Pharma Sector fund",
+          "Dynamic Bond Fund"
+        ],
+        "answer": "Money market fund",
+        "explanation": ""
+      },
+      {
+        "id": 21,
+        "question": "An existing bond fund will tend to lose value when market interest rates _________.",
+        "options": [
+          "Rise",
+          "Fall",
+          "remains constant",
+          "are equal to yields"
+        ],
+        "answer": "Rise",
+        "explanation": ""
+      },
+      {
+        "id": 22,
+        "question": "What does financial goal setting involve?",
+        "options": [
+          "Determination of risk profile",
+          "Estimating the amount required for a major life event",
+          "Determining asset allocation"
+        ],
+        "answer": "Estimating the amount required for a major life event",
+        "explanation": ""
+      },
+      {
+        "id": 23,
+        "question": "In which of the following cases is the transaction charge to be paid to the mutual fund distributor, deducted from the gross investment of the investor?",
+        "options": [
+          "When the investor purchases mutual fund units worth Rs 5000 through a mutual fund distributor",
+          "When the investor purchases mutual fund units worth Rs 10000 through a mutual fund distributor",
+          "When the investor purchases mutual fund units worth Rs 5000 through the website of the mutual fund",
+          "When the investor purchases mutual fund units worth Rs 10000 through the website of the mutual fund"
+        ],
+        "answer": "When the investor purchases mutual fund units worth Rs 10000 through a mutual fund distributor",
+        "explanation": ""
+      },
+      {
+        "id": 24,
+        "question": "In a Corporate Bond fund, the minimum investment in highest rated corporate bonds is _______ percent of the total assets.",
+        "options": [
+          "50",
+          "60",
+          "70",
+          "80"
+        ],
+        "answer": "80",
+        "explanation": ""
+      },
+      {
+        "id": 25,
+        "question": "When a dividend is paid, the NAV of the units ________ to that extent.",
+        "options": [
+          "rises",
+          "falls",
+          "There is no change"
+        ],
+        "answer": "falls",
+        "explanation": ""
+      }
+    ]
+  },
+  [
+    {
+      "id": 26,
+      "question": "An investor already has a folio in a mutual fund scheme where he is a joint holder. Now he wants to do additional investments in the same scheme as a sole holder. How can he make the change?",
+      "options": [
+        "He will have to do the investments under a new folio and select the mode of holding as single.",
+        "He can do the investments by mentioning the mode of holding in the application as single to apply only for the fresh investments being made.",
+        "He can do the investment by changing the mode of holding for the additional units after the investment has been made."
+      ],
+      "answer": "He will have to do the investments under a new folio and select the mode of holding as single."
+    },
+    {
+      "id": 27,
+      "question": "Information under Foreign Account Tax Compliance Act (FATCA) is to be provided _________.",
+      "options": [
+        "Only if the investment is made from a foreign bank account",
+        "Only if the country of birth/citizenship/nationality/tax residency is other than India",
+        "Only if an NRI is doing the investment",
+        "Only if the investor is a resident of USA or Europe"
+      ],
+      "answer": "Only if the country of birth/citizenship/nationality/tax residency is other than India"
+    },
+    {
+      "id": 28,
+      "question": "One of the objectives of _________ is to undertake nationwide investor awareness programme to promote proper understanding of the concept and working of mutual funds.",
+      "options": [
+        "SEBI",
+        "BSE / NSE",
+        "AMFI",
+        "NISM"
+      ],
+      "answer": "AMFI"
+    },
+    {
+      "id": 29,
+      "question": "Decisions in Tactical Asset Allocation are taken on the basis of _________.",
+      "options": [
+        "Likely behaviour of the markets",
+        "Risk profile of the investor",
+        "Income level of the investor",
+        "All of the above"
+      ],
+      "answer": "Likely behaviour of the markets"
+    },
+    {
+      "id": 30,
+      "question": "Which of these funds has the highest risk?",
+      "options": [
+        "Index Funds",
+        "Diversified Equity fund",
+        "Long Duration Funds",
+        "Gilt Funds"
+      ],
+      "answer": "Diversified Equity fund"
+    },
+    {
+      "id": 31,
+      "question": "Which type of Hybrid Fund has the least exposure to equity?",
+      "options": [
+        "Aggressive Hybrid Fund",
+        "Balanced Hybrid Fund",
+        "Conservative Hybrid Fund",
+        "Arbitrage Hybrid Fund"
+      ],
+      "answer": "Conservative Hybrid Fund"
+    },
+    {
+      "id": 32,
+      "question": "At what price can investors buy or sell units of an open-ended fund after the New Fund Offer?",
+      "options": [
+        "The NAV of the mutual fund units",
+        "The New Fund Offer (NFO) price",
+        "The face value",
+        "The monthly average price"
+      ],
+      "answer": "The NAV of the mutual fund units"
+    },
+    {
+      "id": 33,
+      "question": "If a third party payment is to be made for subscribing to a mutual fund scheme, then which of the following is/are essentially required?",
+      "options": [
+        "The minimum investment has to be Rs. 50,000",
+        "The third party has to provide PAN details and also comply with the KYC norms",
+        "The third party should also have a folio with the mutual fund",
+        "All of the above"
+      ],
+      "answer": "The third party has to provide PAN details and also comply with the KYC norms"
+    },
+    {
+      "id": 34,
+      "question": "A mutual fund scheme can invest ________ in the equity instruments of a company.",
+      "options": [
+        "5% of the net assets",
+        "10% of the net assets",
+        "15% of the net assets",
+        "25% of the net assets"
+      ],
+      "answer": "10% of the net assets"
+    },
+    {
+      "id": 35,
+      "question": "When compared to open ended funds, investors in close ended funds face a higher level of _________.",
+      "options": [
+        "Credit risk",
+        "Liquidity risk",
+        "Market risk",
+        "Investment risk"
+      ],
+      "answer": "Liquidity risk"
+    },
+    {
+      "id": 36,
+      "question": "When is the Statement of Additional Information (SAI) updated?",
+      "options": [
+        "Every month",
+        "Before 10th of January and 10th of July of every six months",
+        "Every three months",
+        "Before the end of 3 months of every financial year"
+      ],
+      "answer": "Before 10th of January and 10th of July of every six months"
+    },
+    {
+      "id": 37,
+      "question": "Identify the true statement(s) with respect to benchmark for mutual fund schemes. A) For International Equity fund, the ideal benchmark will be BSE 500 index as it is a very broad based index covering 500 companies. B) For Gold ETF, gold prices will be the ideal benchmark.",
+      "options": [
+        "Only A is correct",
+        "Only B is correct",
+        "Both A and B are correct",
+        "Neither A nor B is correct"
+      ],
+      "answer": "Only B is correct"
+    },
+    {
+      "id": 38,
+      "question": "Which of these statement(s) is/are true? A. In equity investments, the probability of losing money over a long term is lesser than losing money in the short term. B. Fundamental Analysis consists of studying the financial statements of a company and the candle stick charts.",
+      "options": [
+        "Only A is correct",
+        "Only B is correct",
+        "Both A and B are correct",
+        "None of the above"
+      ],
+      "answer": "Only A is correct"
+    },
+    {
+      "id": 39,
+      "question": "Can the fundamental attributes of scheme be changed? If yes - how?",
+      "options": [
+        "Yes- but with the consent of 100% of the unit holders.",
+        "Yes - with the permission of SEBI and AMFI.",
+        "Yes - but this should be communicated to unit holders who should be provided an option to exit the scheme.",
+        "No - the fundamental attributes cannot be changed as it is based on these attributes that investors have invested their money."
+      ],
+      "answer": "Yes - but this should be communicated to unit holders who should be provided an option to exit the scheme."
+    }
+  ],
+  [
+    {
+      "id": 40,
+      "question": "Who issues a due diligence certificate stating compliance with all legal formalities at the time of making a new offer of mutual fund units?",
+      "options": [
+        "Board of Trustees",
+        "AMC",
+        "Compliance Officer",
+        "Custodian"
+      ],
+      "answer": "AMC"
+    },
+    {
+      "id": 41,
+      "question": "In a mutual fund application form, if 'Direct' is mentioned in the space provided for ARN and the choice of regular plan is indicated then the application will be considered as _________.",
+      "options": [
+        "Direct plan application",
+        "Regular plan application",
+        "Incomplete and rejected",
+        "Incomplete and sent to the investor for completion"
+      ],
+      "answer": "Incomplete and rejected"
+    },
+    {
+      "id": 42,
+      "question": "Which information has to be provided by a normal investor to be identified as an existing investor in the mutual fund?",
+      "options": [
+        "PAN",
+        "PEKRN",
+        "Folio Number",
+        "KYC acknowledgement"
+      ],
+      "answer": "Folio Number"
+    },
+    {
+      "id": 43,
+      "question": "The AMFI Code of Ethics (ACE) sets out _________.",
+      "options": [
+        "The standards of good practices to be followed by the AMCs in their operations and in their dealings with investors, intermediaries and the public.",
+        "The standards of good practices to be followed by the AMCs in their operations and in their dealings with mass media.",
+        "The standards of good practices to be followed by fund distributors in their dealings with AMFI, AMCs and investors.",
+        "The standards of good practices to be followed by fund managers in their dealings with AMFI and investors."
+      ],
+      "answer": "The standards of good practices to be followed by the AMCs in their operations and in their dealings with investors, intermediaries and the public."
+    },
+    {
+      "id": 44,
+      "question": "How often does a mutual fund disclose the information on Total Expense Ratio charged to a mutual fund scheme and where is this published?",
+      "options": [
+        "Daily - on the mutual fund website",
+        "Weekly - on the mutual fund website",
+        "Once a month in the Fund Factsheet",
+        "Once a year when it makes the mandatory disclosures to SEBI and AMFI"
+      ],
+      "answer": "Daily - on the mutual fund website"
+    },
+    {
+      "id": 45,
+      "question": "If there is a breach of the Code of Conduct by an intermediary and a second violation by the intermediary is proved then the registration of the intermediary is _________.",
+      "options": [
+        "Not renewed",
+        "Cancelled",
+        "Suspended",
+        "Withheld"
+      ],
+      "answer": "Cancelled"
+    },
+    {
+      "id": 46,
+      "question": "If a Segregated portfolio is created, it shall be effective from _________.",
+      "options": [
+        "The day of credit event",
+        "Seven days prior to the credit event",
+        "One year from the date of the credit event",
+        "The day that security was bought in the portfolio"
+      ],
+      "answer": "The day of credit event"
+    },
+    {
+      "id": 47,
+      "question": "Where is the information regarding investor service centers, minimum investment amount and how to make the purchases of mutual fund mentioned?",
+      "options": [
+        "Application Form",
+        "Nomination Form",
+        "Transaction Slip",
+        "Key Information Memorandum (KIM)"
+      ],
+      "answer": "Key Information Memorandum (KIM)"
+    },
+    {
+      "id": 48,
+      "question": "Which is the first step that a mutual fund distributor should take in building a mutual fund portfolio for his investors?",
+      "options": [
+        "He should list the best performing funds for the investor to select.",
+        "He should set the financial goals of the investor.",
+        "He should invest the amount in a liquid fund and set a Systematic Transfer Plan in good equity funds.",
+        "He should list good equity funds with the lowest expense ratio for the investor to select."
+      ],
+      "answer": "He should set the financial goals of the investor."
+    },
+    {
+      "id": 49,
+      "question": "Which of the statement is true with respect to applicability of TDS in case of capital gains from mutual fund units?",
+      "options": [
+        "There is NIL TDS on capital gains in mutual fund for all investors.",
+        "TDS is required to be deducted at 10 percent on all declared dividend.",
+        "All capital gains from mutual fund investments are subject to TDS @ 10%.",
+        "TDS is not applicable on capital gains for resident individuals but is applicable for Non Resident Individuals (NRI)."
+      ],
+      "answer": "TDS is not applicable on capital gains for resident individuals but is applicable for Non Resident Individuals (NRI)."
+    },
+    {
+      "id": 50,
+      "question": "Which investor need not provide a PAN card at the time of making a mutual fund investment?",
+      "options": [
+        "Investor who is investing up to Rs. 50,000 in a mutual fund scheme (excluding SIPs) per year per mutual fund.",
+        "Investor who is investing up to Rs. 50,000 in a mutual fund scheme (including SIPs) per year per mutual fund.",
+        "Investor who is investing up to Rs. 1,00,000 in a mutual fund scheme (excluding SIPs) per year per mutual fund.",
+        "Investor who is investing up to Rs. 1,00,000 in a mutual fund scheme (including SIPs) per year per mutual fund."
+      ],
+      "answer": "Investor who is investing up to Rs. 50,000 in a mutual fund scheme (excluding SIPs) per year per mutual fund."
+    }
+  ],
+  [
+    {
+      "question_number": 51,
+      "question": "Which transaction of an open ended fund is based on the Net Asset Value (NAV) pricing?",
+      "options": [
+        "Purchase of units",
+        "Redemption of units",
+        "Both purchase and redemption of units"
+      ],
+      "correct_answer": "Both purchase and redemption of units"
+    },
+    {
+      "question_number": 52,
+      "question": "In case of a securitized asset, ________ will not be an originator to a Special Purpose Vehicle (SVP)?",
+      "options": [
+        "housing finance company",
+        "non-banking finance company",
+        "commercial bank",
+        "RBI"
+      ],
+      "correct_answer": "RBI"
+    },
+    {
+      "question_number": 53,
+      "question": "What is Indexation?",
+      "options": [
+        "Reduction of short and long term capital gains tax by using an index based calculation.",
+        "Benchmarking the index fund against a suitable index like Sensex / Nifty.",
+        "Adjusting the cost of acquisition upwards to reflect the impact of inflation.",
+        "Adjusting the cost of acquisition downward to reflect the impact of inflation."
+      ],
+      "correct_answer": "Adjusting the cost of acquisition upwards to reflect the impact of inflation."
+    },
+    {
+      "question_number": 54,
+      "question": "As per SEBI rules, commissions cannot be paid to _________.",
+      "options": [
+        "Brokers of the stock exchange",
+        "Banks",
+        "Sponsor distributors",
+        "Investors"
+      ],
+      "correct_answer": "Investors"
+    },
+    {
+      "question_number": 55,
+      "question": "To become a mutual fund distributor in India, one has to pass an exam which is conducted by _________.",
+      "options": [
+        "Securities and Exchange Board of India - SEBI",
+        "National Stock Exchange - NSE NCFM",
+        "National Institute of Securities Markets - NISM",
+        "Association of Mutual Funds in India's - AMFI"
+      ],
+      "correct_answer": "National Institute of Securities Markets - NISM"
+    },
+    {
+      "question_number": 56,
+      "question": "Which of these documents is not required to be submitted for investing in mutual funds by a charitable organisation?",
+      "options": [
+        "List of authorized signatories",
+        "Trust deed",
+        "Board resolution",
+        "Memorandum and Articles of Association"
+      ],
+      "correct_answer": "Memorandum and Articles of Association"
+    },
+    {
+      "question_number": 57,
+      "question": "Mr. Sandesh invests Rs 75 lakh in a Gilt Fund and gives a local cheque at 3.30 pm. What will be the applicable NAV for allotment of units?",
+      "options": [
+        "NAV of the business day on which the funds are available for utilisation",
+        "same day NAV if received before cut off time",
+        "Closing NAV of the next business day",
+        "closing NAV of day immediately preceding the date of application"
+      ],
+      "correct_answer": "NAV of the business day on which the funds are available for utilisation"
+    },
+    {
+      "question_number": 58,
+      "question": "What is the time duration in which SEBI has to approve the scheme related documents?",
+      "options": [
+        "7 working days",
+        "3 working days",
+        "14 working days",
+        "SEBI does not approve the documents. It gives its observations."
+      ],
+      "correct_answer": "SEBI does not approve the documents. It gives its observations."
+    },
+    {
+      "question_number": 59,
+      "question": "Identify the true statement(s) with respect to Scheme Performance Disclosures?",
+      "options": [
+        "A) The data related to fund performance of all mutual funds is available on the AMFI website.",
+        "B) SEBI has mandated disclosure of performance data by all the AMCs.",
+        "Only A is true",
+        "Only B is true",
+        "Both A and B are true",
+        "Both A and B are false"
+      ],
+      "correct_answer": "Both A and B are true"
+    },
+    {
+      "question_number": 60,
+      "question": "To measure the fund managers' performance, the difference between scheme's actual return and its optimal return is calculated and this is known as _________.",
+      "options": [
+        "Alpha",
+        "Beta",
+        "Sharpe",
+        "Treynor"
+      ],
+      "correct_answer": "Alpha"
+    },
+    {
+      "question_number": 61,
+      "question": "Who has the responsibility of overseeing legal compliance in a mutual fund?",
+      "options": [
+        "The Custodian",
+        "The Sponsors",
+        "The AMC",
+        "The Trustees"
+      ],
+      "correct_answer": "The Trustees"
+    },
+    {
+      "question_number": 62,
+      "question": "A mutual fund manager is planning to invest in Indian pharma companies as these companies are setting up new manufacturing capacities. Identify the investment style of the fund manager.",
+      "options": [
+        "Value investment style",
+        "Cyclical investment style",
+        "Target investment style",
+        "Growth investment style"
+      ],
+      "correct_answer": "Growth investment style"
+    },
+    {
+      "question_number": 63,
+      "question": "On which of the following factors does returns from an international fund depend on?",
+      "options": [
+        "Asset Class performance",
+        "Foreign currency exchange rates",
+        "Both 1 and 2"
+      ],
+      "correct_answer": "Both 1 and 2"
+    },
+    {
+      "question_number": 64,
+      "question": "The Securities Transaction Tax levied on re-purchase of units of debt mutual funds is _________.",
+      "options": [
+        "0.001 %",
+        "0.025 %",
+        "0.25%",
+        "STT is not applicable"
+      ],
+      "correct_answer": "STT is not applicable"
+    },
+    {
+      "question_number": 65,
+      "question": "Identify the true statement with respect to Total Expense Ratio?",
+      "options": [
+        "The AMC is not allowed to change the Total Expense Ratio of a scheme during its entire life time.",
+        "The AMC can change the Total Expense Ratio and it need not be communicated to the unit holders as its an internal matter.",
+        "The AMC can change the Total Expense Ratio and it has to be communicated to all the unit holders.",
+        "There is no term as - Total Expense Ratio for a mutual fund scheme."
+      ],
+      "correct_answer": "The AMC can change the Total Expense Ratio and it has to be communicated to all the unit holders."
+    },
+    {
+      "question_number": 66,
+      "question": "In case of any conflict between the Principles of Fair Valuation and AMC's Valuation Guidelines,",
+      "options": [
+        "The Valuation Guidelines will prevail",
+        "The Principles of Fair Valuation will prevail",
+        "Both are same so there will never be a conflict",
+        "SEBI will decide which is correct"
+      ],
+      "correct_answer": "The Principles of Fair Valuation will prevail"
+    },
+    {
+      "question_number": 67,
+      "question": "A _________ investor will prefer lower risk and will settle for a lower return.",
+      "options": [
+        "Aggressive",
+        "Adventurous",
+        "Moderate",
+        "Conservative"
+      ],
+      "correct_answer": "Conservative"
+    },
+    {
+      "question_number": 68,
+      "question": "An investor chooses a mutual fund scheme based on whether his / her _________ matches with that of the scheme.",
+      "options": [
+        "Investment period",
+        "Investment objective",
+        "Investment strategy"
+      ],
+      "correct_answer": "Investment objective"
+    },
+    {
+      "question_number": 69,
+      "question": "Identify the true statement(s) - A) Individuals can register upto five bank accounts with a mutual fund. B) A Non-Individual can register upto ten bank accounts with a mutual fund.",
+      "options": [
+        "Only A is correct",
+        "Only B is correct",
+        "Both A and B are correct",
+        "Both A and B are incorrect"
+      ],
+      "correct_answer": "Both A and B are correct"
+    },
+    {
+      "question_number": 70,
+      "question": "The investors of a mutual fund can terminate the AMC or wind up a scheme if ________ % or more of the unit holders agree to it.",
+      "options": [
+        "50%",
+        "60%",
+        "70%",
+        "75%"
+      ],
+      "correct_answer": "75%"
+    },
+    {
+      "question_number": 71,
+      "question": "Which of the following statement is true with respect to 'Mark to Market'?",
+      "options": [
+        "Securities in the portfolio are valued at current market prices.",
+        "Securities in the portfolio are valued at 52 week high prices.",
+        "Securities in the portfolio are valued at 52 week low prices.",
+        "Securities in the portfolio are valued at purchase price."
+      ],
+      "correct_answer": "Securities in the portfolio are valued at current market prices."
+    },
+    {
+      "question_number": 72,
+      "question": "Identify the true statement(s) - A) Beta is a measure of risk only for equity schemes. B) Variance is a measure of risk for both debt and equity schemes. C) A fall in prices of the debt securities due to default etc is known as a 'credit event'.",
+      "options": [
+        "Only A and B are true",
+        "Only A and C are true",
+        "Only B and C are true",
+        "All A, B and C are true"
+      ],
+      "correct_answer": "Only B and C are true"
+    },
+    {
+      "question_number": 73,
+      "question": "The units of a Close-ended mutual fund are traded between the unit holders/investors and _________ on the stock exchange.",
+      "options": [
+        "The Mutual Fund",
+        "Other unit holders/investors",
+        "Specially appointed market makers to enhance liquidity",
+        "The Sponsors"
+      ],
+      "correct_answer": "Other unit holders/investors"
+    },
+    {
+      "question_number": 74,
+      "question": "Identify which statement is true?",
+      "options": [
+        "Investors cannot hold the units of a mutual fund in fraction of 1 unit.",
+        "Investors can hold the units of a mutual fund in fraction of 1 unit.",
+        "Investors can hold the units of a mutual fund in market lots of 50 units.",
+        "Investors can hold the units of a mutual fund in market lots of 100 units."
+      ],
+      "correct_answer": "Investors can hold the units of a mutual fund in fraction of 1 unit."
+    },
+    {
+      "question_number": 75,
+      "question": "AMCs has to put in place a due diligence process to regulate distributors who _________.",
+      "options": [
+        "has received commission received of over Rs. 25 Lakhs from a single mutual fund.",
+        "has raised AUM of over Rs. 25 crores from non-institutional investors.",
+        "has presence in more than 20 locations.",
+        "All of the above"
+      ],
+      "correct_answer": "All of the above"
+    },
+    {
+      "question_number": 76,
+      "question": "From which of these can the mutual fund NOT distribute dividends?",
+      "options": [
+        "Income accruals",
+        "Dividends which are received from equity investments",
+        "Realized gain from sale of investments",
+        "Unrealized appreciation in value of investments"
+      ],
+      "correct_answer": "Unrealized appreciation in value of investments"
+    },
+    {
+      "question_number": 77,
+      "question": "If one wants to know the General Risk Factors, then which document should be read?",
+      "options": [
+        "Fund Fact Sheet",
+        "Documents filed with SEBI",
+        "Key information memorandum (KIM)",
+        "Scheme Information Document (SID)"
+      ],
+      "correct_answer": "Scheme Information Document (SID)"
+    },
+    {
+      "question_number": 78,
+      "question": "_________ is considered as an Institutional Investor.",
+      "options": [
+        "Non-Resident Indians",
+        "Trusts",
+        "Persons of Indian Origin (PIO)",
+        "High Networth Individuals"
+      ],
+      "correct_answer": "Trusts"
+    },
+    {
+      "question_number": 79,
+      "question": "Which of these is a Passive Fund? A) Gold Sector Fund B) Gold Mining Companies Fund C) Gold Exchange Traded Fund D) Gilt Funds",
+      "options": [
+        "Both A and B",
+        "Only D",
+        "Only C",
+        "All A, B, C and D"
+      ],
+      "correct_answer": "Only C"
+    },
+    {
+      "question_number": 80,
+      "question": "A person who wants to retain liquidity in his investments will invest in _________.",
+      "options": [
+        "ELSS Schemes",
+        "Fixed Deposits",
+        "PPFs",
+        "Liquid Funds"
+      ],
+      "correct_answer": "Liquid Funds"
+    },
+    {
+      "question_number": 81,
+      "question": "The empanelment of a mutual fund distributor by an Asset Management Company can be terminated _________.",
+      "options": [
+        "In case all the investors of the distributors shift to direct plans.",
+        "When the term of empanelment is over.",
+        "Any time by the AMC.",
+        "All of the above"
+      ],
+      "correct_answer": "All of the above"
+    },
+    {
+      "question_number": 82,
+      "question": "Identify the false statement(s). A) The best strategy in selecting a mutual fund scheme is that based on its past performance. B) When an investor wants to redeem from a scheme, the distributor must suggest redemption from the scheme with the maximum exit load.",
+      "options": [
+        "Only statement A is false",
+        "Only statement B is false",
+        "Both statements A and B are false"
+      ],
+      "correct_answer": "Both statements A and B are false"
+    },
+    {
+      "question_number": 83,
+      "question": "Identify the true statement with respect to 'Unclaimed Dividend' in mutual fund schemes.",
+      "options": [
+        "If the plan is a regular plan, then it is the distributors responsibility that the investor claims the dues.",
+        "It is the sole responsibility of the investor that he/she claims the dues.",
+        "The Asset Management Company (AMC) is expected to make a continuous effort to remind the investors through letters to claim their dues.",
+        "All of the above are true"
+      ],
+      "correct_answer": "The Asset Management Company (AMC) is expected to make a continuous effort to remind the investors through letters to claim their dues."
+    },
+    {
+      "question_number": 84,
+      "question": "A minor has one more year to become a major. A 3 year SIP is started in the minors folio. Which of the following statement is true in this case?",
+      "options": [
+        "The SIP will be registered for 3 years",
+        "The SIP will be registered for only 2 years",
+        "The SIP will be registered for only 1 year till the investor attains majority",
+        "The SIP will be registered for 3 years from the date of attaining majority"
+      ],
+      "correct_answer": "The SIP will be registered for only 1 year till the investor attains majority"
+    },
+    {
+      "question_number": 85,
+      "question": "What will happen if one of the joint holders of a mutual fund folio dies?",
+      "options": [
+        "The folio will be cancelled and the amount refunded.",
+        "The units will be transferred to nominee/s.",
+        "The units will be transferred to heir of deceased holder.",
+        "The units will continue to be held by surviving joint holders."
+      ],
+      "correct_answer": "The units will continue to be held by surviving joint holders."
+    },
+    {
+      "question_number": 86,
+      "question": "Who applies to SEBI for the registration of a Mutual Fund?",
+      "options": [
+        "The Asset Management Company (AMC)",
+        "Board of Trustees",
+        "The Sponsors",
+        "Chief Fund Manager"
+      ],
+      "correct_answer": "The Sponsors"
+    },
+    {
+      "question_number": 87,
+      "question": "When there is a need to withdraw money from a scheme (i.e. repurchase / redemption), the distributor must assess the implications of ________ and ________ on the investors portfolio.",
+      "options": [
+        "entry loads and exit loads",
+        "capital gains tax and exit loads",
+        "capital gains tax and entry loads",
+        "entry loads and dividend tax"
+      ],
+      "correct_answer": "capital gains tax and exit loads"
+    },
+    {
+      "question_number": 88,
+      "question": "Identify the false statement with respect to mutual fund scheme related documents.",
+      "options": [
+        "KIM and SID are two broad types of scheme documents.",
+        "SID has details of the particular scheme.",
+        "SAI has statutory information about the mutual fund.",
+        "KIM is essentially a summary of the SID and SAI."
+      ],
+      "correct_answer": "KIM is essentially a summary of the SID and SAI."
+    },
+    {
+      "question_number": 89,
+      "question": "Who handles the appeals which are made against the rulings of SEBI?",
+      "options": [
+        "Company Law Board",
+        "AMFI",
+        "Securities Appellate Tribunal",
+        "High Court"
+      ],
+      "correct_answer": "Securities Appellate Tribunal"
+    },
+    {
+      "question_number": 90,
+      "question": "Identify the true statement(s) - A) The nominee is the beneficial owner of the mutual fund units. B) Nomination does not create any title or beneficial interest in the units in favour of the nominee after the death of the unit-holder.",
+      "options": [
+        "Only A is true",
+        "Only B is true",
+        "Both A and B are true",
+        "Both A and B are false"
+      ],
+      "correct_answer": "Only B is true"
+    },
+    {
+      "question_number": 91,
+      "question": "A trader believes that he can always outperform the market. This is an example of ____ bias.",
+      "options": [
+        "Recency",
+        "Overconfidence / Optimism",
+        "Herd Mentality",
+        "Anchoring"
+      ],
+      "correct_answer": "Overconfidence / Optimism"
+    },
+    {
+      "question_number": 92,
+      "question": "Identify the TRUE statement(s) a) In an Assured Return scheme, if the scheme is not able to pay the assured return amount then the guarantor has to pay the same. b) Investor returns might vary from the scheme returns on account of choices regarding investment schedule. c) The returns published in a mutual fund advertisement factor the entry or exit load, as may be applicable.",
+      "options": [
+        "'b' and 'c' are true",
+        "'a' and 'c' are true",
+        "'a' and 'b' are true",
+        "All 'a', 'b' and 'c' are true"
+      ],
+      "correct_answer": "'a' and 'b' are true"
+    },
+    {
+      "question_number": 93,
+      "question": "Identify the TRUE statement?",
+      "options": [
+        "Mutual funds which are bank sponsored are regulated by RBI and not SEBI.",
+        "SEBI and AMFI both regulate mutual funds in India.",
+        "Stock Exchanges regulate mutual funds in India.",
+        "SEBI regulates mutual funds in India."
+      ],
+      "correct_answer": "SEBI regulates mutual funds in India."
+    },
+    {
+      "question_number": 94,
+      "question": "Mr. Suresh invests Rs 2,00,000 in a mutual fund with a facevalue of Rs 10 and NAV of Rs. 50. How many units will be allotted to him?",
+      "options": [
+        "4000 units",
+        "20000 units",
+        "Will be lower than 4000 units due to entry load",
+        "Will be lower than 20000 units due to entry load"
+      ],
+      "correct_answer": "4000 units"
+    },
+    {
+      "question_number": 95,
+      "question": "Commodities as an asset class does not include _________.",
+      "options": [
+        "Art",
+        "Fibers",
+        "Spices",
+        "Energy products"
+      ],
+      "correct_answer": "Art"
+    },
+    {
+      "question_number": 96,
+      "question": "Which of these is NOT a function of Registrars and Transfer Agents?",
+      "options": [
+        "Maintaining investors records",
+        "Processing redemption and dividend payouts",
+        "Analysing mutual fund performance and making it available to investors",
+        "Updating unit capital of fund"
+      ],
+      "correct_answer": "Analysing mutual fund performance and making it available to investors"
+    },
+    {
+      "question_number": 97,
+      "question": "Which expenses can be charged by the AMC to a mutual fund scheme?",
+      "options": [
+        "Expenses which are incurred to manage the fund.",
+        "Expenses which are incurred to launch the fund.",
+        "Expenses which are incurred by the AMC.",
+        "Expenses which are incurred by the investors in buying the fund."
+      ],
+      "correct_answer": "Expenses which are incurred to manage the fund."
+    },
+    {
+      "question_number": 98,
+      "question": "Mutual funds must publish their unaudited accounts once every six months _________.",
+      "options": [
+        "on the AMFI website",
+        "on the AMC website",
+        "on the SEBI website",
+        "in atleast two English newspaper"
+      ],
+      "correct_answer": "in atleast two English newspaper"
+    },
+    {
+      "question_number": 99,
+      "question": "In case the units are pledged, the unit holder _________.",
+      "options": [
+        "can sell the units after the lockin period.",
+        "cannot sell the units.",
+        "cannot sell but can switch the units to another scheme.",
+        "cannot do additional purchase."
+      ],
+      "correct_answer": "cannot sell the units."
+    },
+    {
+      "question_number": 100,
+      "question": "Identify the false statement(s) - A) Share certificate is a physical asset. B) Debenture is a physical asset as the paper on which it is printed has value.",
+      "options": [
+        "Statement A is false",
+        "Statement B is false",
+        "Both statements A and B are false"
+      ],
+      "correct_answer": "Statement B is false"
+    }
+  ]
+]

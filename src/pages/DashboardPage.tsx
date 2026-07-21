@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
+
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { testSeries } from '../data/questions';
+import { allMocks } from '../data/allMocks';
 import { TrendingUp, LogOut, Clock, BookOpen, Award, ChevronRight, ChartBar as BarChart2, CircleCheck as CheckCircle, Circle as XCircle, Target, User } from 'lucide-react';
 
 interface Attempt {
@@ -118,41 +119,61 @@ export default function DashboardPage() {
               Available Mock Tests
             </h2>
 
-           <div className="space-y-6">
+            <div className="space-y-4">
+              {allMocks.map((series) => {
+                const attemptsFor = attempts.filter(
+                  (a) => a.test_id === series.id
+                );
 
-  <div
-    onClick={() => navigate("/research-analyst")}
-    className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700 transition-all cursor-pointer group"
-  >
+                const best = attemptsFor.length > 0
+                  ? Math.max(...attemptsFor.map(a => a.percentage))
+                  : null;
 
-    <div className="flex items-center justify-between">
+                return (
+                  <div
+                    key={series.id}
+                    className="bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700 transition-all"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <h3 className="text-white font-semibold">
+                          {series.name}
+                        </h3>
 
-      <div>
-        <h3 className="text-white font-semibold text-lg group-hover:text-blue-300">
-          NISM Research Analyst
-        </h3>
+                        <p className="text-gray-500 text-sm mt-1">
+                          {series.description}
+                        </p>
 
-        <p className="text-gray-500 text-sm mt-2">
-          Practice with 5 Research Analyst mock tests
-        </p>
+                        <div className="flex gap-4 text-xs text-gray-400 mt-3">
+                          <span>⏱ {series.duration} mins</span>
+                          <span>📚 {series.totalQuestions} Questions</span>
+                          <span>🎯 Pass: {series.passingPercentage}%</span>
+                          {series.negativeMarking > 0 && (
+                            <span>❌ Negative: {series.negativeMarking}</span>
+                          )}
+                        </div>
 
-        <div className="flex items-center gap-2 mt-4 text-xs text-gray-400">
-          <BookOpen size={14}/>
-          5 Mock Tests
-        </div>
+                        {best !== null && (
+                          <div className="text-green-400 text-xs mt-2">
+                            Best Score: {best.toFixed(1)}%
+                          </div>
+                        )}
+                      </div>
 
-      </div>
+                      <button
+                        onClick={() => navigate(`/exam/${series.id}`)}
+                        className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg text-sm font-semibold"
+                      >
+                        Start Test
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
 
-      <ChevronRight 
-        size={22}
-        className="text-gray-500 group-hover:text-blue-400"
-      />
-
-    </div>
-
-  </div>
-
-</div>
+          <div>
             <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
               <BarChart2 size={18} className="text-blue-400" />
               Recent Attempts

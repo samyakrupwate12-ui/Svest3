@@ -1,0 +1,1102 @@
+[
+  {
+    "question_number": 1,
+    "question": "The primary objective of financial markets is:",
+    "options": [
+      "Provide employment",
+      "Facilitate mobilization and allocation of savings",
+      "Control inflation",
+      "Collect taxes"
+    ],
+    "correct_answer": "Facilitate mobilization and allocation of savings"
+  },
+  {
+    "question_number": 2,
+    "question": "Which of the following is an example of a financial asset?",
+    "options": [
+      "Factory building",
+      "Gold ornaments",
+      "Equity shares",
+      "Real estate"
+    ],
+    "correct_answer": "Equity shares"
+  },
+  {
+    "question_number": 3,
+    "question": "Real assets include:",
+    "options": [
+      "Bonds",
+      "Debentures",
+      "Land and buildings",
+      "Mutual fund units"
+    ],
+    "correct_answer": "Land and buildings"
+  },
+  {
+    "question_number": 4,
+    "question": "Capital market instruments are issued for:",
+    "options": [
+      "Less than 1 year",
+      "1 year or more",
+      "Overnight borrowing",
+      "Call money"
+    ],
+    "correct_answer": "1 year or more"
+  },
+  {
+    "question_number": 5,
+    "question": "Treasury bills are issued by:",
+    "options": [
+      "Commercial banks",
+      "RBI on behalf of Government of India",
+      "SEBI",
+      "Mutual funds"
+    ],
+    "correct_answer": "RBI on behalf of Government of India"
+  },
+  {
+    "question_number": 6,
+    "question": "Corporate bonds are part of:",
+    "options": [
+      "Money market",
+      "Capital market",
+      "Forex market",
+      "Commodity market"
+    ],
+    "correct_answer": "Capital market"
+  },
+  {
+    "question_number": 7,
+    "question": "Which of these is a hybrid financial product?",
+    "options": [
+      "Preference shares",
+      "Debentures",
+      "Bonds",
+      "Real estate"
+    ],
+    "correct_answer": "Preference shares"
+  },
+  {
+    "question_number": 8,
+    "question": "An equity investor earns return from:",
+    "options": [
+      "Dividend + Capital appreciation",
+      "Only fixed interest",
+      "Only NAV appreciation",
+      "Government subsidy"
+    ],
+    "correct_answer": "Dividend + Capital appreciation"
+  },
+  {
+    "question_number": 9,
+    "question": "Risk-free return in India is usually associated with:",
+    "options": [
+      "Equity shares",
+      "Public Provident Fund",
+      "Government securities",
+      "Mutual funds"
+    ],
+    "correct_answer": "Government securities"
+  },
+  {
+    "question_number": 10,
+    "question": "The role of SEBI is to:",
+    "options": [
+      "Control money supply",
+      "Regulate the securities market",
+      "Formulate fiscal policy",
+      "Set repo rate"
+    ],
+    "correct_answer": "Regulate the securities market"
+  },
+  {
+    "question_number": 11,
+    "question": "Depositories in India include:",
+    "options": [
+      "NSE & BSE",
+      "NSDL & CDSL",
+      "SEBI & RBI",
+      "AMFI & FEDAI"
+    ],
+    "correct_answer": "NSDL & CDSL"
+  },
+  {
+    "question_number": 12,
+    "question": "Primary markets deal with:",
+    "options": [
+      "Buying and selling of existing securities",
+      "Issuance of new securities",
+      "Foreign exchange transactions",
+      "Commodity trading"
+    ],
+    "correct_answer": "Issuance of new securities"
+  },
+  {
+    "question_number": 13,
+    "question": "A mutual fund is best described as:",
+    "options": [
+      "A company that lends to corporates",
+      "A collective investment vehicle pooling investors' money into a diversified portfolio",
+      "A bank providing credit cards",
+      "A stock exchange"
+    ],
+    "correct_answer": "A collective investment vehicle pooling investors' money into a diversified portfolio"
+  },
+  {
+    "question_number": 14,
+    "question": "The main advantage of mutual funds is:",
+    "options": [
+      "Guaranteed returns",
+      "Professional management and diversification",
+      "No risk of capital loss",
+      "Fixed interest rate"
+    ],
+    "correct_answer": "Professional management and diversification"
+  },
+  {
+    "question_number": 15,
+    "question": "Mutual fund schemes are launched and managed by:",
+    "options": [
+      "Custodian",
+      "AMC (Asset Management Company)",
+      "Depository",
+      "SEBI"
+    ],
+    "correct_answer": "AMC (Asset Management Company)"
+  },
+  {
+    "question_number": 16,
+    "question": "Which of these is an open-ended scheme?",
+    "options": [
+      "NFO closed for subscription after launch",
+      "Equity Linked Savings Scheme (ELSS) with lock-in",
+      "Schemes available for subscription and redemption on continuous basis",
+      "FMP (Fixed Maturity Plan)"
+    ],
+    "correct_answer": "Schemes available for subscription and redemption on continuous basis"
+  },
+  {
+    "question_number": 17,
+    "question": "Close-ended funds are generally listed on:",
+    "options": [
+      "SEBI website",
+      "Stock exchanges",
+      "RBI",
+      "NSDL/CDSL"
+    ],
+    "correct_answer": "Stock exchanges"
+  },
+  {
+    "question_number": 18,
+    "question": "Which is a type of equity-oriented scheme?",
+    "options": [
+      "Liquid fund",
+      "Small-cap fund",
+      "Overnight fund",
+      "Money market fund"
+    ],
+    "correct_answer": "Small-cap fund"
+  },
+  {
+    "question_number": 19,
+    "question": "Debt funds invest primarily in:",
+    "options": [
+      "Equities",
+      "Fixed income securities like bonds, debentures, government securities",
+      "Real estate",
+      "Commodities"
+    ],
+    "correct_answer": "Fixed income securities like bonds, debentures, government securities"
+  },
+  {
+    "question_number": 20,
+    "question": "Which fund type is designed for tax saving under Section 80C?",
+    "options": [
+      "Gilt fund",
+      "ELSS (Equity Linked Savings Scheme)",
+      "Index fund",
+      "Sectoral fund"
+    ],
+    "correct_answer": "ELSS (Equity Linked Savings Scheme)"
+  },
+  {
+    "question_number": 21,
+    "question": "The risk-return profile of liquid funds is:",
+    "options": [
+      "High risk, high return",
+      "Low risk, low return",
+      "Zero risk, guaranteed return",
+      "Moderate risk, high return"
+    ],
+    "correct_answer": "Low risk, low return"
+  },
+  {
+    "question_number": 22,
+    "question": "NAV of a mutual fund is calculated:",
+    "options": [
+      "Weekly",
+      "Monthly",
+      "Daily",
+      "Annually"
+    ],
+    "correct_answer": "Daily"
+  },
+  {
+    "question_number": 23,
+    "question": "Diversification in mutual funds helps to:",
+    "options": [
+      "Increase specific company risk",
+      "Eliminate systematic risk",
+      "Reduce unsystematic risk",
+      "Guarantee profits"
+    ],
+    "correct_answer": "Reduce unsystematic risk"
+  },
+  {
+    "question_number": 24,
+    "question": "Fund of funds (FoF) invest in:",
+    "options": [
+      "Government bonds",
+      "Other mutual fund schemes",
+      "Gold ETFs only",
+      "Real estate"
+    ],
+    "correct_answer": "Other mutual fund schemes"
+  },
+  {
+    "question_number": 25,
+    "question": "The sponsor of a mutual fund is:",
+    "options": [
+      "Entity who sets up the mutual fund trust",
+      "Fund manager",
+      "Registrar and Transfer Agent",
+      "Custodian"
+    ],
+    "correct_answer": "Entity who sets up the mutual fund trust"
+  },
+  {
+    "question_number": 26,
+    "question": "AMFI stands for:",
+    "options": [
+      "Association of Mutual Funds in India",
+      "Asset Management Finance Institution",
+      "Annual Mutual Fund Investment",
+      "Association of Market Fund Investors"
+    ],
+    "correct_answer": "Association of Mutual Funds in India"
+  },
+  {
+    "question_number": 27,
+    "question": "The primary regulator of mutual funds in India is:",
+    "options": [
+      "RBI",
+      "SEBI",
+      "AMFI",
+      "Ministry of Finance"
+    ],
+    "correct_answer": "SEBI"
+  },
+  {
+    "question_number": 28,
+    "question": "Mutual funds are set up as:",
+    "options": [
+      "Companies under Companies Act",
+      "Trusts under Indian Trusts Act",
+      "Partnerships",
+      "Sole proprietorships"
+    ],
+    "correct_answer": "Trusts under Indian Trusts Act"
+  },
+  {
+    "question_number": 29,
+    "question": "Which fund provides exposure to gold as an asset class?",
+    "options": [
+      "ELSS",
+      "Gold ETF",
+      "Liquid fund",
+      "Debt fund"
+    ],
+    "correct_answer": "Gold ETF"
+  },
+  {
+    "question_number": 30,
+    "question": "Balanced Advantage Funds (BAF) dynamically allocate between:",
+    "options": [
+      "Equity and gold",
+      "Debt and gold",
+      "Equity and debt",
+      "Equity and derivatives only"
+    ],
+    "correct_answer": "Equity and debt"
+  },
+  {
+    "question_number": 31,
+    "question": "Mutual funds in India are established as:",
+    "options": [
+      "Company under Companies Act",
+      "Trust under Indian Trusts Act",
+      "Partnership firm",
+      "LLP"
+    ],
+    "correct_answer": "Trust under Indian Trusts Act"
+  },
+  {
+    "question_number": 32,
+    "question": "The Trustees of a mutual fund are responsible for:",
+    "options": [
+      "Day-to-day management of fund",
+      "Protecting investors' interests",
+      "Selling MF schemes",
+      "Regulating stock markets"
+    ],
+    "correct_answer": "Protecting investors' interests"
+  },
+  {
+    "question_number": 33,
+    "question": "The sponsor of a mutual fund must have:",
+    "options": [
+      "Minimum 40% contribution to net worth of AMC",
+      "Net worth of ₹50 crore",
+      "No prior experience required",
+      "Only SEBI approval"
+    ],
+    "correct_answer": "Minimum 40% contribution to net worth of AMC"
+  },
+  {
+    "question_number": 34,
+    "question": "The AMC (Asset Management Company) is appointed by:",
+    "options": [
+      "SEBI",
+      "RBI",
+      "Trustees",
+      "Depositories"
+    ],
+    "correct_answer": "Trustees"
+  },
+  {
+    "question_number": 35,
+    "question": "The custodian of a mutual fund is responsible for:",
+    "options": [
+      "Managing schemes",
+      "Safekeeping of securities",
+      "Selling units",
+      "Regulating distributors"
+    ],
+    "correct_answer": "Safekeeping of securities"
+  },
+  {
+    "question_number": 36,
+    "question": "RTA (Registrar & Transfer Agent) role is:",
+    "options": [
+      "Auditing fund books",
+      "Maintaining investor records and transactions",
+      "Custody of assets",
+      "Risk management"
+    ],
+    "correct_answer": "Maintaining investor records and transactions"
+  },
+  {
+    "question_number": 37,
+    "question": "Key Information Memorandum (KIM) must be provided to:",
+    "options": [
+      "Trustees",
+      "Investors before subscription",
+      "SEBI only",
+      "Custodian"
+    ],
+    "correct_answer": "Investors before subscription"
+  },
+  {
+    "question_number": 38,
+    "question": "Statement of Additional Information (SAI) contains:",
+    "options": [
+      "NAV details only",
+      "Details of AMC, Trustees, sponsor",
+      "Scheme portfolio",
+      "Tax rates"
+    ],
+    "correct_answer": "Details of AMC, Trustees, sponsor"
+  },
+  {
+    "question_number": 39,
+    "question": "Offer Document / Scheme Information Document (SID) must be approved by:",
+    "options": [
+      "AMFI",
+      "Trustees & SEBI",
+      "RBI",
+      "Stock exchange"
+    ],
+    "correct_answer": "Trustees & SEBI"
+  },
+  {
+    "question_number": 40,
+    "question": "Independent directors in AMC board must be at least:",
+    "options": [
+      "25% of total",
+      "50% of total",
+      "One-third of total",
+      "10% of total"
+    ],
+    "correct_answer": "One-third of total"
+  },
+  {
+    "question_number": 41,
+    "question": "Which of these is NOT a role of Trustees?",
+    "options": [
+      "Protect investors' interests",
+      "Supervise AMC",
+      "Regulate NAV calculation",
+      "Ensure compliance with SEBI"
+    ],
+    "correct_answer": "Regulate NAV calculation"
+  },
+  {
+    "question_number": 42,
+    "question": "Which entity calculates NAV of mutual fund schemes?",
+    "options": [
+      "SEBI",
+      "AMC",
+      "Custodian",
+      "AMFI"
+    ],
+    "correct_answer": "AMC"
+  },
+  {
+    "question_number": 43,
+    "question": "Which of these is an intermediary in MF operations?",
+    "options": [
+      "Distributors",
+      "Custodians",
+      "RTAs",
+      "All of the above"
+    ],
+    "correct_answer": "All of the above"
+  },
+  {
+    "question_number": 44,
+    "question": "The AMC's investment team is led by:",
+    "options": [
+      "Trustees",
+      "Fund manager / CIO",
+      "Custodian",
+      "SEBI"
+    ],
+    "correct_answer": "Fund manager / CIO"
+  },
+  {
+    "question_number": 45,
+    "question": "Statutory auditors of mutual fund schemes are appointed by:",
+    "options": [
+      "AMC",
+      "Trustees",
+      "SEBI",
+      "RBI"
+    ],
+    "correct_answer": "Trustees"
+  },
+  {
+    "question_number": 46,
+    "question": "AMFI code of conduct is applicable to:",
+    "options": [
+      "Trustees only",
+      "AMC only",
+      "Distributors only",
+      "All intermediaries of MF industry"
+    ],
+    "correct_answer": "All intermediaries of MF industry"
+  },
+  {
+    "question_number": 47,
+    "question": "Which of these best defines role of custodian?",
+    "options": [
+      "Appointed by AMC to manage sales",
+      "Holds scheme securities and settles trades",
+      "Calculates scheme NAV",
+      "Ensures compliance with SEBI"
+    ],
+    "correct_answer": "Holds scheme securities and settles trades"
+  },
+  {
+    "question_number": 48,
+    "question": "NAV of a mutual fund is declared at:",
+    "options": [
+      "SEBI office",
+      "AMC website & AMFI website",
+      "RBI bulletin",
+      "Stock exchange only"
+    ],
+    "correct_answer": "AMC website & AMFI website"
+  },
+  {
+    "question_number": 49,
+    "question": "Mutual funds in India are regulated by:",
+    "options": [
+      "RBI Act, 1934",
+      "SEBI (Mutual Funds) Regulations, 1996",
+      "Companies Act, 2013",
+      "Banking Regulation Act"
+    ],
+    "correct_answer": "SEBI (Mutual Funds) Regulations, 1996"
+  },
+  {
+    "question_number": 50,
+    "question": "The trust structure of mutual funds in India is governed by:",
+    "options": [
+      "Indian Partnership Act",
+      "Indian Trusts Act, 1882",
+      "Companies Act",
+      "Societies Act"
+    ],
+    "correct_answer": "Indian Trusts Act, 1882"
+  },
+  {
+    "question_number": 51,
+    "question": "Offer Document is also called:",
+    "options": [
+      "SID + SAI",
+      "Annual report",
+      "Dividend declaration",
+      "Custodian agreement"
+    ],
+    "correct_answer": "SID + SAI"
+  },
+  {
+    "question_number": 52,
+    "question": "SEBI's primary responsibility in MF regulation is to:",
+    "options": [
+      "Guarantee returns",
+      "Protect investor interests",
+      "Fix NAV",
+      "Audit accounts"
+    ],
+    "correct_answer": "Protect investor interests"
+  },
+  {
+    "question_number": 53,
+    "question": "Which of these requires SEBI approval before scheme launch?",
+    "options": [
+      "AMC appointment",
+      "SID (Scheme Information Document)",
+      "Distributor empanelment",
+      "Fund manager salary"
+    ],
+    "correct_answer": "SID (Scheme Information Document)"
+  },
+  {
+    "question_number": 54,
+    "question": "Minimum net worth requirement for AMC is:",
+    "options": [
+      "₹10 crore",
+      "₹25 crore",
+      "₹50 crore",
+      "₹100 crore"
+    ],
+    "correct_answer": "₹50 crore"
+  },
+  {
+    "question_number": 55,
+    "question": "SEBI regulation mandates disclosure of:",
+    "options": [
+      "Scheme portfolio quarterly",
+      "Portfolio monthly",
+      "Portfolio half-yearly",
+      "No disclosure required"
+    ],
+    "correct_answer": "Portfolio monthly"
+  },
+  {
+    "question_number": 56,
+    "question": "Which of these is NOT mandated by SEBI?",
+    "options": [
+      "Disclosure of NAV daily",
+      "Disclosure of portfolio quarterly",
+      "Scheme Benchmark",
+      "Guarantee of minimum return"
+    ],
+    "correct_answer": "Guarantee of minimum return"
+  },
+  {
+    "question_number": 57,
+    "question": "SEBI empowers trustees to:",
+    "options": [
+      "Supervise AMC operations",
+      "Conduct investor grievance redressal",
+      "Ensure compliance with SEBI",
+      "All of the above"
+    ],
+    "correct_answer": "All of the above"
+  },
+  {
+    "question_number": 58,
+    "question": "Advertisement code for mutual funds is issued by:",
+    "options": [
+      "SEBI",
+      "AMFI",
+      "RBI",
+      "Ministry of Finance"
+    ],
+    "correct_answer": "AMFI"
+  },
+  {
+    "question_number": 59,
+    "question": "AMFI's certification and code of conduct is applicable to:",
+    "options": [
+      "Distributors",
+      "Custodians",
+      "Trustees",
+      "Only fund managers"
+    ],
+    "correct_answer": "Distributors"
+  },
+  {
+    "question_number": 60,
+    "question": "Mutual fund distributors must have:",
+    "options": [
+      "CA degree",
+      "NISM certification + AMFI Registration Number (ARN)",
+      "MBA finance",
+      "SEBI license"
+    ],
+    "correct_answer": "NISM certification + AMFI Registration Number (ARN)"
+  },
+  {
+    "question_number": 61,
+    "question": "Who is primarily responsible for investor grievance redressal?",
+    "options": [
+      "SEBI SCORES platform",
+      "AMC's Investor Service Centre",
+      "AMFI",
+      "Trustees directly"
+    ],
+    "correct_answer": "AMC's Investor Service Centre"
+  },
+  {
+    "question_number": 62,
+    "question": "The scheme cannot be launched unless:",
+    "options": [
+      "AMC has 100 employees",
+      "SEBI clears offer document",
+      "Trustees declare profits",
+      "Custodian provides NOC"
+    ],
+    "correct_answer": "SEBI clears offer document"
+  },
+  {
+    "question_number": 63,
+    "question": "Investor grievances unresolved at AMC level can be escalated to:",
+    "options": [
+      "AMFI",
+      "SEBI SCORES platform",
+      "RBI",
+      "Registrar of Companies"
+    ],
+    "correct_answer": "SEBI SCORES platform"
+  },
+  {
+    "question_number": 64,
+    "question": "Investor protection in mutual funds is ensured mainly by:",
+    "options": [
+      "AMFI",
+      "SEBI",
+      "RBI",
+      "IRDAI"
+    ],
+    "correct_answer": "SEBI"
+  },
+  {
+    "question_number": 65,
+    "question": "SEBI mandates scheme-wise annual report to be sent to:",
+    "options": [
+      "SEBI",
+      "AMC staff",
+      "Unit holders",
+      "Custodian only"
+    ],
+    "correct_answer": "Unit holders"
+  },
+  {
+    "question_number": 66,
+    "question": "The compliance officer of AMC reports to:",
+    "options": [
+      "SEBI directly",
+      "Trustees",
+      "RBI",
+      "Distributors"
+    ],
+    "correct_answer": "Trustees"
+  },
+  {
+    "question_number": 67,
+    "question": "Which of the following best describes SEBI's power?",
+    "options": [
+      "Regulate mutual funds",
+      "Penalize defaults",
+      "Frame regulations",
+      "All of the above"
+    ],
+    "correct_answer": "All of the above"
+  },
+  {
+    "question_number": 68,
+    "question": "SEBI's guidelines on Key Personnel of AMC require:",
+    "options": [
+      "They should be SEBI registered intermediaries",
+      "They should not have conviction for fraud",
+      "They should be appointed by Trustees",
+      "All of the above"
+    ],
+    "correct_answer": "All of the above"
+  },
+  {
+    "question_number": 69,
+    "question": "KYC for MF investors is mandated under:",
+    "options": [
+      "SEBI regulations",
+      "RBI guidelines",
+      "Ministry of Finance circulars",
+      "AMFI directive only"
+    ],
+    "correct_answer": "SEBI regulations"
+  },
+  {
+    "question_number": 70,
+    "question": "Anti-Money Laundering (AML) requirements for MFs come from:",
+    "options": [
+      "PMLA, 2002",
+      "SEBI guidelines only",
+      "RBI circulars",
+      "Companies Act"
+    ],
+    "correct_answer": "PMLA, 2002"
+  },
+  {
+    "question_number": 71,
+    "question": "Which of these must be disclosed by AMCs in half-yearly results?",
+    "options": [
+      "Investor complaints received",
+      "Portfolio details",
+      "Scheme performance",
+      "All of the above"
+    ],
+    "correct_answer": "All of the above"
+  },
+  {
+    "question_number": 72,
+    "question": "Which of these is true about AMFI?",
+    "options": [
+      "It is a self-regulatory body of MF industry",
+      "It is owned by SEBI",
+      "It guarantees returns",
+      "It regulates stock markets"
+    ],
+    "correct_answer": "It is a self-regulatory body of MF industry"
+  },
+  {
+    "question_number": 73,
+    "question": "NAV of mutual fund units must be disclosed:",
+    "options": [
+      "Weekly",
+      "Daily (for all schemes)",
+      "Monthly",
+      "Only when investor requests"
+    ],
+    "correct_answer": "Daily (for all schemes)"
+  },
+  {
+    "question_number": 74,
+    "question": "Which of these is NOT a role of SEBI?",
+    "options": [
+      "Approval of SID",
+      "Protecting investors' interests",
+      "Monitoring AMC net worth",
+      "Selling mutual fund units"
+    ],
+    "correct_answer": "Selling mutual fund units"
+  },
+  {
+    "question_number": 75,
+    "question": "Mutual fund annual reports must be made available within:",
+    "options": [
+      "3 months from year end",
+      "6 months from year end",
+      "9 months from year end",
+      "12 months from year end"
+    ],
+    "correct_answer": "6 months from year end"
+  },
+  {
+    "question_number": 76,
+    "question": "Which of these is correct regarding Compliance Test Report (CTR)?",
+    "options": [
+      "Submitted quarterly by AMC to Trustees",
+      "Submitted annually by SEBI to AMC",
+      "Mandatory for distributors",
+      "Filed by custodian"
+    ],
+    "correct_answer": "Submitted quarterly by AMC to Trustees"
+  },
+  {
+    "question_number": 77,
+    "question": "The Offer Document of a mutual fund consists of:",
+    "options": [
+      "SID + SAI",
+      "Annual Report",
+      "Portfolio disclosure",
+      "Dividend statement"
+    ],
+    "correct_answer": "SID + SAI"
+  },
+  {
+    "question_number": 78,
+    "question": "Key Information Memorandum (KIM) is:",
+    "options": [
+      "A summary of SID given to investors before investing",
+      "Annual financial report",
+      "Custodian agreement",
+      "Tax computation sheet"
+    ],
+    "correct_answer": "A summary of SID given to investors before investing"
+  },
+  {
+    "question_number": 79,
+    "question": "Scheme classification framework by SEBI ensures:",
+    "options": [
+      "Consistency and comparability among schemes",
+      "Higher returns",
+      "Lower NAVs",
+      "Tax exemptions"
+    ],
+    "correct_answer": "Consistency and comparability among schemes"
+  },
+  {
+    "question_number": 80,
+    "question": "Large-cap funds must invest at least:",
+    "options": [
+      "35% in large-cap stocks",
+      "80% in large-cap stocks",
+      "65% in large-cap stocks",
+      "50% in large-cap stocks"
+    ],
+    "correct_answer": "80% in large-cap stocks"
+  },
+  {
+    "question_number": 81,
+    "question": "ELSS funds have a lock-in of:",
+    "options": [
+      "1 year",
+      "2 years",
+      "3 years",
+      "5 years"
+    ],
+    "correct_answer": "3 years"
+  },
+  {
+    "question_number": 82,
+    "question": "Index funds replicate:",
+    "options": [
+      "Bond market returns",
+      "Performance of a chosen stock market index",
+      "Gold prices",
+      "Government security yields"
+    ],
+    "correct_answer": "Performance of a chosen stock market index"
+  },
+  {
+    "question_number": 83,
+    "question": "Thematic funds invest in:",
+    "options": [
+      "All companies of Sensex",
+      "Companies across a particular theme/sector",
+      "Only PSU companies",
+      "Only government bonds"
+    ],
+    "correct_answer": "Companies across a particular theme/sector"
+  },
+  {
+    "question_number": 84,
+    "question": "FMP (Fixed Maturity Plans) are:",
+    "options": [
+      "Open-ended schemes",
+      "Close-ended debt schemes with fixed tenure",
+      "Equity-linked schemes",
+      "Hybrid schemes"
+    ],
+    "correct_answer": "Close-ended debt schemes with fixed tenure"
+  },
+  {
+    "question_number": 85,
+    "question": "Liquidity is lowest in:",
+    "options": [
+      "Open-ended funds",
+      "ETFs",
+      "Close-ended funds",
+      "Liquid funds"
+    ],
+    "correct_answer": "Close-ended funds"
+  },
+  {
+    "question_number": 86,
+    "question": "Growth option of a scheme means:",
+    "options": [
+      "Regular dividends paid",
+      "Income accumulated and NAV appreciates",
+      "Guaranteed annual returns",
+      "Tax-free cash flows"
+    ],
+    "correct_answer": "Income accumulated and NAV appreciates"
+  },
+  {
+    "question_number": 87,
+    "question": "Dividend option of a scheme implies:",
+    "options": [
+      "Periodic payout from scheme profits",
+      "Guaranteed fixed payout",
+      "Tax-free payout",
+      "Capital appreciation only"
+    ],
+    "correct_answer": "Periodic payout from scheme profits"
+  },
+  {
+    "question_number": 88,
+    "question": "Direct plans in mutual funds:",
+    "options": [
+      "Have higher expense ratio than regular plans",
+      "Can only be purchased through distributors",
+      "Have lower expense ratio as no distributor commission is paid",
+      "Are compulsory for NRIs only"
+    ],
+    "correct_answer": "Have lower expense ratio as no distributor commission is paid"
+  },
+  {
+    "question_number": 89,
+    "question": "Regular plans of MF schemes are suitable for:",
+    "options": [
+      "Investors who prefer distributor guidance",
+      "Only institutional investors",
+      "Tax authorities",
+      "High-frequency traders"
+    ],
+    "correct_answer": "Investors who prefer distributor guidance"
+  },
+  {
+    "question_number": 90,
+    "question": "Fund fact sheets typically include:",
+    "options": [
+      "Scheme portfolio, risk ratios, performance",
+      "AMC employee list",
+      "SEBI circulars",
+      "Distributor commissions"
+    ],
+    "correct_answer": "Scheme portfolio, risk ratios, performance"
+  },
+  {
+    "question_number": 91,
+    "question": "Benchmark of a mutual fund scheme is chosen to:",
+    "options": [
+      "Represent investment universe & measure performance",
+      "Guarantee returns",
+      "Eliminate risk",
+      "Disclose tax rules"
+    ],
+    "correct_answer": "Represent investment universe & measure performance"
+  },
+  {
+    "question_number": 92,
+    "question": "Multi-cap funds must invest:",
+    "options": [
+      "Minimum 25% each in large, mid and small caps",
+      "100% in large caps",
+      "50% in midcaps only",
+      "Minimum 65% in equities only"
+    ],
+    "correct_answer": "Minimum 25% each in large, mid and small caps"
+  },
+  {
+    "question_number": 93,
+    "question": "Balanced Advantage Funds manage:",
+    "options": [
+      "Dynamic allocation between equity and debt",
+      "Allocation between gold and debt",
+      "Only fixed equity allocation",
+      "Only fixed debt allocation"
+    ],
+    "correct_answer": "Dynamic allocation between equity and debt"
+  },
+  {
+    "question_number": 94,
+    "question": "Sectoral funds are:",
+    "options": [
+      "Highly diversified",
+      "Concentrated, higher risk",
+      "Guaranteed returns",
+      "Debt-only schemes"
+    ],
+    "correct_answer": "Concentrated, higher risk"
+  },
+  {
+    "question_number": 95,
+    "question": "The face value of a mutual fund unit is usually:",
+    "options": [
+      "₹1",
+      "₹5",
+      "₹10",
+      "₹100"
+    ],
+    "correct_answer": "₹10"
+  },
+  {
+    "question_number": 96,
+    "question": "SID of each scheme must be updated:",
+    "options": [
+      "Every month",
+      "Once every year",
+      "Every 2 years",
+      "Every 3 years"
+    ],
+    "correct_answer": "Once every year"
+  },
+  {
+    "question_number": 97,
+    "question": "AMFI Registration Number (ARN) is mandatory for:",
+    "options": [
+      "Custodians",
+      "Mutual fund distributors",
+      "Fund managers",
+      "Trustees"
+    ],
+    "correct_answer": "Mutual fund distributors"
+  },
+  {
+    "question_number": 98,
+    "question": "EUIN stands for:",
+    "options": [
+      "Employee Unique Identification Number",
+      "Equity Unit Investment Number",
+      "Exchange Unique Index Number",
+      "Equity User Identification Node"
+    ],
+    "correct_answer": "Employee Unique Identification Number"
+  },
+  {
+    "question_number": 99,
+    "question": "KYC is mandatory for:",
+    "options": [
+      "Only HNI investors",
+      "All mutual fund investors",
+      "Only NRIs",
+      "Only corporate investors"
+    ],
+    "correct_answer": "All mutual fund investors"
+  },
+  {
+    "question_number": 100,
+    "question": "Brokerage / commission to distributors is paid from:",
+    "options": [
+      "AMC's own resources (not scheme corpus)",
+      "NAV of scheme",
+      "SEBI fees",
+      "Custodian's account"
+    ],
+    "correct_answer": "AMC's own resources (not scheme corpus)"
+  }
+]
