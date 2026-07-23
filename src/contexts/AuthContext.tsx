@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { supabase } from '../lib/supabaseClient';
 
 interface LocalUser {
   email: string;
@@ -16,39 +18,55 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function mapSessionToUser(session: Session | null): LocalUser | null {
+  if (!session?.user) return null;
+  const { email, user_metadata } = session.user;
+  return {
+    email: email ?? '',
+    fullName: (user_metadata?.full_name as string | undefined) || email?.split('@')[0] || '',
+  };
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<LocalUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const savedUser = localStorage.getItem('svest_user');
-      if (savedUser) {
-        setUser(JSON.parse(savedUser));
-      }
-    } catch {
-      localStorage.removeItem('svest_user');
-    }
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(mapSessionToUser(session));
+      setLoading(false);
+    });
 
-    setLoading(false);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(mapSessionToUser(session));
+      setLoading(false);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, []);
 
   const signUp = async (email: string, password: string, fullName: string) => {
-    const newUser = { email, fullName };
-    localStorage.setItem('svest_user', JSON.stringify(newUser));
-    setUser(newUser);
-    return { error: null };
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: fullName },
+      },
+    });
+    return { error };
   };
 
   const signIn = async (email: string, password: string) => {
-    const newUser = { email, fullName: email.split('@')[0] };
-    localStorage.setItem('svest_user', JSON.stringify(newUser));
-    setUser(newUser);
-    return { error: null };
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    return { error };
   };
 
   const signOut = async () => {
-    localStorage.removeItem('svest_user');
+    await supabase.auth.signOut();
     setUser(null);
   };
 
