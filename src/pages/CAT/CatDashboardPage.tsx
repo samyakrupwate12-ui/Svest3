@@ -1,0 +1,87 @@
+import { useNavigate } from 'react-router-dom';
+import Navbar from '../../components/Navbar';
+import DayGrid from '../../components/CAT/DayGrid';
+import { useCatProgress } from '../../hooks/useCatProgress';
+import { Flame, Target, BookOpen, Archive } from 'lucide-react';
+import type { DayMeta } from '../../types/cat';
+
+export default function CatDashboardPage() {
+  const navigate = useNavigate();
+  const { schedule, streak, totalSolved, overallAccuracy } = useCatProgress();
+
+  const completed = schedule.days.filter((d) => d.status === 'completed').length;
+  const progressPct = Math.round((completed / schedule.totalDays) * 100);
+  const current = schedule.days.find((d) => d.status === 'current');
+
+  const handleDayClick = (day: DayMeta) => {
+    // completed days open in read-only review mode; today opens live
+    navigate(`/cat/sprint/${day.day}${day.status === 'completed' ? '?review=1' : ''}`);
+  };
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+      <Navbar title="CAT" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        {/* Hero */}
+        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-7 mb-8 relative overflow-hidden shadow-sm dark:shadow-none">
+          <div className="flex items-start justify-between flex-wrap gap-4 relative">
+            <div>
+              <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wide mb-1">CAT Daily Sprint</div>
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{schedule.month}</h1>
+              <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">16 questions a day · 4 VARC · 1 DILR set · 8 QA</p>
+            </div>
+            <button
+              onClick={() => navigate('/cat/archive')}
+              className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
+            >
+              <Archive size={15} /> Archive
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 relative">
+            {[
+              { icon: Flame, label: 'Current Streak', value: `${streak} days`, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-950' },
+              { icon: BookOpen, label: 'Questions Solved', value: totalSolved, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-950' },
+              { icon: Target, label: 'Accuracy', value: `${overallAccuracy}%`, color: 'text-green-600 dark:text-green-400', bg: 'bg-green-50 dark:bg-green-950' },
+              { icon: Target, label: 'Progress', value: `${progressPct}%`, color: 'text-purple-600 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-950' },
+            ].map((s) => (
+              <div key={s.label} className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
+                <div className={`w-8 h-8 ${s.bg} rounded-lg flex items-center justify-center mb-2`}>
+                  <s.icon size={15} className={s.color} />
+                </div>
+                <div className="text-lg font-bold text-gray-900 dark:text-white">{s.value}</div>
+                <div className="text-[11px] text-gray-500 dark:text-gray-500">{s.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 h-1.5 rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden relative">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+
+          {current && (
+            <div className="mt-5 flex items-center justify-between flex-wrap gap-3 relative">
+              <div className="flex items-center gap-3">
+                <span className="bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-bold text-sm px-3 py-1.5 rounded-lg">Day {current.day}</span>
+                <span className="text-gray-500 dark:text-gray-400 text-sm">Today's sprint is ready</span>
+              </div>
+              <button
+                onClick={() => navigate(`/cat/sprint/${current.day}`)}
+                className="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors"
+              >
+                Continue Sprint
+              </button>
+            </div>
+          )}
+        </div>
+
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{schedule.month}</h2>
+        <DayGrid days={schedule.days} onDayClick={handleDayClick} />
+      </div>
+    </div>
+  );
+}

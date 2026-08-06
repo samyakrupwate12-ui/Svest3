@@ -1,40 +1,51 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { TrendingUp, Clock, BookOpen, Target, ChartBar as BarChart2, Shield, ChevronRight, Mail, ArrowRight, CircleCheck as CheckCircle2, Zap } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
+import {
+  TrendingUp, Clock, BookOpen, Target, ChartBar as BarChart2, Shield, ChevronRight,
+  Mail, ArrowRight, CircleCheck as CheckCircle2, Zap, Flame, Sun, Moon,
+} from 'lucide-react';
 
 export default function HomePage() {
   const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
       {/* Navbar */}
-      <nav className="bg-gray-950/80 backdrop-blur-xl border-b border-gray-800/50 sticky top-0 z-50">
+      <nav className="bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl border-b border-gray-200/70 dark:border-gray-800/50 sticky top-0 z-50 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center">
-              <TrendingUp size={18} className="text-white" />
-            </div>
-            <span className="font-bold text-white text-lg tracking-tight">SVEST</span>
+            <img src="/logo.png" alt="SVEST" className="w-9 h-9 rounded-xl object-cover" />
+            <span className="font-bold text-gray-900 dark:text-white text-lg tracking-tight">SVEST</span>
           </div>
           <div className="flex items-center gap-3">
 
   <button
     onClick={() => navigate('/about')}
-    className="text-gray-400 hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+    className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
   >
     About
   </button>
 <button
   onClick={() => navigate('/nism-certifications')}
-  className="text-gray-400 hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+  className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
 >
   Learn
 </button>
 
+  <button
+    onClick={toggleTheme}
+    aria-label="Toggle theme"
+    className="w-9 h-9 rounded-lg border border-gray-200 dark:border-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
+  >
+    {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+  </button>
+
   {user ? (
               <button
-                onClick={() => navigate('/dashboard')}
+                onClick={() => navigate('/select')}
                 className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
               >
                 Dashboard <ChevronRight size={14} />
@@ -43,7 +54,7 @@ export default function HomePage() {
               <>
                 <button
                   onClick={() => navigate('/login')}
-                  className="text-gray-400 hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+                  className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 >
                   Sign In
                 </button>
@@ -61,43 +72,128 @@ export default function HomePage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-950/30 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-blue-50 dark:from-blue-950/30 via-transparent to-transparent" />
         <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-24 sm:pt-28 sm:pb-32">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-blue-950 border border-blue-800 rounded-full px-4 py-1.5 mb-8">
-              <Zap size={14} className="text-blue-400" />
-              <span className="text-blue-300 text-xs font-medium">Modern NISM Mock Test Platform</span>
+            <div className="inline-flex items-center gap-2 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-full px-4 py-1.5 mb-8">
+              <Zap size={14} className="text-blue-600 dark:text-blue-400" />
+              <span className="text-blue-700 dark:text-blue-300 text-xs font-medium">🎯 CAT &amp; NISM Preparation Platform</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] mb-6 tracking-tight">
-              Master Your<br />
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                NISM Certifications
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-[1.1] mb-6 tracking-tight">
+              Prepare Smarter.<br />
+              <span className="bg-gradient-to-r from-blue-500 to-cyan-500 dark:from-blue-400 dark:to-cyan-400 bg-clip-text text-transparent">
+                Perform Better.
               </span>
             </h1>
-            <p className="text-gray-400 text-base sm:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-              SVEST is a modern mock test platform designed for finance students and professionals preparing for NISM certifications. Practice real exam-level questions, improve your accuracy, and gain confidence with a professional exam interface.
+            <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+              SVEST is a modern exam preparation platform built for CAT aspirants and NISM certification candidates. Practice Daily Sprints, take mock tests, track your performance, and improve consistently through structured learning.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
-                onClick={() => navigate(user ? '/dashboard' : '/login')}
+                onClick={() => navigate(user ? '/select' : '/login')}
                 className="flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-3.5 rounded-xl transition-colors text-sm shadow-lg shadow-blue-600/20"
               >
-                Start Mock Test <ArrowRight size={16} />
+                Start Preparing <ArrowRight size={16} />
               </button>
               <button
-                onClick={() => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' })}
-                className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-300 font-medium px-8 py-3.5 rounded-xl transition-colors text-sm"
+                onClick={() => document.getElementById('tracks')?.scrollIntoView({ behavior: 'smooth' })}
+                className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium px-8 py-3.5 rounded-xl transition-colors text-sm"
               >
-                Explore Certifications
+                Explore Tracks
               </button>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Feature Cards — CAT & NISM */}
+      <section id="tracks" className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="text-center mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3 tracking-tight">Two Tracks, One Platform</h2>
+          <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">Structured preparation built around how each exam is actually structured.</p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-7 hover:border-blue-300 dark:hover:border-blue-700/50 transition-all shadow-sm dark:shadow-none">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-3xl">📘</span>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">CAT</h3>
+            </div>
+            <ul className="space-y-3">
+              {[
+                { icon: Flame, label: 'Daily Sprint' },
+                { icon: BookOpen, label: 'Mock Tests' },
+                { icon: BarChart2, label: 'Performance Analytics' },
+              ].map((f) => (
+                <li key={f.label} className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
+                  <span className="w-8 h-8 bg-blue-50 dark:bg-blue-950 border border-blue-100 dark:border-blue-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <f.icon size={14} className="text-blue-600 dark:text-blue-400" />
+                  </span>
+                  {f.label}
+                </li>
+              ))}
+            </ul>
+            <button
+              onClick={() => navigate(user ? '/cat' : '/login')}
+              className="mt-6 w-full flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold py-2.5 rounded-lg transition-colors"
+            >
+              Explore CAT <ChevronRight size={14} />
+            </button>
+          </div>
+
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-7 hover:border-teal-300 dark:hover:border-teal-700/50 transition-all shadow-sm dark:shadow-none">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-3xl">📗</span>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">NISM</h3>
+            </div>
+            <ul className="space-y-3">
+              {[
+                { icon: BookOpen, label: 'Practice Tests' },
+                { icon: TrendingUp, label: 'Mock Tests' },
+                { icon: Target, label: 'Study Mode' },
+              ].map((f) => (
+                <li key={f.label} className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
+                  <span className="w-8 h-8 bg-teal-50 dark:bg-teal-950 border border-teal-100 dark:border-teal-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <f.icon size={14} className="text-teal-600 dark:text-teal-400" />
+                  </span>
+                  {f.label}
+                </li>
+              ))}
+            </ul>
+            <button
+              onClick={() => navigate(user ? '/dashboard' : '/login')}
+              className="mt-6 w-full flex items-center justify-center gap-1.5 bg-gray-900 dark:bg-white hover:bg-gray-700 dark:hover:bg-gray-100 text-white dark:text-gray-900 text-sm font-semibold py-2.5 rounded-lg transition-colors"
+            >
+              Explore NISM <ChevronRight size={14} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Coming Soon roadmap */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="text-center mb-8">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2 tracking-tight">More Tracks on the Way</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">Expanding beyond CAT &amp; NISM, one exam at a time.</p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          {['CFA', 'Banking', 'SSC'].map((name) => (
+            <div
+              key={name}
+              className="bg-gray-50 dark:bg-gray-900/60 border border-dashed border-gray-300 dark:border-gray-800 rounded-xl p-5 text-center opacity-70 cursor-not-allowed"
+            >
+              <div className="text-gray-500 dark:text-gray-500 font-semibold text-sm mb-1">{name}</div>
+              <span className="text-[11px] font-medium text-gray-400 dark:text-gray-600 bg-gray-200/60 dark:bg-gray-800 px-2 py-0.5 rounded-full">
+                Coming Soon
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Stats Bar */}
-      <section className="border-y border-gray-800 bg-gray-900/50">
+      <section className="border-y border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             { value: '100', label: 'Questions Per Test' },
@@ -106,8 +202,8 @@ export default function HomePage() {
             { value: '4+', label: 'NISM Series' },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="text-2xl sm:text-3xl font-black text-white mb-1">{stat.value}</div>
-              <div className="text-gray-500 text-xs sm:text-sm">{stat.label}</div>
+              <div className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white mb-1">{stat.value}</div>
+              <div className="text-gray-500 dark:text-gray-500 text-xs sm:text-sm">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -116,19 +212,19 @@ export default function HomePage() {
       {/* What is NISM */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">What is NISM?</h2>
-          <p className="text-gray-400 leading-relaxed">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">What is NISM?</h2>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
             The National Institute of Securities Markets (NISM) is an educational initiative established by SEBI to enhance the quality and standards of securities market education in India. NISM certifications are important for careers in stock markets, mutual funds, research analysis, investment advisory, and financial services.
           </p>
         </div>
       </section>
 
       {/* What SVEST Offers */}
-      <section className="bg-gray-900/50 border-y border-gray-800">
+      <section className="bg-gray-50 dark:bg-gray-900/50 border-y border-gray-200 dark:border-gray-800 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
           <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">What SVEST Offers</h2>
-            <p className="text-gray-400 max-w-xl mx-auto">Everything you need to prepare for NISM certification exams</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">What SVEST Offers</h2>
+            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">Everything you need to prepare for NISM certification exams</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -137,60 +233,60 @@ export default function HomePage() {
                 icon: BookOpen,
                 title: 'Full-Length Mock Tests',
                 desc: 'Practice realistic 100-question mock exams with timer and negative marking.',
-                color: 'text-blue-400',
-                bg: 'bg-blue-950',
-                border: 'border-blue-900',
+                color: 'text-blue-600 dark:text-blue-400',
+                bg: 'bg-blue-50 dark:bg-blue-950',
+                border: 'border-blue-100 dark:border-blue-900',
               },
               {
                 icon: Shield,
                 title: 'Top NISM Certifications Covered',
                 desc: 'Mock tests for NISM Series XV Research Analyst, Mutual Fund Distributor, Equity Derivatives, Investment Adviser, and more coming soon.',
-                color: 'text-teal-400',
-                bg: 'bg-teal-950',
-                border: 'border-teal-900',
+                color: 'text-teal-600 dark:text-teal-400',
+                bg: 'bg-teal-50 dark:bg-teal-950',
+                border: 'border-teal-100 dark:border-teal-900',
               },
               {
                 icon: Target,
-                title: 'Real Exam Interface',
-                desc: 'Experience a professional exam dashboard similar to actual certification exams.',
-                color: 'text-amber-400',
-                bg: 'bg-amber-950',
-                border: 'border-amber-900',
-              },
-              {
-                icon: BarChart2,
-                title: 'Instant Result Analytics',
-                desc: 'Get score analysis, accuracy tracking, topic-wise performance, and detailed explanations.',
-                color: 'text-green-400',
-                bg: 'bg-green-950',
-                border: 'border-green-900',
+                title: 'Detailed Performance Tracking',
+                desc: 'Section-wise accuracy, time analysis, and progress trends after every attempt.',
+                color: 'text-purple-600 dark:text-purple-400',
+                bg: 'bg-purple-50 dark:bg-purple-950',
+                border: 'border-purple-100 dark:border-purple-900',
               },
               {
                 icon: Clock,
-                title: '25% Negative Marking',
-                desc: 'Practice with the same scoring structure used in real NISM exams.',
-                color: 'text-red-400',
-                bg: 'bg-red-950',
-                border: 'border-red-900',
+                title: 'Exam-Accurate Timing',
+                desc: 'Real exam-duration timers so your pacing is battle-tested before test day.',
+                color: 'text-amber-600 dark:text-amber-400',
+                bg: 'bg-amber-50 dark:bg-amber-950',
+                border: 'border-amber-100 dark:border-amber-900',
+              },
+              {
+                icon: BarChart2,
+                title: 'Attempt History',
+                desc: 'Every attempt saved so you can track improvement over time.',
+                color: 'text-green-600 dark:text-green-400',
+                bg: 'bg-green-50 dark:bg-green-950',
+                border: 'border-green-100 dark:border-green-900',
               },
               {
                 icon: Zap,
-                title: 'Detailed Explanations',
-                desc: 'Every question comes with a clear explanation to help you understand the concept.',
-                color: 'text-cyan-400',
-                bg: 'bg-cyan-950',
-                border: 'border-cyan-900',
+                title: 'Clean, Distraction-Free Interface',
+                desc: 'A focused exam interface so you can concentrate on the questions, not the UI.',
+                color: 'text-cyan-600 dark:text-cyan-400',
+                bg: 'bg-cyan-50 dark:bg-cyan-950',
+                border: 'border-cyan-100 dark:border-cyan-900',
               },
-            ].map((feature) => (
+            ].map((f) => (
               <div
-                key={feature.title}
-                className={`bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:border-gray-600 transition-all group`}
+                key={f.title}
+                className={`bg-white dark:bg-gray-900 border ${f.border} rounded-2xl p-6 hover:shadow-md dark:hover:shadow-none transition-all`}
               >
-                <div className={`w-12 h-12 ${feature.bg} ${feature.border} border rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
-                  <feature.icon size={22} className={feature.color} />
+                <div className={`w-11 h-11 ${f.bg} rounded-xl flex items-center justify-center mb-4`}>
+                  <f.icon size={20} className={f.color} />
                 </div>
-                <h3 className="text-white font-semibold text-base mb-2">{feature.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{feature.desc}</p>
+                <h3 className="text-gray-900 dark:text-white font-semibold mb-2">{f.title}</h3>
+                <p className="text-gray-500 dark:text-gray-500 text-sm leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -200,8 +296,8 @@ export default function HomePage() {
       {/* Certifications */}
       <section id="certifications" className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">NISM Certifications Covered</h2>
-          <p className="text-gray-400 max-w-xl mx-auto">Practice mock tests for the most sought-after NISM certifications</p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">NISM Certifications Covered</h2>
+          <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">Practice mock tests for the most sought-after NISM certifications</p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
@@ -233,46 +329,46 @@ export default function HomePage() {
           ].map((cert) => (
             <div
               key={cert.name}
-              className="bg-gray-900 border border-gray-800 rounded-2xl p-6 hover:border-blue-700/50 transition-all group"
+              className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 hover:border-blue-300 dark:hover:border-blue-700/50 transition-all group shadow-sm dark:shadow-none"
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <div className="text-white font-semibold text-sm">{cert.name}</div>
-                  <div className="text-blue-400 text-xs font-medium">{cert.subtitle}</div>
+                  <div className="text-gray-900 dark:text-white font-semibold text-sm">{cert.name}</div>
+                  <div className="text-blue-600 dark:text-blue-400 text-xs font-medium">{cert.subtitle}</div>
                 </div>
                 {cert.available && (
-                  <span className="flex items-center gap-1 text-green-400 text-xs bg-green-950 px-2 py-1 rounded-full border border-green-900">
+                  <span className="flex items-center gap-1 text-green-700 dark:text-green-400 text-xs bg-green-50 dark:bg-green-950 px-2 py-1 rounded-full border border-green-200 dark:border-green-900">
                     <CheckCircle2 size={10} /> Available
                   </span>
                 )}
               </div>
-              <p className="text-gray-500 text-xs leading-relaxed">{cert.desc}</p>
+              <p className="text-gray-500 dark:text-gray-500 text-xs leading-relaxed">{cert.desc}</p>
             </div>
           ))}
         </div>
 
         <div className="text-center mt-8">
-          <p className="text-gray-500 text-sm">More certifications coming soon</p>
+          <p className="text-gray-500 dark:text-gray-500 text-sm">More certifications coming soon</p>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* CTA — intentionally kept on a colored gradient in both themes */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-950 to-slate-900" />
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-slate-900 dark:from-blue-950 dark:to-slate-900" />
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">
             Ready to Start Practicing?
           </h2>
           <p className="text-blue-200 max-w-lg mx-auto mb-8 leading-relaxed">
-            Join thousands of finance students and professionals preparing for NISM certifications with SVEST.
+            Join thousands of CAT aspirants and finance professionals preparing with SVEST.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
-              onClick={() => navigate(user ? '/dashboard' : '/login')}
+              onClick={() => navigate(user ? '/select' : '/login')}
               className="flex items-center gap-2 bg-white text-gray-900 font-semibold px-8 py-3.5 rounded-xl transition-colors text-sm hover:bg-gray-100"
             >
-              Start Mock Test <ArrowRight size={16} />
+              Start Preparing <ArrowRight size={16} />
             </button>
             <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
@@ -287,22 +383,22 @@ export default function HomePage() {
       {/* Contact */}
       <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">Contact Us</h2>
-          <p className="text-gray-400 mb-10 leading-relaxed">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">Contact Us</h2>
+          <p className="text-gray-600 dark:text-gray-400 mb-10 leading-relaxed">
             For feedback, support, collaborations, or suggestions, connect with us.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-4">
             <a
               href="mailto:samyakrupwate12@gmail.com"
-              className="flex items-center gap-4 bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700/50 transition-all group"
+              className="flex items-center gap-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 hover:border-blue-300 dark:hover:border-blue-700/50 transition-all group shadow-sm dark:shadow-none"
             >
-              <div className="w-12 h-12 bg-blue-950 border border-blue-900 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                <Mail size={20} className="text-blue-400" />
+              <div className="w-12 h-12 bg-blue-50 dark:bg-blue-950 border border-blue-100 dark:border-blue-900 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <Mail size={20} className="text-blue-600 dark:text-blue-400" />
               </div>
               <div className="text-left min-w-0">
-                <div className="text-white font-medium text-sm">Email</div>
-                <div className="text-gray-400 text-xs truncate">samyakrupwate12@gmail.com</div>
+                <div className="text-gray-900 dark:text-white font-medium text-sm">Email</div>
+                <div className="text-gray-500 dark:text-gray-400 text-xs truncate">samyakrupwate12@gmail.com</div>
               </div>
             </a>
 
@@ -310,14 +406,14 @@ export default function HomePage() {
               href="https://www.linkedin.com/in/samyak-rupwate-49345832a"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 bg-gray-900 border border-gray-800 rounded-xl p-5 hover:border-blue-700/50 transition-all group"
+              className="flex items-center gap-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 hover:border-blue-300 dark:hover:border-blue-700/50 transition-all group shadow-sm dark:shadow-none"
             >
-              <div className="w-12 h-12 bg-blue-950 border border-blue-900 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-400"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <div className="w-12 h-12 bg-blue-50 dark:bg-blue-950 border border-blue-100 dark:border-blue-900 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600 dark:text-blue-400"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
               </div>
               <div className="text-left min-w-0">
-                <div className="text-white font-medium text-sm">LinkedIn</div>
-                <div className="text-gray-400 text-xs truncate">Samyak Rupwate</div>
+                <div className="text-gray-900 dark:text-white font-medium text-sm">LinkedIn</div>
+                <div className="text-gray-500 dark:text-gray-400 text-xs truncate">Samyak Rupwate</div>
               </div>
             </a>
           </div>
@@ -325,20 +421,20 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-gray-800 bg-gray-900/30">
+      <footer className="border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/30 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center">
               <TrendingUp size={14} className="text-white" />
             </div>
-            <span className="font-semibold text-white text-sm">SVEST</span>
+            <span className="font-semibold text-gray-900 dark:text-white text-sm">SVEST</span>
           </div>
-          <p className="text-gray-500 text-xs">&copy; 2026 SVEST. All rights reserved.</p>
+          <p className="text-gray-500 dark:text-gray-500 text-xs">&copy; 2026 SVEST. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <a href="mailto:samyakrupwate12@gmail.com" className="text-gray-500 hover:text-gray-300 transition-colors">
+            <a href="mailto:samyakrupwate12@gmail.com" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
               <Mail size={16} />
             </a>
-            <a href="https://www.linkedin.com/in/samyak-rupwate-49345832a" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-gray-300 transition-colors">
+            <a href="https://www.linkedin.com/in/samyak-rupwate-49345832a" target="_blank" rel="noopener noreferrer" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
           </div>

@@ -269,38 +269,38 @@ export default function ExamPage() {
       case 'answered': return base + 'bg-green-600 border-green-500 text-white';
       case 'not-answered': return base + 'bg-red-700 border-red-600 text-white';
       case 'marked-review': return base + 'bg-violet-700 border-violet-600 text-white';
-      case 'answered-marked': return base + 'bg-violet-700 border-violet-600 text-white ring-2 ring-green-400';
-      default: return base + 'bg-gray-700 border-gray-600 text-gray-300';
+      case 'answered-marked': return base + 'bg-violet-700 border-violet-600 text-white ring-2 ring-green-600 dark:ring-green-400';
+      default: return base + 'bg-gray-300 dark:bg-gray-700 border-gray-400 dark:border-gray-600 text-gray-700 dark:text-gray-300';
     }
   };
 
-  const timerColor = timeLeft < 300 ? 'text-red-400' : timeLeft < 600 ? 'text-amber-400' : 'text-white';
+  const timerColor = timeLeft < 300 ? 'text-red-600 dark:text-red-400' : timeLeft < 600 ? 'text-amber-600 dark:text-amber-400' : 'text-gray-900 dark:text-white';
 
   // Instead of silently returning null (which produced the blank/black screen),
   // show a visible, actionable error. This makes any future mock-data mismatch
   // immediately obvious instead of a mystery blank page.
   if (!series || !currentQ) {
     return (
-      <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center p-6">
-        <div className="max-w-lg w-full bg-gray-900 border border-red-800 rounded-xl p-6">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white flex items-center justify-center p-6">
+        <div className="max-w-lg w-full bg-gray-100 dark:bg-gray-900 border border-red-200 dark:border-red-800 rounded-xl p-6">
           <div className="flex items-center gap-2 mb-3">
-            <AlertTriangle size={20} className="text-red-400" />
+            <AlertTriangle size={20} className="text-red-600 dark:text-red-400" />
             <h2 className="font-bold text-lg">Test data not found</h2>
           </div>
           {!series ? (
             <>
-              <p className="text-gray-400 text-sm mb-3">
-                No mock series matches testId <code className="text-red-300">"{testId}"</code>.
+              <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">
+                No mock series matches testId <code className="text-red-700 dark:text-red-300">"{testId}"</code>.
               </p>
               <p className="text-gray-500 text-xs mb-1">Available IDs:</p>
-              <ul className="text-xs text-gray-400 list-disc list-inside max-h-40 overflow-y-auto">
+              <ul className="text-xs text-gray-600 dark:text-gray-400 list-disc list-inside max-h-40 overflow-y-auto">
                 {allMocks.map((m: any) => (
                   <li key={String(m.id)}><code>{String(m.id)}</code></li>
                 ))}
               </ul>
             </>
           ) : (
-            <p className="text-gray-400 text-sm">
+            <p className="text-gray-600 dark:text-gray-400 text-sm">
               Series "{series.name}" was found but has no valid questions array, or its
               current question id ("{state.currentQuestion}") doesn't match any question id.
               Check that every question object has a unique <code>id</code> field.
@@ -308,7 +308,7 @@ export default function ExamPage() {
           )}
           <button
             onClick={() => navigate('/')}
-            className="mt-4 w-full py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-sm border border-gray-700"
+            className="mt-4 w-full py-2.5 rounded-lg bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 text-sm border border-gray-300 dark:border-gray-700"
           >
             Back to Dashboard
           </button>
@@ -318,20 +318,20 @@ export default function ExamPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white flex flex-col">
-      <header className="bg-gray-900 border-b border-gray-800 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white flex flex-col">
+      <header className="bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-3 min-w-0">
-          <button onClick={() => setShowNav(true)} className="lg:hidden p-1.5 rounded-lg hover:bg-gray-800 text-gray-400">
+          <button onClick={() => setShowNav(true)} className="lg:hidden p-1.5 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400">
             <Menu size={18} />
           </button>
           <div className="min-w-0">
-            <div className="text-white font-semibold text-sm truncate max-w-xs">{series.name}</div>
+            <div className="text-gray-900 dark:text-white font-semibold text-sm truncate max-w-xs">{series.name}</div>
             <div className="text-gray-500 text-xs">Q {currentIndex + 1} of {questions.length}</div>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className={`flex items-center gap-2 bg-gray-800 px-3 py-2 rounded-lg font-mono font-bold ${timerColor}`}>
+          <div className={`flex items-center gap-2 bg-gray-200 dark:bg-gray-800 px-3 py-2 rounded-lg font-mono font-bold ${timerColor}`}>
             <Clock size={15} />
             <span className="text-sm">{formatTime(timeLeft)}</span>
           </div>
@@ -346,7 +346,7 @@ export default function ExamPage() {
         <main className="flex-1 overflow-y-auto p-4 lg:p-6">
           <div className="max-w-3xl mx-auto">
             <div className="flex items-center gap-2 mb-4">
-              <span className="text-xs bg-blue-950 text-blue-300 px-2.5 py-1 rounded-full border border-blue-800">
+              <span className="text-xs bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-full border border-blue-200 dark:border-blue-800">
                 {currentQ.topic}
               </span>
               <span className="text-xs text-gray-500">
@@ -354,10 +354,10 @@ export default function ExamPage() {
               </span>
             </div>
 
-            <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 mb-5">
+            <div className="bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 mb-5">
               <div className="flex gap-3">
-                <span className="text-blue-400 font-bold text-sm flex-shrink-0">Q{currentIndex + 1}.</span>
-                <p className="text-white text-sm leading-relaxed">{currentQ.text}</p>
+                <span className="text-blue-600 dark:text-blue-400 font-bold text-sm flex-shrink-0">Q{currentIndex + 1}.</span>
+                <p className="text-gray-900 dark:text-white text-sm leading-relaxed">{currentQ.text}</p>
               </div>
             </div>
 
@@ -370,12 +370,12 @@ export default function ExamPage() {
                     onClick={() => selectAnswer(option.id)}
                     className={`w-full text-left flex items-start gap-3 p-4 rounded-xl border transition-all text-sm ${
                       isSelected
-                        ? 'bg-blue-900 border-blue-500 text-white'
-                        : 'bg-gray-900 border-gray-700 text-gray-300 hover:border-gray-500 hover:bg-gray-800'
+                        ? 'bg-blue-100 dark:bg-blue-900 border-blue-500 text-blue-900 dark:text-white'
+                        : 'bg-gray-100 dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800'
                     }`}
                   >
                     <span className={`flex-shrink-0 w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold ${
-                      isSelected ? 'bg-blue-500 border-blue-400 text-white' : 'border-gray-600 text-gray-400'
+                      isSelected ? 'bg-blue-500 border-blue-600 dark:border-blue-400 text-white' : 'border-gray-600 text-gray-600 dark:text-gray-400'
                     }`}>
                       {option.id}
                     </span>
@@ -386,19 +386,19 @@ export default function ExamPage() {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <button onClick={markForReview} className="flex items-center gap-2 bg-violet-900 hover:bg-violet-800 border border-violet-700 text-violet-200 text-sm font-medium px-4 py-2.5 rounded-lg transition-colors">
+              <button onClick={markForReview} className="flex items-center gap-2 bg-violet-100 dark:bg-violet-900 hover:bg-violet-200 dark:hover:bg-violet-800 border border-violet-300 dark:border-violet-700 text-violet-800 dark:text-violet-200 text-sm font-medium px-4 py-2.5 rounded-lg transition-colors">
                 <Flag size={14} />
                 Mark for Review
               </button>
 
               {state.answers[currentQ.id] && (
-                <button onClick={clearAnswer} className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-400 text-sm px-4 py-2.5 rounded-lg transition-colors">
+                <button onClick={clearAnswer} className="flex items-center gap-2 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm px-4 py-2.5 rounded-lg transition-colors">
                   Clear Response
                 </button>
               )}
 
               <div className="flex items-center gap-2 ml-auto">
-                <button onClick={() => currentIndex > 0 && goToQuestion(questions[currentIndex - 1].id)} disabled={currentIndex === 0} className="flex items-center gap-1.5 bg-gray-800 hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed border border-gray-700 text-gray-300 text-sm px-4 py-2.5 rounded-lg transition-colors">
+                <button onClick={() => currentIndex > 0 && goToQuestion(questions[currentIndex - 1].id)} disabled={currentIndex === 0} className="flex items-center gap-1.5 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 text-sm px-4 py-2.5 rounded-lg transition-colors">
                   <ChevronLeft size={15} /> Prev
                 </button>
                 <button onClick={saveAndNext} disabled={currentIndex === questions.length - 1} className="flex items-center gap-1.5 bg-blue-700 hover:bg-blue-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors">
@@ -409,9 +409,9 @@ export default function ExamPage() {
           </div>
         </main>
 
-        <aside className="hidden lg:flex w-72 bg-gray-900 border-l border-gray-800 flex-col">
-          <div className="p-4 border-b border-gray-800">
-            <h3 className="text-white font-semibold text-sm mb-3">Question Palette</h3>
+        <aside className="hidden lg:flex w-72 bg-gray-100 dark:bg-gray-900 border-l border-gray-200 dark:border-gray-800 flex-col">
+          <div className="p-4 border-b border-gray-200 dark:border-gray-800">
+            <h3 className="text-gray-900 dark:text-white font-semibold text-sm mb-3">Question Palette</h3>
           </div>
           <div className="flex-1 overflow-y-auto p-4">
             <div className="grid grid-cols-5 gap-1.5">
@@ -422,7 +422,7 @@ export default function ExamPage() {
               ))}
             </div>
           </div>
-          <div className="p-4 border-t border-gray-800">
+          <div className="p-4 border-t border-gray-200 dark:border-gray-800">
             <button onClick={() => setShowSubmitModal(true)} className="w-full flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition-colors text-sm">
               <Send size={15} />
               Submit Test
@@ -434,10 +434,10 @@ export default function ExamPage() {
       {showNav && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowNav(false)} />
-          <div className="relative ml-auto w-72 bg-gray-900 h-full flex flex-col">
-            <div className="p-4 border-b border-gray-800 flex items-center justify-between">
-              <h3 className="text-white font-semibold text-sm">Question Palette</h3>
-              <button onClick={() => setShowNav(false)} className="text-gray-400 hover:text-white">
+          <div className="relative ml-auto w-72 bg-gray-100 dark:bg-gray-900 h-full flex flex-col">
+            <div className="p-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+              <h3 className="text-gray-900 dark:text-white font-semibold text-sm">Question Palette</h3>
+              <button onClick={() => setShowNav(false)} className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
                 <X size={18} />
               </button>
             </div>
@@ -450,7 +450,7 @@ export default function ExamPage() {
                 ))}
               </div>
             </div>
-            <div className="p-4 border-t border-gray-800">
+            <div className="p-4 border-t border-gray-200 dark:border-gray-800">
               <button onClick={() => { setShowNav(false); setShowSubmitModal(true); }} className="w-full flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition-colors text-sm">
                 <Send size={15} />
                 Submit Test
@@ -463,17 +463,17 @@ export default function ExamPage() {
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/70" onClick={() => setShowSubmitModal(false)} />
-          <div className="relative bg-gray-900 border border-gray-700 rounded-2xl p-6 max-w-sm w-full">
-            <div className="w-12 h-12 bg-amber-950 rounded-full flex items-center justify-center mx-auto mb-4">
-              <AlertTriangle size={24} className="text-amber-400" />
+          <div className="relative bg-gray-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-2xl p-6 max-w-sm w-full">
+            <div className="w-12 h-12 bg-amber-50 dark:bg-amber-950 rounded-full flex items-center justify-center mx-auto mb-4">
+              <AlertTriangle size={24} className="text-amber-600 dark:text-amber-400" />
             </div>
-            <h3 className="text-white font-bold text-lg text-center mb-2">Submit Test?</h3>
-            <p className="text-gray-400 text-sm text-center mb-5">
-              You have answered <strong className="text-white">{statusCounts.answered}</strong> of{' '}
-              <strong className="text-white">{questions.length}</strong> questions.
+            <h3 className="text-gray-900 dark:text-white font-bold text-lg text-center mb-2">Submit Test?</h3>
+            <p className="text-gray-600 dark:text-gray-400 text-sm text-center mb-5">
+              You have answered <strong className="text-gray-900 dark:text-white">{statusCounts.answered}</strong> of{' '}
+              <strong className="text-gray-900 dark:text-white">{questions.length}</strong> questions.
             </p>
             <div className="flex gap-3">
-              <button onClick={() => setShowSubmitModal(false)} className="flex-1 py-2.5 rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800 text-sm transition-colors">
+              <button onClick={() => setShowSubmitModal(false)} className="flex-1 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 text-sm transition-colors">
                 Cancel
               </button>
               <button onClick={handleSubmit} disabled={submitting} className="flex-1 py-2.5 rounded-lg bg-green-700 hover:bg-green-600 disabled:opacity-60 text-white font-semibold text-sm transition-colors">

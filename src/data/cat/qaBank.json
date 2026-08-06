@@ -1,0 +1,3074 @@
+[
+  {
+    "id": "QA001",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In an election between two candidates, the winning candidate secured 60% of the total votes polled and won by a margin of 4000 votes. What was the total number of votes polled?",
+    "options": {
+      "A": "10000",
+      "B": "6666",
+      "C": "22000",
+      "D": "20000"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let the total votes be T. The winner got 60% and the loser got 40%, so the margin as a percentage of T is (60-40) = 20%. Given margin = 4000 votes, T x 20/100 = 4000, so T = 4000 x 100/20 = 20000."
+  },
+  {
+    "id": "QA002",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In an election between two candidates, the winning candidate secured 55% of the total votes polled and won by a margin of 1500 votes. What was the total number of votes polled?",
+    "options": {
+      "A": "17000",
+      "B": "3333",
+      "C": "15000",
+      "D": "2727"
+    },
+    "correctAnswer": "C",
+    "explanation": "Let the total votes be T. The winner got 55% and the loser got 45%, so the margin as a percentage of T is (55-45) = 10%. Given margin = 1500 votes, T x 10/100 = 1500, so T = 1500 x 100/10 = 15000."
+  },
+  {
+    "id": "QA003",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In an election between two candidates, the winning candidate secured 65% of the total votes polled and won by a margin of 9000 votes. What was the total number of votes polled?",
+    "options": {
+      "A": "13846",
+      "B": "32000",
+      "C": "25714",
+      "D": "30000"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let the total votes be T. The winner got 65% and the loser got 35%, so the margin as a percentage of T is (65-35) = 30%. Given margin = 9000 votes, T x 30/100 = 9000, so T = 9000 x 100/30 = 30000."
+  },
+  {
+    "id": "QA004",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In an election between two candidates, the winning candidate secured 58% of the total votes polled and won by a margin of 1920 votes. What was the total number of votes polled?",
+    "options": {
+      "A": "3310",
+      "B": "4571",
+      "C": "12000",
+      "D": "14000"
+    },
+    "correctAnswer": "C",
+    "explanation": "Let the total votes be T. The winner got 58% and the loser got 42%, so the margin as a percentage of T is (58-42) = 16%. Given margin = 1920 votes, T x 16/100 = 1920, so T = 1920 x 100/16 = 12000."
+  },
+  {
+    "id": "QA005",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In an election between two candidates, the winning candidate secured 62% of the total votes polled and won by a margin of 6000 votes. What was the total number of votes polled?",
+    "options": {
+      "A": "9677",
+      "B": "15789",
+      "C": "27000",
+      "D": "25000"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let the total votes be T. The winner got 62% and the loser got 38%, so the margin as a percentage of T is (62-38) = 24%. Given margin = 6000 votes, T x 24/100 = 6000, so T = 6000 x 100/24 = 25000."
+  },
+  {
+    "id": "QA006",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In an election between two candidates, the winning candidate secured 54% of the total votes polled and won by a margin of 1440 votes. What was the total number of votes polled?",
+    "options": {
+      "A": "2666",
+      "B": "20000",
+      "C": "3130",
+      "D": "18000"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let the total votes be T. The winner got 54% and the loser got 46%, so the margin as a percentage of T is (54-46) = 8%. Given margin = 1440 votes, T x 8/100 = 1440, so T = 1440 x 100/8 = 18000."
+  },
+  {
+    "id": "QA007",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "A number is first increased by 20% and then the resulting number is decreased by 10%. What is the net percentage change in the original number?",
+    "options": {
+      "A": "-8%",
+      "B": "10%",
+      "C": "8%",
+      "D": "28%"
+    },
+    "correctAnswer": "C",
+    "explanation": "Net % change = p - l - (p*l)/100 = 20 - 10 - (20x10)/100 = 10 - 2.00 = 8.00%. Since the value is positive, this represents a net increase of 8.00%."
+  },
+  {
+    "id": "QA008",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "A number is first increased by 25% and then the resulting number is decreased by 20%. What is the net percentage change in the original number?",
+    "options": {
+      "A": "5%",
+      "B": "21%",
+      "C": "0%",
+      "D": "40%"
+    },
+    "correctAnswer": "C",
+    "explanation": "Net % change = p - l - (p*l)/100 = 25 - 20 - (25x20)/100 = 5 - 5.00 = 0.00%. Since the value is positive, this represents a net increase of 0.00%."
+  },
+  {
+    "id": "QA009",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "A number is first increased by 30% and then the resulting number is decreased by 15%. What is the net percentage change in the original number?",
+    "options": {
+      "A": "10.50%",
+      "B": "-10.50%",
+      "C": "15%",
+      "D": "40.50%"
+    },
+    "correctAnswer": "A",
+    "explanation": "Net % change = p - l - (p*l)/100 = 30 - 15 - (30x15)/100 = 15 - 4.50 = 10.50%. Since the value is positive, this represents a net increase of 10.50%."
+  },
+  {
+    "id": "QA010",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "A number is first increased by 40% and then the resulting number is decreased by 25%. What is the net percentage change in the original number?",
+    "options": {
+      "A": "-5%",
+      "B": "55%",
+      "C": "5%",
+      "D": "15%"
+    },
+    "correctAnswer": "C",
+    "explanation": "Net % change = p - l - (p*l)/100 = 40 - 25 - (40x25)/100 = 15 - 10.00 = 5.00%. Since the value is positive, this represents a net increase of 5.00%."
+  },
+  {
+    "id": "QA011",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "A number is first increased by 50% and then the resulting number is decreased by 20%. What is the net percentage change in the original number?",
+    "options": {
+      "A": "-20%",
+      "B": "30%",
+      "C": "60%",
+      "D": "20%"
+    },
+    "correctAnswer": "D",
+    "explanation": "Net % change = p - l - (p*l)/100 = 50 - 20 - (50x20)/100 = 30 - 10.00 = 20.00%. Since the value is positive, this represents a net increase of 20.00%."
+  },
+  {
+    "id": "QA012",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "A number is first increased by 10% and then the resulting number is decreased by 10%. What is the net percentage change in the original number?",
+    "options": {
+      "A": "19%",
+      "B": "1%",
+      "C": "0%",
+      "D": "-1%"
+    },
+    "correctAnswer": "D",
+    "explanation": "Net % change = p - l - (p*l)/100 = 10 - 10 - (10x10)/100 = 0 - 1.00 = -1.00%. Since the value is negative, this represents a net decrease of 1.00%."
+  },
+  {
+    "id": "QA013",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In a class, 70% of students passed in Mathematics, 60% passed in Statistics, and 40% passed in both subjects. What percentage of students passed in neither subject?",
+    "options": {
+      "A": "50%",
+      "B": "90%",
+      "C": "10%",
+      "D": "15%"
+    },
+    "correctAnswer": "C",
+    "explanation": "% passing at least one subject = a + b - both = 70 + 60 - 40 = 90%. % passing neither = 100 - 90 = 10%."
+  },
+  {
+    "id": "QA014",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In a class, 80% of students passed in Mathematics, 65% passed in Statistics, and 50% passed in both subjects. What percentage of students passed in neither subject?",
+    "options": {
+      "A": "10%",
+      "B": "45%",
+      "C": "95%",
+      "D": "5%"
+    },
+    "correctAnswer": "D",
+    "explanation": "% passing at least one subject = a + b - both = 80 + 65 - 50 = 95%. % passing neither = 100 - 95 = 5%."
+  },
+  {
+    "id": "QA015",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In a class, 75% of students passed in Mathematics, 55% passed in Statistics, and 35% passed in both subjects. What percentage of students passed in neither subject?",
+    "options": {
+      "A": "5%",
+      "B": "95%",
+      "C": "60%",
+      "D": "10%"
+    },
+    "correctAnswer": "A",
+    "explanation": "% passing at least one subject = a + b - both = 75 + 55 - 35 = 95%. % passing neither = 100 - 95 = 5%."
+  },
+  {
+    "id": "QA016",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In a class, 60% of students passed in Mathematics, 70% passed in Statistics, and 30% passed in both subjects. What percentage of students passed in neither subject?",
+    "options": {
+      "A": "70%",
+      "B": "0%",
+      "C": "5%",
+      "D": "100%"
+    },
+    "correctAnswer": "B",
+    "explanation": "% passing at least one subject = a + b - both = 60 + 70 - 30 = 100%. % passing neither = 100 - 100 = 0%."
+  },
+  {
+    "id": "QA017",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In a class, 85% of students passed in Mathematics, 60% passed in Statistics, and 45% passed in both subjects. What percentage of students passed in neither subject?",
+    "options": {
+      "A": "100%",
+      "B": "55%",
+      "C": "5%",
+      "D": "0%"
+    },
+    "correctAnswer": "D",
+    "explanation": "% passing at least one subject = a + b - both = 85 + 60 - 45 = 100%. % passing neither = 100 - 100 = 0%."
+  },
+  {
+    "id": "QA018",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "In a class, 65% of students passed in Mathematics, 75% passed in Statistics, and 40% passed in both subjects. What percentage of students passed in neither subject?",
+    "options": {
+      "A": "100%",
+      "B": "60%",
+      "C": "0%",
+      "D": "5%"
+    },
+    "correctAnswer": "C",
+    "explanation": "% passing at least one subject = a + b - both = 65 + 75 - 40 = 100%. % passing neither = 100 - 100 = 0%."
+  },
+  {
+    "id": "QA019",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "The price of sugar increases by 20%. By what percentage must a family reduce its sugar consumption so that the total expenditure on sugar remains unchanged?",
+    "options": {
+      "A": "10%",
+      "B": "21.67%",
+      "C": "20%",
+      "D": "16.67%"
+    },
+    "correctAnswer": "D",
+    "explanation": "To keep expenditure constant when price rises by 20%, required reduction in consumption = p/(100+p) x 100 = 20/120 x 100 = 16.67%."
+  },
+  {
+    "id": "QA020",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "The price of sugar increases by 25%. By what percentage must a family reduce its sugar consumption so that the total expenditure on sugar remains unchanged?",
+    "options": {
+      "A": "20%",
+      "B": "25%",
+      "C": "12.50%",
+      "D": "41%"
+    },
+    "correctAnswer": "A",
+    "explanation": "To keep expenditure constant when price rises by 25%, required reduction in consumption = p/(100+p) x 100 = 25/125 x 100 = 20.00%."
+  },
+  {
+    "id": "QA021",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "The price of sugar increases by 30%. By what percentage must a family reduce its sugar consumption so that the total expenditure on sugar remains unchanged?",
+    "options": {
+      "A": "23.08%",
+      "B": "28.08%",
+      "C": "15%",
+      "D": "30%"
+    },
+    "correctAnswer": "A",
+    "explanation": "To keep expenditure constant when price rises by 30%, required reduction in consumption = p/(100+p) x 100 = 30/130 x 100 = 23.08%."
+  },
+  {
+    "id": "QA022",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "The price of sugar increases by 40%. By what percentage must a family reduce its sugar consumption so that the total expenditure on sugar remains unchanged?",
+    "options": {
+      "A": "28.57%",
+      "B": "20%",
+      "C": "33.57%",
+      "D": "40%"
+    },
+    "correctAnswer": "A",
+    "explanation": "To keep expenditure constant when price rises by 40%, required reduction in consumption = p/(100+p) x 100 = 40/140 x 100 = 28.57%."
+  },
+  {
+    "id": "QA023",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "The price of sugar increases by 50%. By what percentage must a family reduce its sugar consumption so that the total expenditure on sugar remains unchanged?",
+    "options": {
+      "A": "50%",
+      "B": "25%",
+      "C": "38.33%",
+      "D": "33.33%"
+    },
+    "correctAnswer": "D",
+    "explanation": "To keep expenditure constant when price rises by 50%, required reduction in consumption = p/(100+p) x 100 = 50/150 x 100 = 33.33%."
+  },
+  {
+    "id": "QA024",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Percentages",
+    "estimatedTime": 2,
+    "question": "The price of sugar increases by 10%. By what percentage must a family reduce its sugar consumption so that the total expenditure on sugar remains unchanged?",
+    "options": {
+      "A": "14.09%",
+      "B": "5%",
+      "C": "9.09%",
+      "D": "10%"
+    },
+    "correctAnswer": "C",
+    "explanation": "To keep expenditure constant when price rises by 10%, required reduction in consumption = p/(100+p) x 100 = 10/110 x 100 = 9.09%."
+  },
+  {
+    "id": "QA025",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shopkeeper marks his goods 40% above the cost price and then allows a discount of 20% on the marked price. What is his profit or loss percentage?",
+    "options": {
+      "A": "-12%",
+      "B": "12%",
+      "C": "20%",
+      "D": "15%"
+    },
+    "correctAnswer": "B",
+    "explanation": "Let CP = 100. Marked Price = 100+40 = 140. Selling Price after 20% discount = 140 x (100-20)/100 = 112.00. Profit% = SP - CP = 112.00 - 100 = 12.00%, i.e. a profit of 12.00%."
+  },
+  {
+    "id": "QA026",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shopkeeper marks his goods 50% above the cost price and then allows a discount of 10% on the marked price. What is his profit or loss percentage?",
+    "options": {
+      "A": "40%",
+      "B": "56%",
+      "C": "35%",
+      "D": "-35%"
+    },
+    "correctAnswer": "C",
+    "explanation": "Let CP = 100. Marked Price = 100+50 = 150. Selling Price after 10% discount = 150 x (100-10)/100 = 135.00. Profit% = SP - CP = 135.00 - 100 = 35.00%, i.e. a profit of 35.00%."
+  },
+  {
+    "id": "QA027",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shopkeeper marks his goods 25% above the cost price and then allows a discount of 20% on the marked price. What is his profit or loss percentage?",
+    "options": {
+      "A": "21%",
+      "B": "14%",
+      "C": "5%",
+      "D": "0%"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let CP = 100. Marked Price = 100+25 = 125. Selling Price after 20% discount = 125 x (100-20)/100 = 100.00. Profit% = SP - CP = 100.00 - 100 = 0.00%, i.e. a profit of 0.00%."
+  },
+  {
+    "id": "QA028",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shopkeeper marks his goods 60% above the cost price and then allows a discount of 25% on the marked price. What is his profit or loss percentage?",
+    "options": {
+      "A": "35%",
+      "B": "30%",
+      "C": "20%",
+      "D": "-20%"
+    },
+    "correctAnswer": "C",
+    "explanation": "Let CP = 100. Marked Price = 100+60 = 160. Selling Price after 25% discount = 160 x (100-25)/100 = 120.00. Profit% = SP - CP = 120.00 - 100 = 20.00%, i.e. a profit of 20.00%."
+  },
+  {
+    "id": "QA029",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shopkeeper marks his goods 30% above the cost price and then allows a discount of 15% on the marked price. What is his profit or loss percentage?",
+    "options": {
+      "A": "10%",
+      "B": "15%",
+      "C": "10.50%",
+      "D": "-10.50%"
+    },
+    "correctAnswer": "C",
+    "explanation": "Let CP = 100. Marked Price = 100+30 = 130. Selling Price after 15% discount = 130 x (100-15)/100 = 110.50. Profit% = SP - CP = 110.50 - 100 = 10.50%, i.e. a profit of 10.50%."
+  },
+  {
+    "id": "QA030",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shopkeeper marks his goods 45% above the cost price and then allows a discount of 30% on the marked price. What is his profit or loss percentage?",
+    "options": {
+      "A": "1.50%",
+      "B": "15%",
+      "C": "-1.50%",
+      "D": "10%"
+    },
+    "correctAnswer": "A",
+    "explanation": "Let CP = 100. Marked Price = 100+45 = 145. Selling Price after 30% discount = 145 x (100-30)/100 = 101.50. Profit% = SP - CP = 101.50 - 100 = 1.50%, i.e. a profit of 1.50%."
+  },
+  {
+    "id": "QA031",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "By selling an article for Rs. 950, a trader incurs a loss of 5%. At what price should he sell the article to make a 10% gain instead?",
+    "options": {
+      "A": "Rs. 1150",
+      "B": "Rs. 1100",
+      "C": "Rs. 1000",
+      "D": "Rs. 1045"
+    },
+    "correctAnswer": "B",
+    "explanation": "Cost Price = SP x 100/(100-5) = 950 x 100/95 = Rs. 1000.00. To gain 10%, new SP = CP x (100+10)/100 = 1000.00 x 110/100 = Rs. 1100.00."
+  },
+  {
+    "id": "QA032",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "By selling an article for Rs. 1200, a trader incurs a loss of 10%. At what price should he sell the article to make a 20% gain instead?",
+    "options": {
+      "A": "Rs. 1600",
+      "B": "Rs. 1333.33",
+      "C": "Rs. 1650",
+      "D": "Rs. 1440"
+    },
+    "correctAnswer": "A",
+    "explanation": "Cost Price = SP x 100/(100-10) = 1200 x 100/90 = Rs. 1333.33. To gain 20%, new SP = CP x (100+20)/100 = 1333.33 x 120/100 = Rs. 1600.00."
+  },
+  {
+    "id": "QA033",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "By selling an article for Rs. 870, a trader incurs a loss of 13%. At what price should he sell the article to make a 15% gain instead?",
+    "options": {
+      "A": "Rs. 1150",
+      "B": "Rs. 1000.50",
+      "C": "Rs. 1200",
+      "D": "Rs. 1000"
+    },
+    "correctAnswer": "A",
+    "explanation": "Cost Price = SP x 100/(100-13) = 870 x 100/87 = Rs. 1000.00. To gain 15%, new SP = CP x (100+15)/100 = 1000.00 x 115/100 = Rs. 1150.00."
+  },
+  {
+    "id": "QA034",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "By selling an article for Rs. 1150, a trader incurs a gain of 8%. At what price should he sell the article to make a 20% gain instead?",
+    "options": {
+      "A": "Rs. 1380",
+      "B": "Rs. 1064.81",
+      "C": "Rs. 1277.78",
+      "D": "Rs. 1327.78"
+    },
+    "correctAnswer": "C",
+    "explanation": "Cost Price = SP x 100/(100+8) = 1150 x 100/108 = Rs. 1064.81. To gain 20%, new SP = CP x (100+20)/100 = 1064.81 x 120/100 = Rs. 1277.78."
+  },
+  {
+    "id": "QA035",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "By selling an article for Rs. 760, a trader incurs a loss of 5%. At what price should he sell the article to make a 25% gain instead?",
+    "options": {
+      "A": "Rs. 950",
+      "B": "Rs. 1050",
+      "C": "Rs. 1000",
+      "D": "Rs. 800"
+    },
+    "correctAnswer": "C",
+    "explanation": "Cost Price = SP x 100/(100-5) = 760 x 100/95 = Rs. 800.00. To gain 25%, new SP = CP x (100+25)/100 = 800.00 x 125/100 = Rs. 1000.00."
+  },
+  {
+    "id": "QA036",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "By selling an article for Rs. 1080, a trader incurs a gain of 10%. At what price should he sell the article to make a 15% gain instead?",
+    "options": {
+      "A": "Rs. 1242",
+      "B": "Rs. 1179.09",
+      "C": "Rs. 981.82",
+      "D": "Rs. 1129.09"
+    },
+    "correctAnswer": "D",
+    "explanation": "Cost Price = SP x 100/(100+10) = 1080 x 100/110 = Rs. 981.82. To gain 15%, new SP = CP x (100+15)/100 = 981.82 x 115/100 = Rs. 1129.09."
+  },
+  {
+    "id": "QA037",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A dishonest trader uses a weight of 800 grams instead of the standard 1000 grams while buying goods, but sells at the marked (cost) price per kg. What is his profit percentage?",
+    "options": {
+      "A": "20%",
+      "B": "25%",
+      "C": "30%",
+      "D": "80%"
+    },
+    "correctAnswer": "B",
+    "explanation": "The trader effectively buys 1000g worth of goods while paying for only 800g. Profit% = (True weight - False weight)/False weight x 100 = (1000-800)/800 x 100 = 25.00%."
+  },
+  {
+    "id": "QA038",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A dishonest trader uses a weight of 900 grams instead of the standard 1000 grams while buying goods, but sells at the marked (cost) price per kg. What is his profit percentage?",
+    "options": {
+      "A": "11.11%",
+      "B": "16.11%",
+      "C": "10%",
+      "D": "90%"
+    },
+    "correctAnswer": "A",
+    "explanation": "The trader effectively buys 1000g worth of goods while paying for only 900g. Profit% = (True weight - False weight)/False weight x 100 = (1000-900)/900 x 100 = 11.11%."
+  },
+  {
+    "id": "QA039",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A dishonest trader uses a weight of 750 grams instead of the standard 1000 grams while buying goods, but sells at the marked (cost) price per kg. What is his profit percentage?",
+    "options": {
+      "A": "25%",
+      "B": "33.33%",
+      "C": "75%",
+      "D": "38.33%"
+    },
+    "correctAnswer": "B",
+    "explanation": "The trader effectively buys 1000g worth of goods while paying for only 750g. Profit% = (True weight - False weight)/False weight x 100 = (1000-750)/750 x 100 = 33.33%."
+  },
+  {
+    "id": "QA040",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A dishonest trader uses a weight of 960 grams instead of the standard 1000 grams while buying goods, but sells at the marked (cost) price per kg. What is his profit percentage?",
+    "options": {
+      "A": "96%",
+      "B": "4%",
+      "C": "9.17%",
+      "D": "4.17%"
+    },
+    "correctAnswer": "D",
+    "explanation": "The trader effectively buys 1000g worth of goods while paying for only 960g. Profit% = (True weight - False weight)/False weight x 100 = (1000-960)/960 x 100 = 4.17%."
+  },
+  {
+    "id": "QA041",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A dishonest trader uses a weight of 850 grams instead of the standard 1000 grams while buying goods, but sells at the marked (cost) price per kg. What is his profit percentage?",
+    "options": {
+      "A": "85%",
+      "B": "15%",
+      "C": "17.65%",
+      "D": "22.65%"
+    },
+    "correctAnswer": "C",
+    "explanation": "The trader effectively buys 1000g worth of goods while paying for only 850g. Profit% = (True weight - False weight)/False weight x 100 = (1000-850)/850 x 100 = 17.65%."
+  },
+  {
+    "id": "QA042",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A dishonest trader uses a weight of 700 grams instead of the standard 1000 grams while buying goods, but sells at the marked (cost) price per kg. What is his profit percentage?",
+    "options": {
+      "A": "47.86%",
+      "B": "30%",
+      "C": "42.86%",
+      "D": "70%"
+    },
+    "correctAnswer": "C",
+    "explanation": "The trader effectively buys 1000g worth of goods while paying for only 700g. Profit% = (True weight - False weight)/False weight x 100 = (1000-700)/700 x 100 = 42.86%."
+  },
+  {
+    "id": "QA043",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shop offers two successive discounts of 10% and 20% on an item. What single discount percentage is equivalent to these two successive discounts?",
+    "options": {
+      "A": "15%",
+      "B": "30%",
+      "C": "31%",
+      "D": "28%"
+    },
+    "correctAnswer": "D",
+    "explanation": "Equivalent single discount = d1 + d2 - (d1 x d2)/100 = 10 + 20 - (10x20)/100 = 30 - 2.00 = 28.00%."
+  },
+  {
+    "id": "QA044",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shop offers two successive discounts of 20% and 25% on an item. What single discount percentage is equivalent to these two successive discounts?",
+    "options": {
+      "A": "22.50%",
+      "B": "40%",
+      "C": "43%",
+      "D": "45%"
+    },
+    "correctAnswer": "B",
+    "explanation": "Equivalent single discount = d1 + d2 - (d1 x d2)/100 = 20 + 25 - (20x25)/100 = 45 - 5.00 = 40.00%."
+  },
+  {
+    "id": "QA045",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shop offers two successive discounts of 15% and 10% on an item. What single discount percentage is equivalent to these two successive discounts?",
+    "options": {
+      "A": "25%",
+      "B": "23.50%",
+      "C": "12.50%",
+      "D": "26.50%"
+    },
+    "correctAnswer": "B",
+    "explanation": "Equivalent single discount = d1 + d2 - (d1 x d2)/100 = 15 + 10 - (15x10)/100 = 25 - 1.50 = 23.50%."
+  },
+  {
+    "id": "QA046",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shop offers two successive discounts of 30% and 20% on an item. What single discount percentage is equivalent to these two successive discounts?",
+    "options": {
+      "A": "47%",
+      "B": "44%",
+      "C": "25%",
+      "D": "50%"
+    },
+    "correctAnswer": "B",
+    "explanation": "Equivalent single discount = d1 + d2 - (d1 x d2)/100 = 30 + 20 - (30x20)/100 = 50 - 6.00 = 44.00%."
+  },
+  {
+    "id": "QA047",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shop offers two successive discounts of 25% and 15% on an item. What single discount percentage is equivalent to these two successive discounts?",
+    "options": {
+      "A": "20%",
+      "B": "40%",
+      "C": "39.25%",
+      "D": "36.25%"
+    },
+    "correctAnswer": "D",
+    "explanation": "Equivalent single discount = d1 + d2 - (d1 x d2)/100 = 25 + 15 - (25x15)/100 = 40 - 3.75 = 36.25%."
+  },
+  {
+    "id": "QA048",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Profit & Loss",
+    "estimatedTime": 2,
+    "question": "A shop offers two successive discounts of 10% and 10% on an item. What single discount percentage is equivalent to these two successive discounts?",
+    "options": {
+      "A": "20%",
+      "B": "22%",
+      "C": "19%",
+      "D": "10%"
+    },
+    "correctAnswer": "C",
+    "explanation": "Equivalent single discount = d1 + d2 - (d1 x d2)/100 = 10 + 10 - (10x10)/100 = 20 - 1.00 = 19.00%."
+  },
+  {
+    "id": "QA049",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 8000 amounts to simple interest of Rs. 1920 in 3 years. Find the rate of interest per annum.",
+    "options": {
+      "A": "6.50% p.a.",
+      "B": "8% p.a.",
+      "C": "10% p.a.",
+      "D": "24% p.a."
+    },
+    "correctAnswer": "B",
+    "explanation": "Using SI = PRT/100, R = SI x 100/(P x T) = 1920 x 100/(8000 x 3) = 192000/24000 = 8.00% per annum."
+  },
+  {
+    "id": "QA050",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 12000 amounts to simple interest of Rs. 2880 in 4 years. Find the rate of interest per annum.",
+    "options": {
+      "A": "8% p.a.",
+      "B": "24% p.a.",
+      "C": "4.50% p.a.",
+      "D": "6% p.a."
+    },
+    "correctAnswer": "D",
+    "explanation": "Using SI = PRT/100, R = SI x 100/(P x T) = 2880 x 100/(12000 x 4) = 288000/48000 = 6.00% per annum."
+  },
+  {
+    "id": "QA051",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 15000 amounts to simple interest of Rs. 1800 in 2 years. Find the rate of interest per annum.",
+    "options": {
+      "A": "4.50% p.a.",
+      "B": "8% p.a.",
+      "C": "12% p.a.",
+      "D": "6% p.a."
+    },
+    "correctAnswer": "D",
+    "explanation": "Using SI = PRT/100, R = SI x 100/(P x T) = 1800 x 100/(15000 x 2) = 180000/30000 = 6.00% per annum."
+  },
+  {
+    "id": "QA052",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 20000 amounts to simple interest of Rs. 6000 in 5 years. Find the rate of interest per annum.",
+    "options": {
+      "A": "8% p.a.",
+      "B": "4.50% p.a.",
+      "C": "30% p.a.",
+      "D": "6% p.a."
+    },
+    "correctAnswer": "D",
+    "explanation": "Using SI = PRT/100, R = SI x 100/(P x T) = 6000 x 100/(20000 x 5) = 600000/100000 = 6.00% per annum."
+  },
+  {
+    "id": "QA053",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 9000 amounts to simple interest of Rs. 2430 in 3 years. Find the rate of interest per annum.",
+    "options": {
+      "A": "9% p.a.",
+      "B": "7.50% p.a.",
+      "C": "27% p.a.",
+      "D": "11% p.a."
+    },
+    "correctAnswer": "A",
+    "explanation": "Using SI = PRT/100, R = SI x 100/(P x T) = 2430 x 100/(9000 x 3) = 243000/27000 = 9.00% per annum."
+  },
+  {
+    "id": "QA054",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 25000 amounts to simple interest of Rs. 3000 in 2 years. Find the rate of interest per annum.",
+    "options": {
+      "A": "6% p.a.",
+      "B": "12% p.a.",
+      "C": "4.50% p.a.",
+      "D": "8% p.a."
+    },
+    "correctAnswer": "A",
+    "explanation": "Using SI = PRT/100, R = SI x 100/(P x T) = 3000 x 100/(25000 x 2) = 300000/50000 = 6.00% per annum."
+  },
+  {
+    "id": "QA055",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the compound interest on Rs. 10000 for 2 years at 10% per annum, compounded annually.",
+    "options": {
+      "A": "Rs. 1000",
+      "B": "Rs. 2100",
+      "C": "Rs. 2200",
+      "D": "Rs. 2000"
+    },
+    "correctAnswer": "B",
+    "explanation": "Amount after 2 years = P(1+R/100)^2 = 10000 x (1+10/100)^2 = 10000 x 1.2100 = Rs. 12100.00. Compound Interest = Amount - Principal = 12100.00 - 10000 = Rs. 2100.00."
+  },
+  {
+    "id": "QA056",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the compound interest on Rs. 20000 for 2 years at 5% per annum, compounded annually.",
+    "options": {
+      "A": "Rs. 2050",
+      "B": "Rs. 1000",
+      "C": "Rs. 2000",
+      "D": "Rs. 2150"
+    },
+    "correctAnswer": "A",
+    "explanation": "Amount after 2 years = P(1+R/100)^2 = 20000 x (1+5/100)^2 = 20000 x 1.1025 = Rs. 22050.00. Compound Interest = Amount - Principal = 22050.00 - 20000 = Rs. 2050.00."
+  },
+  {
+    "id": "QA057",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the compound interest on Rs. 15000 for 2 years at 20% per annum, compounded annually.",
+    "options": {
+      "A": "Rs. 6600",
+      "B": "Rs. 6000",
+      "C": "Rs. 6700",
+      "D": "Rs. 3000"
+    },
+    "correctAnswer": "A",
+    "explanation": "Amount after 2 years = P(1+R/100)^2 = 15000 x (1+20/100)^2 = 15000 x 1.4400 = Rs. 21600.00. Compound Interest = Amount - Principal = 21600.00 - 15000 = Rs. 6600.00."
+  },
+  {
+    "id": "QA058",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the compound interest on Rs. 8000 for 2 years at 25% per annum, compounded annually.",
+    "options": {
+      "A": "Rs. 4000",
+      "B": "Rs. 4600",
+      "C": "Rs. 2000",
+      "D": "Rs. 4500"
+    },
+    "correctAnswer": "D",
+    "explanation": "Amount after 2 years = P(1+R/100)^2 = 8000 x (1+25/100)^2 = 8000 x 1.5625 = Rs. 12500.00. Compound Interest = Amount - Principal = 12500.00 - 8000 = Rs. 4500.00."
+  },
+  {
+    "id": "QA059",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the compound interest on Rs. 12000 for 2 years at 15% per annum, compounded annually.",
+    "options": {
+      "A": "Rs. 3970",
+      "B": "Rs. 1800",
+      "C": "Rs. 3600",
+      "D": "Rs. 3870"
+    },
+    "correctAnswer": "D",
+    "explanation": "Amount after 2 years = P(1+R/100)^2 = 12000 x (1+15/100)^2 = 12000 x 1.3225 = Rs. 15870.00. Compound Interest = Amount - Principal = 15870.00 - 12000 = Rs. 3870.00."
+  },
+  {
+    "id": "QA060",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the compound interest on Rs. 25000 for 2 years at 8% per annum, compounded annually.",
+    "options": {
+      "A": "Rs. 2000",
+      "B": "Rs. 4160",
+      "C": "Rs. 4260",
+      "D": "Rs. 4000"
+    },
+    "correctAnswer": "B",
+    "explanation": "Amount after 2 years = P(1+R/100)^2 = 25000 x (1+8/100)^2 = 25000 x 1.1664 = Rs. 29160.00. Compound Interest = Amount - Principal = 29160.00 - 25000 = Rs. 4160.00."
+  },
+  {
+    "id": "QA061",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "The difference between the compound interest and simple interest on a certain sum for 2 years at 10% per annum is Rs. 40. Find the sum.",
+    "options": {
+      "A": "Rs. 400",
+      "B": "Rs. 4500",
+      "C": "Rs. 4021",
+      "D": "Rs. 4000"
+    },
+    "correctAnswer": "D",
+    "explanation": "For 2 years, CI - SI = P x (R/100)^2. So P = (CI-SI) x 100^2 / R^2 = 40 x 10000/100 = Rs. 4000.00."
+  },
+  {
+    "id": "QA062",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "The difference between the compound interest and simple interest on a certain sum for 2 years at 20% per annum is Rs. 80. Find the sum.",
+    "options": {
+      "A": "Rs. 1600",
+      "B": "Rs. 2500",
+      "C": "Rs. 2000",
+      "D": "Rs. 400"
+    },
+    "correctAnswer": "C",
+    "explanation": "For 2 years, CI - SI = P x (R/100)^2. So P = (CI-SI) x 100^2 / R^2 = 80 x 10000/400 = Rs. 2000.00."
+  },
+  {
+    "id": "QA063",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "The difference between the compound interest and simple interest on a certain sum for 2 years at 8% per annum is Rs. 32. Find the sum.",
+    "options": {
+      "A": "Rs. 400",
+      "B": "Rs. 256",
+      "C": "Rs. 5000",
+      "D": "Rs. 5500"
+    },
+    "correctAnswer": "C",
+    "explanation": "For 2 years, CI - SI = P x (R/100)^2. So P = (CI-SI) x 100^2 / R^2 = 32 x 10000/64 = Rs. 5000.00."
+  },
+  {
+    "id": "QA064",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "The difference between the compound interest and simple interest on a certain sum for 2 years at 25% per annum is Rs. 125. Find the sum.",
+    "options": {
+      "A": "Rs. 2000",
+      "B": "Rs. 500",
+      "C": "Rs. 3125",
+      "D": "Rs. 2500"
+    },
+    "correctAnswer": "A",
+    "explanation": "For 2 years, CI - SI = P x (R/100)^2. So P = (CI-SI) x 100^2 / R^2 = 125 x 10000/625 = Rs. 2000.00."
+  },
+  {
+    "id": "QA065",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "The difference between the compound interest and simple interest on a certain sum for 2 years at 15% per annum is Rs. 67.5. Find the sum.",
+    "options": {
+      "A": "Rs. 1012.50",
+      "B": "Rs. 3000",
+      "C": "Rs. 3500",
+      "D": "Rs. 450"
+    },
+    "correctAnswer": "B",
+    "explanation": "For 2 years, CI - SI = P x (R/100)^2. So P = (CI-SI) x 100^2 / R^2 = 67.5 x 10000/225 = Rs. 3000.00."
+  },
+  {
+    "id": "QA066",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "The difference between the compound interest and simple interest on a certain sum for 2 years at 12% per annum is Rs. 43.2. Find the sum.",
+    "options": {
+      "A": "Rs. 3500",
+      "B": "Rs. 360",
+      "C": "Rs. 3000",
+      "D": "Rs. 518.40"
+    },
+    "correctAnswer": "C",
+    "explanation": "For 2 years, CI - SI = P x (R/100)^2. So P = (CI-SI) x 100^2 / R^2 = 43.2 x 10000/144 = Rs. 3000.00."
+  },
+  {
+    "id": "QA067",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the amount on Rs. 10000 at 10% per annum compounded half-yearly for 1 year(s).",
+    "options": {
+      "A": "Rs. 11000",
+      "B": "Rs. 11225",
+      "C": "Rs. 11025",
+      "D": "Rs. 11046"
+    },
+    "correctAnswer": "C",
+    "explanation": "For half-yearly compounding, rate per half-year = 10/2 = 5.0%, number of half-year periods = 2 x 1 = 2. Amount = P(1+r/100)^n = 10000 x (1+5.0/100)^2 = Rs. 11025.00."
+  },
+  {
+    "id": "QA068",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the amount on Rs. 20000 at 20% per annum compounded half-yearly for 1 year(s).",
+    "options": {
+      "A": "Rs. 24221",
+      "B": "Rs. 24000",
+      "C": "Rs. 24400",
+      "D": "Rs. 24200"
+    },
+    "correctAnswer": "D",
+    "explanation": "For half-yearly compounding, rate per half-year = 20/2 = 10.0%, number of half-year periods = 2 x 1 = 2. Amount = P(1+r/100)^n = 20000 x (1+10.0/100)^2 = Rs. 24200.00."
+  },
+  {
+    "id": "QA069",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the amount on Rs. 15000 at 8% per annum compounded half-yearly for 1.5 year(s).",
+    "options": {
+      "A": "Rs. 16872.96",
+      "B": "Rs. 16800",
+      "C": "Rs. 16835.53",
+      "D": "Rs. 17072.96"
+    },
+    "correctAnswer": "A",
+    "explanation": "For half-yearly compounding, rate per half-year = 8/2 = 4.0%, number of half-year periods = 2 x 1.5 = 3.0. Amount = P(1+r/100)^n = 15000 x (1+4.0/100)^3.0 = Rs. 16872.96."
+  },
+  {
+    "id": "QA070",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the amount on Rs. 8000 at 12% per annum compounded half-yearly for 1 year(s).",
+    "options": {
+      "A": "Rs. 8960",
+      "B": "Rs. 8988.80",
+      "C": "Rs. 9188.80",
+      "D": "Rs. 9009.80"
+    },
+    "correctAnswer": "B",
+    "explanation": "For half-yearly compounding, rate per half-year = 12/2 = 6.0%, number of half-year periods = 2 x 1 = 2. Amount = P(1+r/100)^n = 8000 x (1+6.0/100)^2 = Rs. 8988.80."
+  },
+  {
+    "id": "QA071",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the amount on Rs. 25000 at 10% per annum compounded half-yearly for 0.5 year(s).",
+    "options": {
+      "A": "Rs. 26450",
+      "B": "Rs. 26220.22",
+      "C": "Rs. 26271",
+      "D": "Rs. 26250"
+    },
+    "correctAnswer": "D",
+    "explanation": "For half-yearly compounding, rate per half-year = 10/2 = 5.0%, number of half-year periods = 2 x 0.5 = 1.0. Amount = P(1+r/100)^n = 25000 x (1+5.0/100)^1.0 = Rs. 26250.00."
+  },
+  {
+    "id": "QA072",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Simple & Compound Interest",
+    "estimatedTime": 2,
+    "question": "Find the amount on Rs. 12000 at 16% per annum compounded half-yearly for 1 year(s).",
+    "options": {
+      "A": "Rs. 13920",
+      "B": "Rs. 14017.80",
+      "C": "Rs. 13996.80",
+      "D": "Rs. 14196.80"
+    },
+    "correctAnswer": "C",
+    "explanation": "For half-yearly compounding, rate per half-year = 16/2 = 8.0%, number of half-year periods = 2 x 1 = 2. Amount = P(1+r/100)^n = 12000 x (1+8.0/100)^2 = Rs. 13996.80."
+  },
+  {
+    "id": "QA073",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "Two numbers are in the ratio 3:5. If their sum is 96, find the larger of the two numbers.",
+    "options": {
+      "A": "72",
+      "B": "48",
+      "C": "60",
+      "D": "36"
+    },
+    "correctAnswer": "C",
+    "explanation": "Let the numbers be 3x and 5x. Then 3x + 5x = 96, so x = 96/8 = 12.00. The larger number = 5 x 12.00 = 60.00."
+  },
+  {
+    "id": "QA074",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "Two numbers are in the ratio 2:7. If their sum is 108, find the larger of the two numbers.",
+    "options": {
+      "A": "96",
+      "B": "84",
+      "C": "54",
+      "D": "24"
+    },
+    "correctAnswer": "B",
+    "explanation": "Let the numbers be 2x and 7x. Then 2x + 7x = 108, so x = 108/9 = 12.00. The larger number = 7 x 12.00 = 84.00."
+  },
+  {
+    "id": "QA075",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "Two numbers are in the ratio 4:9. If their sum is 130, find the larger of the two numbers.",
+    "options": {
+      "A": "65",
+      "B": "90",
+      "C": "40",
+      "D": "100"
+    },
+    "correctAnswer": "B",
+    "explanation": "Let the numbers be 4x and 9x. Then 4x + 9x = 130, so x = 130/13 = 10.00. The larger number = 9 x 10.00 = 90.00."
+  },
+  {
+    "id": "QA076",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "Two numbers are in the ratio 5:8. If their sum is 143, find the larger of the two numbers.",
+    "options": {
+      "A": "99",
+      "B": "71.50",
+      "C": "55",
+      "D": "88"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let the numbers be 5x and 8x. Then 5x + 8x = 143, so x = 143/13 = 11.00. The larger number = 8 x 11.00 = 88.00."
+  },
+  {
+    "id": "QA077",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "Two numbers are in the ratio 7:11. If their sum is 180, find the larger of the two numbers.",
+    "options": {
+      "A": "70",
+      "B": "90",
+      "C": "120",
+      "D": "110"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let the numbers be 7x and 11x. Then 7x + 11x = 180, so x = 180/18 = 10.00. The larger number = 11 x 10.00 = 110.00."
+  },
+  {
+    "id": "QA078",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "Two numbers are in the ratio 3:4. If their sum is 175, find the larger of the two numbers.",
+    "options": {
+      "A": "75",
+      "B": "125",
+      "C": "87.50",
+      "D": "100"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let the numbers be 3x and 4x. Then 3x + 4x = 175, so x = 175/7 = 25.00. The larger number = 4 x 25.00 = 100.00."
+  },
+  {
+    "id": "QA079",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "The present ages of two brothers are in the ratio 4:5, and the sum of their present ages is 90 years. Find the ratio of their ages after 2 years (in the form p:q, lowest terms not required; report the elder brother's age after 2 years).",
+    "options": {
+      "A": "52 years",
+      "B": "54 years",
+      "C": "42 years",
+      "D": "50 years"
+    },
+    "correctAnswer": "A",
+    "explanation": "Let the present ages be 4x and 5x. Since 4x + 5x = 90, x = 90/9 = 10.00. Present ages are 40.00 and 50.00 years. After 2 years, the elder brother's age = 50.00 + 2 = 52.00 years."
+  },
+  {
+    "id": "QA080",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "The present ages of two brothers are in the ratio 3:4, and the sum of their present ages is 70 years. Find the ratio of their ages after 4 years (in the form p:q, lowest terms not required; report the elder brother's age after 4 years).",
+    "options": {
+      "A": "48 years",
+      "B": "44 years",
+      "C": "40 years",
+      "D": "34 years"
+    },
+    "correctAnswer": "B",
+    "explanation": "Let the present ages be 3x and 4x. Since 3x + 4x = 70, x = 70/7 = 10.00. Present ages are 30.00 and 40.00 years. After 4 years, the elder brother's age = 40.00 + 4 = 44.00 years."
+  },
+  {
+    "id": "QA081",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "The present ages of two brothers are in the ratio 5:7, and the sum of their present ages is 120 years. Find the ratio of their ages after 3 years (in the form p:q, lowest terms not required; report the elder brother's age after 3 years).",
+    "options": {
+      "A": "76 years",
+      "B": "73 years",
+      "C": "70 years",
+      "D": "53 years"
+    },
+    "correctAnswer": "B",
+    "explanation": "Let the present ages be 5x and 7x. Since 5x + 7x = 120, x = 120/12 = 10.00. Present ages are 50.00 and 70.00 years. After 3 years, the elder brother's age = 70.00 + 3 = 73.00 years."
+  },
+  {
+    "id": "QA082",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "The present ages of two brothers are in the ratio 2:3, and the sum of their present ages is 50 years. Find the ratio of their ages after 6 years (in the form p:q, lowest terms not required; report the elder brother's age after 6 years).",
+    "options": {
+      "A": "36 years",
+      "B": "42 years",
+      "C": "26 years",
+      "D": "30 years"
+    },
+    "correctAnswer": "A",
+    "explanation": "Let the present ages be 2x and 3x. Since 2x + 3x = 50, x = 50/5 = 10.00. Present ages are 20.00 and 30.00 years. After 6 years, the elder brother's age = 30.00 + 6 = 36.00 years."
+  },
+  {
+    "id": "QA083",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "The present ages of two brothers are in the ratio 7:9, and the sum of their present ages is 160 years. Find the ratio of their ages after 5 years (in the form p:q, lowest terms not required; report the elder brother's age after 5 years).",
+    "options": {
+      "A": "95 years",
+      "B": "90 years",
+      "C": "75 years",
+      "D": "100 years"
+    },
+    "correctAnswer": "A",
+    "explanation": "Let the present ages be 7x and 9x. Since 7x + 9x = 160, x = 160/16 = 10.00. Present ages are 70.00 and 90.00 years. After 5 years, the elder brother's age = 90.00 + 5 = 95.00 years."
+  },
+  {
+    "id": "QA084",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "The present ages of two brothers are in the ratio 3:5, and the sum of their present ages is 80 years. Find the ratio of their ages after 2 years (in the form p:q, lowest terms not required; report the elder brother's age after 2 years).",
+    "options": {
+      "A": "54 years",
+      "B": "50 years",
+      "C": "52 years",
+      "D": "32 years"
+    },
+    "correctAnswer": "C",
+    "explanation": "Let the present ages be 3x and 5x. Since 3x + 5x = 80, x = 80/8 = 10.00. Present ages are 30.00 and 50.00 years. After 2 years, the elder brother's age = 50.00 + 2 = 52.00 years."
+  },
+  {
+    "id": "QA085",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 2000 is divided among P, Q and R in the ratio 2:3:5. Find Q's share.",
+    "options": {
+      "A": "Rs. 800",
+      "B": "Rs. 1000",
+      "C": "Rs. 600",
+      "D": "Rs. 400"
+    },
+    "correctAnswer": "C",
+    "explanation": "Total parts = 2+3+5 = 10. Value of one part = 2000/10 = Rs. 200.00. Q's share = 3 parts = 3 x 200.00 = Rs. 600.00."
+  },
+  {
+    "id": "QA086",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 1800 is divided among P, Q and R in the ratio 1:2:3. Find Q's share.",
+    "options": {
+      "A": "Rs. 300",
+      "B": "Rs. 621",
+      "C": "Rs. 600",
+      "D": "Rs. 900"
+    },
+    "correctAnswer": "C",
+    "explanation": "Total parts = 1+2+3 = 6. Value of one part = 1800/6 = Rs. 300.00. Q's share = 2 parts = 2 x 300.00 = Rs. 600.00."
+  },
+  {
+    "id": "QA087",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 2400 is divided among P, Q and R in the ratio 3:4:5. Find Q's share.",
+    "options": {
+      "A": "Rs. 600",
+      "B": "Rs. 800",
+      "C": "Rs. 1000",
+      "D": "Rs. 821"
+    },
+    "correctAnswer": "B",
+    "explanation": "Total parts = 3+4+5 = 12. Value of one part = 2400/12 = Rs. 200.00. Q's share = 4 parts = 4 x 200.00 = Rs. 800.00."
+  },
+  {
+    "id": "QA088",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 2800 is divided among P, Q and R in the ratio 2:5:7. Find Q's share.",
+    "options": {
+      "A": "Rs. 400",
+      "B": "Rs. 1200",
+      "C": "Rs. 1400",
+      "D": "Rs. 1000"
+    },
+    "correctAnswer": "D",
+    "explanation": "Total parts = 2+5+7 = 14. Value of one part = 2800/14 = Rs. 200.00. Q's share = 5 parts = 5 x 200.00 = Rs. 1000.00."
+  },
+  {
+    "id": "QA089",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 1600 is divided among P, Q and R in the ratio 1:3:4. Find Q's share.",
+    "options": {
+      "A": "Rs. 621",
+      "B": "Rs. 800",
+      "C": "Rs. 600",
+      "D": "Rs. 200"
+    },
+    "correctAnswer": "C",
+    "explanation": "Total parts = 1+3+4 = 8. Value of one part = 1600/8 = Rs. 200.00. Q's share = 3 parts = 3 x 200.00 = Rs. 600.00."
+  },
+  {
+    "id": "QA090",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "A sum of Rs. 4000 is divided among P, Q and R in the ratio 5:6:9. Find Q's share.",
+    "options": {
+      "A": "Rs. 1800",
+      "B": "Rs. 1200",
+      "C": "Rs. 1400",
+      "D": "Rs. 1000"
+    },
+    "correctAnswer": "B",
+    "explanation": "Total parts = 5+6+9 = 20. Value of one part = 4000/20 = Rs. 200.00. Q's share = 6 parts = 6 x 200.00 = Rs. 1200.00."
+  },
+  {
+    "id": "QA091",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "If A:B = 2:3 and B:C = 4:5, find A:B:C.",
+    "options": {
+      "A": "8:12:15",
+      "B": "8:12:15",
+      "C": "8:12:16",
+      "D": "2:3:5"
+    },
+    "correctAnswer": "A",
+    "explanation": "To combine, make B's value equal in both ratios. LCM of 3 and 4 is 12. Scale A:B = 2:3 by 4 to get A:B = 8:12. Scale B:C = 4:5 by 3 to get B:C = 12:15. Hence A:B:C = 8:12:15."
+  },
+  {
+    "id": "QA092",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "If A:B = 3:5 and B:C = 2:7, find A:B:C.",
+    "options": {
+      "A": "6:10:35",
+      "B": "6:10:36",
+      "C": "3:5:7",
+      "D": "6:10:35"
+    },
+    "correctAnswer": "A",
+    "explanation": "To combine, make B's value equal in both ratios. LCM of 5 and 2 is 10. Scale A:B = 3:5 by 2 to get A:B = 6:10. Scale B:C = 2:7 by 5 to get B:C = 10:35. Hence A:B:C = 6:10:35."
+  },
+  {
+    "id": "QA093",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "If A:B = 4:7 and B:C = 3:5, find A:B:C.",
+    "options": {
+      "A": "12:21:35",
+      "B": "4:7:5",
+      "C": "12:21:35",
+      "D": "12:21:36"
+    },
+    "correctAnswer": "A",
+    "explanation": "To combine, make B's value equal in both ratios. LCM of 7 and 3 is 21. Scale A:B = 4:7 by 3 to get A:B = 12:21. Scale B:C = 3:5 by 7 to get B:C = 21:35. Hence A:B:C = 12:21:35."
+  },
+  {
+    "id": "QA094",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "If A:B = 5:6 and B:C = 4:9, find A:B:C.",
+    "options": {
+      "A": "10:12:27",
+      "B": "10:12:28",
+      "C": "20:24:54",
+      "D": "5:6:9"
+    },
+    "correctAnswer": "A",
+    "explanation": "To combine, make B's value equal in both ratios. LCM of 6 and 4 is 12. Scale A:B = 5:6 by 2 to get A:B = 10:12. Scale B:C = 4:9 by 3 to get B:C = 12:27. Hence A:B:C = 10:12:27."
+  },
+  {
+    "id": "QA095",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "If A:B = 2:5 and B:C = 3:8, find A:B:C.",
+    "options": {
+      "A": "6:15:40",
+      "B": "6:15:40",
+      "C": "6:15:41",
+      "D": "2:5:8"
+    },
+    "correctAnswer": "A",
+    "explanation": "To combine, make B's value equal in both ratios. LCM of 5 and 3 is 15. Scale A:B = 2:5 by 3 to get A:B = 6:15. Scale B:C = 3:8 by 5 to get B:C = 15:40. Hence A:B:C = 6:15:40."
+  },
+  {
+    "id": "QA096",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Ratio, Proportion & Variation",
+    "estimatedTime": 2,
+    "question": "If A:B = 6:7 and B:C = 2:3, find A:B:C.",
+    "options": {
+      "A": "12:14:22",
+      "B": "12:14:21",
+      "C": "6:7:3",
+      "D": "12:14:21"
+    },
+    "correctAnswer": "B",
+    "explanation": "To combine, make B's value equal in both ratios. LCM of 7 and 2 is 14. Scale A:B = 6:7 by 2 to get A:B = 12:14. Scale B:C = 2:3 by 7 to get B:C = 14:21. Hence A:B:C = 12:14:21."
+  },
+  {
+    "id": "QA097",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average of 10 numbers is 42. If a number 60 is replaced by 72, find the new average.",
+    "options": {
+      "A": "44.20",
+      "B": "42.20",
+      "C": "54",
+      "D": "43.20"
+    },
+    "correctAnswer": "D",
+    "explanation": "Original sum = 42 x 10 = 420. New sum = 420 - 60 + 72 = 432. New average = 432/10 = 43.20."
+  },
+  {
+    "id": "QA098",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average of 15 numbers is 38. If a number 25 is replaced by 55, find the new average.",
+    "options": {
+      "A": "68",
+      "B": "39.33",
+      "C": "41",
+      "D": "40"
+    },
+    "correctAnswer": "D",
+    "explanation": "Original sum = 38 x 15 = 570. New sum = 570 - 25 + 55 = 600. New average = 600/15 = 40.00."
+  },
+  {
+    "id": "QA099",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average of 8 numbers is 50. If a number 30 is replaced by 70, find the new average.",
+    "options": {
+      "A": "53.75",
+      "B": "90",
+      "C": "55",
+      "D": "56"
+    },
+    "correctAnswer": "C",
+    "explanation": "Original sum = 50 x 8 = 400. New sum = 400 - 30 + 70 = 440. New average = 440/8 = 55.00."
+  },
+  {
+    "id": "QA100",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average of 12 numbers is 45. If a number 40 is replaced by 80, find the new average.",
+    "options": {
+      "A": "49.33",
+      "B": "85",
+      "C": "47.50",
+      "D": "48.33"
+    },
+    "correctAnswer": "D",
+    "explanation": "Original sum = 45 x 12 = 540. New sum = 540 - 40 + 80 = 580. New average = 580/12 = 48.33."
+  },
+  {
+    "id": "QA101",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average of 20 numbers is 36. If a number 15 is replaced by 55, find the new average.",
+    "options": {
+      "A": "37.50",
+      "B": "76",
+      "C": "38",
+      "D": "39"
+    },
+    "correctAnswer": "C",
+    "explanation": "Original sum = 36 x 20 = 720. New sum = 720 - 15 + 55 = 760. New average = 760/20 = 38.00."
+  },
+  {
+    "id": "QA102",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average of 9 numbers is 48. If a number 20 is replaced by 74, find the new average.",
+    "options": {
+      "A": "102",
+      "B": "54",
+      "C": "52.89",
+      "D": "55"
+    },
+    "correctAnswer": "B",
+    "explanation": "Original sum = 48 x 9 = 432. New sum = 432 - 20 + 74 = 486. New average = 486/9 = 54.00."
+  },
+  {
+    "id": "QA103",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average age of 20 people in a group is 30 years. When one more person joins the group, the average age becomes 32 years. Find the age of the new person.",
+    "options": {
+      "A": "32 years",
+      "B": "72 years",
+      "C": "70 years",
+      "D": "67 years"
+    },
+    "correctAnswer": "B",
+    "explanation": "Original total age = 20 x 30 = 600. New total age = 21 x 32 = 672. Age of new person = 672 - 600 = 72 years."
+  },
+  {
+    "id": "QA104",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average age of 15 people in a group is 40 years. When one more person joins the group, the average age becomes 42 years. Find the age of the new person.",
+    "options": {
+      "A": "67 years",
+      "B": "72 years",
+      "C": "70 years",
+      "D": "42 years"
+    },
+    "correctAnswer": "B",
+    "explanation": "Original total age = 15 x 40 = 600. New total age = 16 x 42 = 672. Age of new person = 672 - 600 = 72 years."
+  },
+  {
+    "id": "QA105",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average age of 25 people in a group is 28 years. When one more person joins the group, the average age becomes 30 years. Find the age of the new person.",
+    "options": {
+      "A": "30 years",
+      "B": "78 years",
+      "C": "75 years",
+      "D": "80 years"
+    },
+    "correctAnswer": "D",
+    "explanation": "Original total age = 25 x 28 = 700. New total age = 26 x 30 = 780. Age of new person = 780 - 700 = 80 years."
+  },
+  {
+    "id": "QA106",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average age of 18 people in a group is 35 years. When one more person joins the group, the average age becomes 37 years. Find the age of the new person.",
+    "options": {
+      "A": "71 years",
+      "B": "73 years",
+      "C": "37 years",
+      "D": "68 years"
+    },
+    "correctAnswer": "B",
+    "explanation": "Original total age = 18 x 35 = 630. New total age = 19 x 37 = 703. Age of new person = 703 - 630 = 73 years."
+  },
+  {
+    "id": "QA107",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average age of 30 people in a group is 45 years. When one more person joins the group, the average age becomes 46 years. Find the age of the new person.",
+    "options": {
+      "A": "75 years",
+      "B": "46 years",
+      "C": "76 years",
+      "D": "71 years"
+    },
+    "correctAnswer": "C",
+    "explanation": "Original total age = 30 x 45 = 1350. New total age = 31 x 46 = 1426. Age of new person = 1426 - 1350 = 76 years."
+  },
+  {
+    "id": "QA108",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "The average age of 12 people in a group is 50 years. When one more person joins the group, the average age becomes 53 years. Find the age of the new person.",
+    "options": {
+      "A": "84 years",
+      "B": "89 years",
+      "C": "53 years",
+      "D": "86 years"
+    },
+    "correctAnswer": "B",
+    "explanation": "Original total age = 12 x 50 = 600. New total age = 13 x 53 = 689. Age of new person = 689 - 600 = 89 years."
+  },
+  {
+    "id": "QA109",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A car travels a certain distance at 40 km/h and returns the same distance at 60 km/h. Find the average speed for the entire journey.",
+    "options": {
+      "A": "24 km/h",
+      "B": "50 km/h",
+      "C": "51 km/h",
+      "D": "48 km/h"
+    },
+    "correctAnswer": "D",
+    "explanation": "For equal distances covered at two different speeds, average speed = 2xy/(x+y) = 2x40x60/(40+60) = 4800/100 = 48.00 km/h. (Note: this is NOT the same as the simple average of the two speeds.)"
+  },
+  {
+    "id": "QA110",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A car travels a certain distance at 30 km/h and returns the same distance at 50 km/h. Find the average speed for the entire journey.",
+    "options": {
+      "A": "40 km/h",
+      "B": "18.75 km/h",
+      "C": "37.50 km/h",
+      "D": "40.50 km/h"
+    },
+    "correctAnswer": "C",
+    "explanation": "For equal distances covered at two different speeds, average speed = 2xy/(x+y) = 2x30x50/(30+50) = 3000/80 = 37.50 km/h. (Note: this is NOT the same as the simple average of the two speeds.)"
+  },
+  {
+    "id": "QA111",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A car travels a certain distance at 45 km/h and returns the same distance at 75 km/h. Find the average speed for the entire journey.",
+    "options": {
+      "A": "28.12 km/h",
+      "B": "60 km/h",
+      "C": "56.25 km/h",
+      "D": "59.25 km/h"
+    },
+    "correctAnswer": "C",
+    "explanation": "For equal distances covered at two different speeds, average speed = 2xy/(x+y) = 2x45x75/(45+75) = 6750/120 = 56.25 km/h. (Note: this is NOT the same as the simple average of the two speeds.)"
+  },
+  {
+    "id": "QA112",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A car travels a certain distance at 20 km/h and returns the same distance at 80 km/h. Find the average speed for the entire journey.",
+    "options": {
+      "A": "32 km/h",
+      "B": "16 km/h",
+      "C": "35 km/h",
+      "D": "50 km/h"
+    },
+    "correctAnswer": "A",
+    "explanation": "For equal distances covered at two different speeds, average speed = 2xy/(x+y) = 2x20x80/(20+80) = 3200/100 = 32.00 km/h. (Note: this is NOT the same as the simple average of the two speeds.)"
+  },
+  {
+    "id": "QA113",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A car travels a certain distance at 50 km/h and returns the same distance at 70 km/h. Find the average speed for the entire journey.",
+    "options": {
+      "A": "60 km/h",
+      "B": "58.33 km/h",
+      "C": "61.33 km/h",
+      "D": "29.17 km/h"
+    },
+    "correctAnswer": "B",
+    "explanation": "For equal distances covered at two different speeds, average speed = 2xy/(x+y) = 2x50x70/(50+70) = 7000/120 = 58.33 km/h. (Note: this is NOT the same as the simple average of the two speeds.)"
+  },
+  {
+    "id": "QA114",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A car travels a certain distance at 36 km/h and returns the same distance at 54 km/h. Find the average speed for the entire journey.",
+    "options": {
+      "A": "45 km/h",
+      "B": "46.20 km/h",
+      "C": "21.60 km/h",
+      "D": "43.20 km/h"
+    },
+    "correctAnswer": "D",
+    "explanation": "For equal distances covered at two different speeds, average speed = 2xy/(x+y) = 2x36x54/(36+54) = 3888/90 = 43.20 km/h. (Note: this is NOT the same as the simple average of the two speeds.)"
+  },
+  {
+    "id": "QA115",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A class has 30 boys with an average score of 70 marks and 40 girls with an average score of 90 marks. Find the average score of the entire class.",
+    "options": {
+      "A": "83.43 marks",
+      "B": "78.57 marks",
+      "C": "80 marks",
+      "D": "81.43 marks"
+    },
+    "correctAnswer": "D",
+    "explanation": "Combined average = (n1 x avg1 + n2 x avg2)/(n1+n2) = (30x70 + 40x90)/(30+40) = (2100+3600)/70 = 81.43 marks."
+  },
+  {
+    "id": "QA116",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A class has 25 boys with an average score of 80 marks and 35 girls with an average score of 95 marks. Find the average score of the entire class.",
+    "options": {
+      "A": "87.50 marks",
+      "B": "90.75 marks",
+      "C": "88.75 marks",
+      "D": "86.25 marks"
+    },
+    "correctAnswer": "C",
+    "explanation": "Combined average = (n1 x avg1 + n2 x avg2)/(n1+n2) = (25x80 + 35x95)/(25+35) = (2000+3325)/60 = 88.75 marks."
+  },
+  {
+    "id": "QA117",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A class has 20 boys with an average score of 60 marks and 30 girls with an average score of 85 marks. Find the average score of the entire class.",
+    "options": {
+      "A": "70 marks",
+      "B": "75 marks",
+      "C": "72.50 marks",
+      "D": "77 marks"
+    },
+    "correctAnswer": "B",
+    "explanation": "Combined average = (n1 x avg1 + n2 x avg2)/(n1+n2) = (20x60 + 30x85)/(20+30) = (1200+2550)/50 = 75.00 marks."
+  },
+  {
+    "id": "QA118",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A class has 40 boys with an average score of 75 marks and 20 girls with an average score of 90 marks. Find the average score of the entire class.",
+    "options": {
+      "A": "82.50 marks",
+      "B": "85 marks",
+      "C": "80 marks",
+      "D": "82 marks"
+    },
+    "correctAnswer": "C",
+    "explanation": "Combined average = (n1 x avg1 + n2 x avg2)/(n1+n2) = (40x75 + 20x90)/(40+20) = (3000+1800)/60 = 80.00 marks."
+  },
+  {
+    "id": "QA119",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A class has 15 boys with an average score of 65 marks and 25 girls with an average score of 80 marks. Find the average score of the entire class.",
+    "options": {
+      "A": "70.62 marks",
+      "B": "76.38 marks",
+      "C": "72.50 marks",
+      "D": "74.38 marks"
+    },
+    "correctAnswer": "D",
+    "explanation": "Combined average = (n1 x avg1 + n2 x avg2)/(n1+n2) = (15x65 + 25x80)/(15+25) = (975+2000)/40 = 74.38 marks."
+  },
+  {
+    "id": "QA120",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Averages",
+    "estimatedTime": 2,
+    "question": "A class has 35 boys with an average score of 55 marks and 15 girls with an average score of 75 marks. Find the average score of the entire class.",
+    "options": {
+      "A": "69 marks",
+      "B": "63 marks",
+      "C": "61 marks",
+      "D": "65 marks"
+    },
+    "correctAnswer": "C",
+    "explanation": "Combined average = (n1 x avg1 + n2 x avg2)/(n1+n2) = (35x55 + 15x75)/(35+15) = (1925+1125)/50 = 61.00 marks."
+  },
+  {
+    "id": "QA121",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what quantity (in litres) must a 60% acid solution be mixed with 10 litres of a 20% acid solution to obtain a mixture that is 40% acid?",
+    "options": {
+      "A": "5 litres",
+      "B": "10 litres",
+      "C": "31 litres",
+      "D": "12 litres"
+    },
+    "correctAnswer": "B",
+    "explanation": "By the rule of alligation, the ratio in which the 20% and 60% solutions must be mixed is (c2-target):(target-c1) = (60-40):(40-20) = 20:20. Since 10 litres of the 20% solution corresponds to the ratio part 20, the quantity of 60% solution needed = 10 x 20/20 = 10.00 litres."
+  },
+  {
+    "id": "QA122",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what quantity (in litres) must a 40% acid solution be mixed with 20 litres of a 10% acid solution to obtain a mixture that is 25% acid?",
+    "options": {
+      "A": "20 litres",
+      "B": "41 litres",
+      "C": "10 litres",
+      "D": "22 litres"
+    },
+    "correctAnswer": "A",
+    "explanation": "By the rule of alligation, the ratio in which the 10% and 40% solutions must be mixed is (c2-target):(target-c1) = (40-25):(25-10) = 15:15. Since 20 litres of the 10% solution corresponds to the ratio part 15, the quantity of 40% solution needed = 20 x 15/15 = 20.00 litres."
+  },
+  {
+    "id": "QA123",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what quantity (in litres) must a 70% acid solution be mixed with 15 litres of a 30% acid solution to obtain a mixture that is 50% acid?",
+    "options": {
+      "A": "17 litres",
+      "B": "15 litres",
+      "C": "7.50 litres",
+      "D": "36 litres"
+    },
+    "correctAnswer": "B",
+    "explanation": "By the rule of alligation, the ratio in which the 30% and 70% solutions must be mixed is (c2-target):(target-c1) = (70-50):(50-30) = 20:20. Since 15 litres of the 30% solution corresponds to the ratio part 20, the quantity of 70% solution needed = 15 x 20/20 = 15.00 litres."
+  },
+  {
+    "id": "QA124",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what quantity (in litres) must a 45% acid solution be mixed with 12 litres of a 15% acid solution to obtain a mixture that is 30% acid?",
+    "options": {
+      "A": "14 litres",
+      "B": "33 litres",
+      "C": "12 litres",
+      "D": "6 litres"
+    },
+    "correctAnswer": "C",
+    "explanation": "By the rule of alligation, the ratio in which the 15% and 45% solutions must be mixed is (c2-target):(target-c1) = (45-30):(30-15) = 15:15. Since 12 litres of the 15% solution corresponds to the ratio part 15, the quantity of 45% solution needed = 12 x 15/15 = 12.00 litres."
+  },
+  {
+    "id": "QA125",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what quantity (in litres) must a 65% acid solution be mixed with 8 litres of a 25% acid solution to obtain a mixture that is 50% acid?",
+    "options": {
+      "A": "15.33 litres",
+      "B": "4.80 litres",
+      "C": "13.33 litres",
+      "D": "5 litres"
+    },
+    "correctAnswer": "C",
+    "explanation": "By the rule of alligation, the ratio in which the 25% and 65% solutions must be mixed is (c2-target):(target-c1) = (65-50):(50-25) = 15:25. Since 8 litres of the 25% solution corresponds to the ratio part 15, the quantity of 65% solution needed = 8 x 25/15 = 13.33 litres."
+  },
+  {
+    "id": "QA126",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what quantity (in litres) must a 35% acid solution be mixed with 18 litres of a 5% acid solution to obtain a mixture that is 20% acid?",
+    "options": {
+      "A": "9 litres",
+      "B": "39 litres",
+      "C": "18 litres",
+      "D": "20 litres"
+    },
+    "correctAnswer": "C",
+    "explanation": "By the rule of alligation, the ratio in which the 5% and 35% solutions must be mixed is (c2-target):(target-c1) = (35-20):(20-5) = 15:15. Since 18 litres of the 5% solution corresponds to the ratio part 15, the quantity of 35% solution needed = 18 x 15/15 = 18.00 litres."
+  },
+  {
+    "id": "QA127",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "A container holds 40 litres of pure milk. 8 litres of milk is withdrawn and replaced with water; this process is repeated a total of 2 times. Find the quantity of pure milk left in the container after 2 such operations.",
+    "options": {
+      "A": "46.60 litres",
+      "B": "25.60 litres",
+      "C": "24 litres",
+      "D": "26.60 litres"
+    },
+    "correctAnswer": "B",
+    "explanation": "After each operation, the fraction of milk remaining is multiplied by (1 - x/P). After 2 operations, milk left = P x (1 - 8/40)^2 = 40 x (0.8000)^2 = 25.60 litres."
+  },
+  {
+    "id": "QA128",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "A container holds 60 litres of pure milk. 10 litres of milk is withdrawn and replaced with water; this process is repeated a total of 2 times. Find the quantity of pure milk left in the container after 2 such operations.",
+    "options": {
+      "A": "62.67 litres",
+      "B": "42.67 litres",
+      "C": "41.67 litres",
+      "D": "40 litres"
+    },
+    "correctAnswer": "C",
+    "explanation": "After each operation, the fraction of milk remaining is multiplied by (1 - x/P). After 2 operations, milk left = P x (1 - 10/60)^2 = 60 x (0.8333)^2 = 41.67 litres."
+  },
+  {
+    "id": "QA129",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "A container holds 30 litres of pure milk. 6 litres of milk is withdrawn and replaced with water; this process is repeated a total of 3 times. Find the quantity of pure milk left in the container after 3 such operations.",
+    "options": {
+      "A": "15.36 litres",
+      "B": "16.36 litres",
+      "C": "12 litres",
+      "D": "36.36 litres"
+    },
+    "correctAnswer": "A",
+    "explanation": "After each operation, the fraction of milk remaining is multiplied by (1 - x/P). After 3 operations, milk left = P x (1 - 6/30)^3 = 30 x (0.8000)^3 = 15.36 litres."
+  },
+  {
+    "id": "QA130",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "A container holds 80 litres of pure milk. 20 litres of milk is withdrawn and replaced with water; this process is repeated a total of 1 times. Find the quantity of pure milk left in the container after 1 such operations.",
+    "options": {
+      "A": "81 litres",
+      "B": "74 litres",
+      "C": "61 litres",
+      "D": "60 litres"
+    },
+    "correctAnswer": "D",
+    "explanation": "After each operation, the fraction of milk remaining is multiplied by (1 - x/P). After 1 operations, milk left = P x (1 - 20/80)^1 = 80 x (0.7500)^1 = 60.00 litres."
+  },
+  {
+    "id": "QA131",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "A container holds 50 litres of pure milk. 10 litres of milk is withdrawn and replaced with water; this process is repeated a total of 3 times. Find the quantity of pure milk left in the container after 3 such operations.",
+    "options": {
+      "A": "25.60 litres",
+      "B": "20 litres",
+      "C": "26.60 litres",
+      "D": "46.60 litres"
+    },
+    "correctAnswer": "A",
+    "explanation": "After each operation, the fraction of milk remaining is multiplied by (1 - x/P). After 3 operations, milk left = P x (1 - 10/50)^3 = 50 x (0.8000)^3 = 25.60 litres."
+  },
+  {
+    "id": "QA132",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "A container holds 25 litres of pure milk. 5 litres of milk is withdrawn and replaced with water; this process is repeated a total of 2 times. Find the quantity of pure milk left in the container after 2 such operations.",
+    "options": {
+      "A": "17 litres",
+      "B": "15 litres",
+      "C": "37 litres",
+      "D": "16 litres"
+    },
+    "correctAnswer": "D",
+    "explanation": "After each operation, the fraction of milk remaining is multiplied by (1 - x/P). After 2 operations, milk left = P x (1 - 5/25)^2 = 25 x (0.8000)^2 = 16.00 litres."
+  },
+  {
+    "id": "QA133",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what ratio should tea costing Rs. 20 per kg be mixed with tea costing Rs. 35 per kg so that the mixture costs Rs. 25 per kg?",
+    "options": {
+      "A": "10:5",
+      "B": "20:35",
+      "C": "11:5",
+      "D": "5:10"
+    },
+    "correctAnswer": "A",
+    "explanation": "By the rule of alligation, required ratio = (c2-avg):(avg-c1) = (35-25):(25-20) = 10:5."
+  },
+  {
+    "id": "QA134",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what ratio should tea costing Rs. 15 per kg be mixed with tea costing Rs. 25 per kg so that the mixture costs Rs. 18 per kg?",
+    "options": {
+      "A": "8:3",
+      "B": "3:7",
+      "C": "15:25",
+      "D": "7:3"
+    },
+    "correctAnswer": "D",
+    "explanation": "By the rule of alligation, required ratio = (c2-avg):(avg-c1) = (25-18):(18-15) = 7:3."
+  },
+  {
+    "id": "QA135",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what ratio should tea costing Rs. 30 per litre be mixed with tea costing Rs. 50 per litre so that the mixture costs Rs. 35 per litre?",
+    "options": {
+      "A": "15:5",
+      "B": "5:15",
+      "C": "30:50",
+      "D": "16:5"
+    },
+    "correctAnswer": "A",
+    "explanation": "By the rule of alligation, required ratio = (c2-avg):(avg-c1) = (50-35):(35-30) = 15:5."
+  },
+  {
+    "id": "QA136",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what ratio should tea costing Rs. 40 per kg be mixed with tea costing Rs. 60 per kg so that the mixture costs Rs. 45 per kg?",
+    "options": {
+      "A": "5:15",
+      "B": "15:5",
+      "C": "16:5",
+      "D": "40:60"
+    },
+    "correctAnswer": "B",
+    "explanation": "By the rule of alligation, required ratio = (c2-avg):(avg-c1) = (60-45):(45-40) = 15:5."
+  },
+  {
+    "id": "QA137",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what ratio should tea costing Rs. 50 per litre be mixed with tea costing Rs. 80 per litre so that the mixture costs Rs. 60 per litre?",
+    "options": {
+      "A": "10:20",
+      "B": "20:10",
+      "C": "21:10",
+      "D": "50:80"
+    },
+    "correctAnswer": "B",
+    "explanation": "By the rule of alligation, required ratio = (c2-avg):(avg-c1) = (80-60):(60-50) = 20:10."
+  },
+  {
+    "id": "QA138",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 2,
+    "question": "In what ratio should tea costing Rs. 12 per kg be mixed with tea costing Rs. 20 per kg so that the mixture costs Rs. 15 per kg?",
+    "options": {
+      "A": "12:20",
+      "B": "3:5",
+      "C": "5:3",
+      "D": "6:3"
+    },
+    "correctAnswer": "C",
+    "explanation": "By the rule of alligation, required ratio = (c2-avg):(avg-c1) = (20-15):(15-12) = 5:3."
+  },
+  {
+    "id": "QA139",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 3,
+    "question": "Mixture X contains milk and water in the ratio 10:5, and Mixture Y contains milk and water in the ratio 20:10. If 1 part of X (with milk=10, water=5 units) is mixed with 1 part of Y (with milk=20, water=10 units) by combining their actual quantities, find the ratio of milk to water in the resulting mixture.",
+    "options": {
+      "A": "1:2",
+      "B": "10:10",
+      "C": "30:17",
+      "D": "2:1"
+    },
+    "correctAnswer": "D",
+    "explanation": "Total milk = 10 + 20 = 30 units. Total water = 5 + 10 = 15 units. Ratio of milk to water = 30:15, which simplifies (dividing by 15) to 2:1."
+  },
+  {
+    "id": "QA140",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 3,
+    "question": "Mixture X contains milk and water in the ratio 8:12, and Mixture Y contains milk and water in the ratio 16:24. If 1 part of X (with milk=8, water=12 units) is mixed with 1 part of Y (with milk=16, water=24 units) by combining their actual quantities, find the ratio of milk to water in the resulting mixture.",
+    "options": {
+      "A": "8:24",
+      "B": "2:3",
+      "C": "3:2",
+      "D": "24:38"
+    },
+    "correctAnswer": "B",
+    "explanation": "Total milk = 8 + 16 = 24 units. Total water = 12 + 24 = 36 units. Ratio of milk to water = 24:36, which simplifies (dividing by 12) to 2:3."
+  },
+  {
+    "id": "QA141",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 3,
+    "question": "Mixture X contains milk and water in the ratio 15:10, and Mixture Y contains milk and water in the ratio 30:10. If 1 part of X (with milk=15, water=10 units) is mixed with 1 part of Y (with milk=30, water=10 units) by combining their actual quantities, find the ratio of milk to water in the resulting mixture.",
+    "options": {
+      "A": "9:4",
+      "B": "4:9",
+      "C": "15:10",
+      "D": "45:22"
+    },
+    "correctAnswer": "A",
+    "explanation": "Total milk = 15 + 30 = 45 units. Total water = 10 + 10 = 20 units. Ratio of milk to water = 45:20, which simplifies (dividing by 5) to 9:4."
+  },
+  {
+    "id": "QA142",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 3,
+    "question": "Mixture X contains milk and water in the ratio 6:9, and Mixture Y contains milk and water in the ratio 18:27. If 1 part of X (with milk=6, water=9 units) is mixed with 1 part of Y (with milk=18, water=27 units) by combining their actual quantities, find the ratio of milk to water in the resulting mixture.",
+    "options": {
+      "A": "6:27",
+      "B": "3:2",
+      "C": "24:38",
+      "D": "2:3"
+    },
+    "correctAnswer": "D",
+    "explanation": "Total milk = 6 + 18 = 24 units. Total water = 9 + 27 = 36 units. Ratio of milk to water = 24:36, which simplifies (dividing by 12) to 2:3."
+  },
+  {
+    "id": "QA143",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 3,
+    "question": "Mixture X contains milk and water in the ratio 12:8, and Mixture Y contains milk and water in the ratio 24:16. If 1 part of X (with milk=12, water=8 units) is mixed with 1 part of Y (with milk=24, water=16 units) by combining their actual quantities, find the ratio of milk to water in the resulting mixture.",
+    "options": {
+      "A": "3:2",
+      "B": "2:3",
+      "C": "12:16",
+      "D": "36:26"
+    },
+    "correctAnswer": "A",
+    "explanation": "Total milk = 12 + 24 = 36 units. Total water = 8 + 16 = 24 units. Ratio of milk to water = 36:24, which simplifies (dividing by 12) to 3:2."
+  },
+  {
+    "id": "QA144",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Mixtures & Alligations",
+    "estimatedTime": 3,
+    "question": "Mixture X contains milk and water in the ratio 5:15, and Mixture Y contains milk and water in the ratio 15:45. If 1 part of X (with milk=5, water=15 units) is mixed with 1 part of Y (with milk=15, water=45 units) by combining their actual quantities, find the ratio of milk to water in the resulting mixture.",
+    "options": {
+      "A": "1:3",
+      "B": "5:45",
+      "C": "3:1",
+      "D": "20:62"
+    },
+    "correctAnswer": "A",
+    "explanation": "Total milk = 5 + 15 = 20 units. Total water = 15 + 45 = 60 units. Ratio of milk to water = 20:60, which simplifies (dividing by 20) to 1:3."
+  },
+  {
+    "id": "QA145",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A can complete a piece of work in 12 days and B can complete the same work in 18 days. If they work together, in how many days will the work be completed?",
+    "options": {
+      "A": "8.20 days",
+      "B": "30 days",
+      "C": "7.20 days",
+      "D": "15 days"
+    },
+    "correctAnswer": "C",
+    "explanation": "A's one-day work = 1/12; B's one-day work = 1/18. Combined one-day work = 1/12 + 1/18 = (18+12)/216 = 30/216. Time taken together = 216/30 = 7.20 days."
+  },
+  {
+    "id": "QA146",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A can complete a piece of work in 15 days and B can complete the same work in 20 days. If they work together, in how many days will the work be completed?",
+    "options": {
+      "A": "17.50 days",
+      "B": "8.57 days",
+      "C": "9.57 days",
+      "D": "35 days"
+    },
+    "correctAnswer": "B",
+    "explanation": "A's one-day work = 1/15; B's one-day work = 1/20. Combined one-day work = 1/15 + 1/20 = (20+15)/300 = 35/300. Time taken together = 300/35 = 8.57 days."
+  },
+  {
+    "id": "QA147",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A can complete a piece of work in 10 days and B can complete the same work in 15 days. If they work together, in how many days will the work be completed?",
+    "options": {
+      "A": "25 days",
+      "B": "6 days",
+      "C": "12.50 days",
+      "D": "7 days"
+    },
+    "correctAnswer": "B",
+    "explanation": "A's one-day work = 1/10; B's one-day work = 1/15. Combined one-day work = 1/10 + 1/15 = (15+10)/150 = 25/150. Time taken together = 150/25 = 6.00 days."
+  },
+  {
+    "id": "QA148",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A can complete a piece of work in 8 days and B can complete the same work in 12 days. If they work together, in how many days will the work be completed?",
+    "options": {
+      "A": "20 days",
+      "B": "4.80 days",
+      "C": "10 days",
+      "D": "5.80 days"
+    },
+    "correctAnswer": "B",
+    "explanation": "A's one-day work = 1/8; B's one-day work = 1/12. Combined one-day work = 1/8 + 1/12 = (12+8)/96 = 20/96. Time taken together = 96/20 = 4.80 days."
+  },
+  {
+    "id": "QA149",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A can complete a piece of work in 20 days and B can complete the same work in 30 days. If they work together, in how many days will the work be completed?",
+    "options": {
+      "A": "12 days",
+      "B": "25 days",
+      "C": "13 days",
+      "D": "50 days"
+    },
+    "correctAnswer": "A",
+    "explanation": "A's one-day work = 1/20; B's one-day work = 1/30. Combined one-day work = 1/20 + 1/30 = (30+20)/600 = 50/600. Time taken together = 600/50 = 12.00 days."
+  },
+  {
+    "id": "QA150",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A can complete a piece of work in 9 days and B can complete the same work in 18 days. If they work together, in how many days will the work be completed?",
+    "options": {
+      "A": "6 days",
+      "B": "7 days",
+      "C": "13.50 days",
+      "D": "27 days"
+    },
+    "correctAnswer": "A",
+    "explanation": "A's one-day work = 1/9; B's one-day work = 1/18. Combined one-day work = 1/9 + 1/18 = (18+9)/162 = 27/162. Time taken together = 162/27 = 6.00 days."
+  },
+  {
+    "id": "QA151",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A, B and C can complete a work individually in 10, 15 and 30 days respectively. All three work together for 4 days, after which A leaves. In how many more days will the remaining two complete the leftover work?",
+    "options": {
+      "A": "2 days",
+      "B": "10 days",
+      "C": "3 days",
+      "D": "1 days"
+    },
+    "correctAnswer": "A",
+    "explanation": "Combined 1-day work of A,B,C = 1/10+1/15+1/30 = 0.2000. Work done in 4 days = 0.2000 x 4 = 0.8000. Remaining work = 1 - 0.8000 = 0.2000. After A leaves, remaining two have a combined 1-day rate of 0.1000. Days needed = 0.2000/0.1000 = 2.00 days."
+  },
+  {
+    "id": "QA152",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A, B and C can complete a work individually in 12, 20 and 30 days respectively. All three work together for 3 days, after which B leaves. In how many more days will the remaining two complete the leftover work?",
+    "options": {
+      "A": "8.57 days",
+      "B": "4.29 days",
+      "C": "5.29 days",
+      "D": "3 days"
+    },
+    "correctAnswer": "B",
+    "explanation": "Combined 1-day work of A,B,C = 1/12+1/20+1/30 = 0.1667. Work done in 3 days = 0.1667 x 3 = 0.5000. Remaining work = 1 - 0.5000 = 0.5000. After B leaves, remaining two have a combined 1-day rate of 0.1167. Days needed = 0.5000/0.1167 = 4.29 days."
+  },
+  {
+    "id": "QA153",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A, B and C can complete a work individually in 15, 10 and 20 days respectively. All three work together for 2 days, after which C leaves. In how many more days will the remaining two complete the leftover work?",
+    "options": {
+      "A": "3.40 days",
+      "B": "2.62 days",
+      "C": "6 days",
+      "D": "4.40 days"
+    },
+    "correctAnswer": "A",
+    "explanation": "Combined 1-day work of A,B,C = 1/15+1/10+1/20 = 0.2167. Work done in 2 days = 0.2167 x 2 = 0.4333. Remaining work = 1 - 0.4333 = 0.5667. After C leaves, remaining two have a combined 1-day rate of 0.1667. Days needed = 0.5667/0.1667 = 3.40 days."
+  },
+  {
+    "id": "QA154",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A, B and C can complete a work individually in 20, 15 and 60 days respectively. All three work together for 5 days, after which A leaves. In how many more days will the remaining two complete the leftover work?",
+    "options": {
+      "A": "5 days",
+      "B": "2.50 days",
+      "C": "12 days",
+      "D": "4 days"
+    },
+    "correctAnswer": "D",
+    "explanation": "Combined 1-day work of A,B,C = 1/20+1/15+1/60 = 0.1333. Work done in 5 days = 0.1333 x 5 = 0.6667. Remaining work = 1 - 0.6667 = 0.3333. After A leaves, remaining two have a combined 1-day rate of 0.0833. Days needed = 0.3333/0.0833 = 4.00 days."
+  },
+  {
+    "id": "QA155",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A, B and C can complete a work individually in 8, 12 and 24 days respectively. All three work together for 3 days, after which B leaves. In how many more days will the remaining two complete the leftover work?",
+    "options": {
+      "A": "6 days",
+      "B": "2.50 days",
+      "C": "1.50 days",
+      "D": "1 days"
+    },
+    "correctAnswer": "C",
+    "explanation": "Combined 1-day work of A,B,C = 1/8+1/12+1/24 = 0.2500. Work done in 3 days = 0.2500 x 3 = 0.7500. Remaining work = 1 - 0.7500 = 0.2500. After B leaves, remaining two have a combined 1-day rate of 0.1667. Days needed = 0.2500/0.1667 = 1.50 days."
+  },
+  {
+    "id": "QA156",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A, B and C can complete a work individually in 18, 9 and 18 days respectively. All three work together for 2 days, after which C leaves. In how many more days will the remaining two complete the leftover work?",
+    "options": {
+      "A": "2.50 days",
+      "B": "4.33 days",
+      "C": "6 days",
+      "D": "3.33 days"
+    },
+    "correctAnswer": "D",
+    "explanation": "Combined 1-day work of A,B,C = 1/18+1/9+1/18 = 0.2222. Work done in 2 days = 0.2222 x 2 = 0.4444. Remaining work = 1 - 0.4444 = 0.5556. After C leaves, remaining two have a combined 1-day rate of 0.1667. Days needed = 0.5556/0.1667 = 3.33 days."
+  },
+  {
+    "id": "QA157",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "Pipe A can fill a tank in 6 hours and Pipe B can fill it in 8 hours. An outlet pipe C can empty the full tank in 12 hours. If all three pipes are opened together, in how many hours will the tank be filled?",
+    "options": {
+      "A": "3.43 hours",
+      "B": "4.80 hours",
+      "C": "5.80 hours",
+      "D": "2 hours"
+    },
+    "correctAnswer": "B",
+    "explanation": "Combined rate = 1/6 + 1/8 - 1/12 = 0.1667 + 0.1250 - 0.0833 = 0.2083 tank/hour. Time to fill = 1/0.2083 = 4.80 hours."
+  },
+  {
+    "id": "QA158",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "Pipe A can fill a tank in 4 hours and Pipe B can fill it in 6 hours. An outlet pipe C can empty the full tank in 10 hours. If all three pipes are opened together, in how many hours will the tank be filled?",
+    "options": {
+      "A": "4.16 hours",
+      "B": "3.16 hours",
+      "C": "2.40 hours",
+      "D": "0 hours"
+    },
+    "correctAnswer": "B",
+    "explanation": "Combined rate = 1/4 + 1/6 - 1/10 = 0.2500 + 0.1667 - 0.1000 = 0.3167 tank/hour. Time to fill = 1/0.3167 = 3.16 hours."
+  },
+  {
+    "id": "QA159",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "Pipe A can fill a tank in 5 hours and Pipe B can fill it in 10 hours. An outlet pipe C can empty the full tank in 15 hours. If all three pipes are opened together, in how many hours will the tank be filled?",
+    "options": {
+      "A": "4.29 hours",
+      "B": "5.29 hours",
+      "C": "3.33 hours",
+      "D": "0 hours"
+    },
+    "correctAnswer": "A",
+    "explanation": "Combined rate = 1/5 + 1/10 - 1/15 = 0.2000 + 0.1000 - 0.0667 = 0.2333 tank/hour. Time to fill = 1/0.2333 = 4.29 hours."
+  },
+  {
+    "id": "QA160",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "Pipe A can fill a tank in 8 hours and Pipe B can fill it in 12 hours. An outlet pipe C can empty the full tank in 20 hours. If all three pipes are opened together, in how many hours will the tank be filled?",
+    "options": {
+      "A": "0 hours",
+      "B": "7.32 hours",
+      "C": "6.32 hours",
+      "D": "4.80 hours"
+    },
+    "correctAnswer": "C",
+    "explanation": "Combined rate = 1/8 + 1/12 - 1/20 = 0.1250 + 0.0833 - 0.0500 = 0.1583 tank/hour. Time to fill = 1/0.1583 = 6.32 hours."
+  },
+  {
+    "id": "QA161",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "Pipe A can fill a tank in 3 hours and Pipe B can fill it in 5 hours. An outlet pipe C can empty the full tank in 8 hours. If all three pipes are opened together, in how many hours will the tank be filled?",
+    "options": {
+      "A": "3.45 hours",
+      "B": "0 hours",
+      "C": "1.88 hours",
+      "D": "2.45 hours"
+    },
+    "correctAnswer": "D",
+    "explanation": "Combined rate = 1/3 + 1/5 - 1/8 = 0.3333 + 0.2000 - 0.1250 = 0.4083 tank/hour. Time to fill = 1/0.4083 = 2.45 hours."
+  },
+  {
+    "id": "QA162",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "Pipe A can fill a tank in 10 hours and Pipe B can fill it in 15 hours. An outlet pipe C can empty the full tank in 25 hours. If all three pipes are opened together, in how many hours will the tank be filled?",
+    "options": {
+      "A": "7.89 hours",
+      "B": "0 hours",
+      "C": "8.89 hours",
+      "D": "6 hours"
+    },
+    "correctAnswer": "A",
+    "explanation": "Combined rate = 1/10 + 1/15 - 1/25 = 0.1000 + 0.0667 - 0.0400 = 0.1267 tank/hour. Time to fill = 1/0.1267 = 7.89 hours."
+  },
+  {
+    "id": "QA163",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A is 2 times as efficient as B. Working together, A and B can complete a task in 10 days. In how many days can A alone complete the task?",
+    "options": {
+      "A": "30 days",
+      "B": "5 days",
+      "C": "17 days",
+      "D": "15 days"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let B's 1-day work rate = r. Then A's rate = 2r. Together: r + 2r = 1/10, so r(1+2) = 1/10, giving r = 0.0333. A's rate = 2 x 0.0333 = 0.0667. Days for A alone = 1/0.0667 = 15.00 days."
+  },
+  {
+    "id": "QA164",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A is 3 times as efficient as B. Working together, A and B can complete a task in 8 days. In how many days can A alone complete the task?",
+    "options": {
+      "A": "12.67 days",
+      "B": "2.67 days",
+      "C": "32 days",
+      "D": "10.67 days"
+    },
+    "correctAnswer": "D",
+    "explanation": "Let B's 1-day work rate = r. Then A's rate = 3r. Together: r + 3r = 1/8, so r(1+3) = 1/8, giving r = 0.0312. A's rate = 3 x 0.0312 = 0.0938. Days for A alone = 1/0.0938 = 10.67 days."
+  },
+  {
+    "id": "QA165",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A is 1.5 times as efficient as B. Working together, A and B can complete a task in 12 days. In how many days can A alone complete the task?",
+    "options": {
+      "A": "20 days",
+      "B": "30 days",
+      "C": "22 days",
+      "D": "8 days"
+    },
+    "correctAnswer": "A",
+    "explanation": "Let B's 1-day work rate = r. Then A's rate = 1.5r. Together: r + 1.5r = 1/12, so r(1+1.5) = 1/12, giving r = 0.0333. A's rate = 1.5 x 0.0333 = 0.0500. Days for A alone = 1/0.0500 = 20.00 days."
+  },
+  {
+    "id": "QA166",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A is 2.5 times as efficient as B. Working together, A and B can complete a task in 9 days. In how many days can A alone complete the task?",
+    "options": {
+      "A": "12.60 days",
+      "B": "31.50 days",
+      "C": "14.60 days",
+      "D": "3.60 days"
+    },
+    "correctAnswer": "A",
+    "explanation": "Let B's 1-day work rate = r. Then A's rate = 2.5r. Together: r + 2.5r = 1/9, so r(1+2.5) = 1/9, giving r = 0.0317. A's rate = 2.5 x 0.0317 = 0.0794. Days for A alone = 1/0.0794 = 12.60 days."
+  },
+  {
+    "id": "QA167",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A is 4 times as efficient as B. Working together, A and B can complete a task in 6 days. In how many days can A alone complete the task?",
+    "options": {
+      "A": "9.50 days",
+      "B": "30 days",
+      "C": "7.50 days",
+      "D": "1.50 days"
+    },
+    "correctAnswer": "C",
+    "explanation": "Let B's 1-day work rate = r. Then A's rate = 4r. Together: r + 4r = 1/6, so r(1+4) = 1/6, giving r = 0.0333. A's rate = 4 x 0.0333 = 0.1333. Days for A alone = 1/0.1333 = 7.50 days."
+  },
+  {
+    "id": "QA168",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time & Work",
+    "estimatedTime": 2,
+    "question": "A is 3 times as efficient as B. Working together, A and B can complete a task in 15 days. In how many days can A alone complete the task?",
+    "options": {
+      "A": "22 days",
+      "B": "20 days",
+      "C": "60 days",
+      "D": "5 days"
+    },
+    "correctAnswer": "B",
+    "explanation": "Let B's 1-day work rate = r. Then A's rate = 3r. Together: r + 3r = 1/15, so r(1+3) = 1/15, giving r = 0.0167. A's rate = 3 x 0.0167 = 0.0500. Days for A alone = 1/0.0500 = 20.00 days."
+  },
+  {
+    "id": "QA169",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A car covers a distance of 240 km at a speed of 60 km/h. How long does the journey take?",
+    "options": {
+      "A": "4 hours",
+      "B": "5 hours",
+      "C": "25 hours",
+      "D": "144 hours"
+    },
+    "correctAnswer": "A",
+    "explanation": "Time = Distance/Speed = 240/60 = 4.00 hours."
+  },
+  {
+    "id": "QA170",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A car covers a distance of 360 km at a speed of 45 km/h. How long does the journey take?",
+    "options": {
+      "A": "8 hours",
+      "B": "162 hours",
+      "C": "12.50 hours",
+      "D": "9 hours"
+    },
+    "correctAnswer": "A",
+    "explanation": "Time = Distance/Speed = 360/45 = 8.00 hours."
+  },
+  {
+    "id": "QA171",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A car covers a distance of 180 km at a speed of 30 km/h. How long does the journey take?",
+    "options": {
+      "A": "16.67 hours",
+      "B": "7 hours",
+      "C": "54 hours",
+      "D": "6 hours"
+    },
+    "correctAnswer": "D",
+    "explanation": "Time = Distance/Speed = 180/30 = 6.00 hours."
+  },
+  {
+    "id": "QA172",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A car covers a distance of 450 km at a speed of 75 km/h. How long does the journey take?",
+    "options": {
+      "A": "6 hours",
+      "B": "337.50 hours",
+      "C": "16.67 hours",
+      "D": "7 hours"
+    },
+    "correctAnswer": "A",
+    "explanation": "Time = Distance/Speed = 450/75 = 6.00 hours."
+  },
+  {
+    "id": "QA173",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A car covers a distance of 320 km at a speed of 80 km/h. How long does the journey take?",
+    "options": {
+      "A": "5 hours",
+      "B": "4 hours",
+      "C": "25 hours",
+      "D": "256 hours"
+    },
+    "correctAnswer": "B",
+    "explanation": "Time = Distance/Speed = 320/80 = 4.00 hours."
+  },
+  {
+    "id": "QA174",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A car covers a distance of 210 km at a speed of 35 km/h. How long does the journey take?",
+    "options": {
+      "A": "16.67 hours",
+      "B": "73.50 hours",
+      "C": "6 hours",
+      "D": "7 hours"
+    },
+    "correctAnswer": "C",
+    "explanation": "Time = Distance/Speed = 210/35 = 6.00 hours."
+  },
+  {
+    "id": "QA175",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "Two trains of length 120 m and 180 m are moving in opposite directions at 54 km/h and 36 km/h respectively. Find the time they take to cross each other completely.",
+    "options": {
+      "A": "3.33 seconds",
+      "B": "12 seconds",
+      "C": "14 seconds",
+      "D": "60 seconds"
+    },
+    "correctAnswer": "B",
+    "explanation": "Relative speed (opposite directions) = (54+36) km/h = 90 x 5/18 m/s = 25.00 m/s. Total distance to be covered = sum of lengths = 120+180 = 300 m. Time = Distance/Speed = 300/25.00 = 12.00 seconds."
+  },
+  {
+    "id": "QA176",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "Two trains of length 150 m and 200 m are moving in opposite directions at 60 km/h and 40 km/h respectively. Find the time they take to cross each other completely.",
+    "options": {
+      "A": "14.60 seconds",
+      "B": "63 seconds",
+      "C": "12.60 seconds",
+      "D": "3.50 seconds"
+    },
+    "correctAnswer": "C",
+    "explanation": "Relative speed (opposite directions) = (60+40) km/h = 100 x 5/18 m/s = 27.78 m/s. Total distance to be covered = sum of lengths = 150+200 = 350 m. Time = Distance/Speed = 350/27.78 = 12.60 seconds."
+  },
+  {
+    "id": "QA177",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "Two trains of length 100 m and 150 m are moving in opposite directions at 45 km/h and 27 km/h respectively. Find the time they take to cross each other completely.",
+    "options": {
+      "A": "12.50 seconds",
+      "B": "14.50 seconds",
+      "C": "3.47 seconds",
+      "D": "50 seconds"
+    },
+    "correctAnswer": "A",
+    "explanation": "Relative speed (opposite directions) = (45+27) km/h = 72 x 5/18 m/s = 20.00 m/s. Total distance to be covered = sum of lengths = 100+150 = 250 m. Time = Distance/Speed = 250/20.00 = 12.50 seconds."
+  },
+  {
+    "id": "QA178",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "Two trains of length 180 m and 220 m are moving in opposite directions at 72 km/h and 48 km/h respectively. Find the time they take to cross each other completely.",
+    "options": {
+      "A": "3.33 seconds",
+      "B": "14 seconds",
+      "C": "12 seconds",
+      "D": "60 seconds"
+    },
+    "correctAnswer": "C",
+    "explanation": "Relative speed (opposite directions) = (72+48) km/h = 120 x 5/18 m/s = 33.33 m/s. Total distance to be covered = sum of lengths = 180+220 = 400 m. Time = Distance/Speed = 400/33.33 = 12.00 seconds."
+  },
+  {
+    "id": "QA179",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "Two trains of length 90 m and 110 m are moving in opposite directions at 50 km/h and 22 km/h respectively. Find the time they take to cross each other completely.",
+    "options": {
+      "A": "12 seconds",
+      "B": "10 seconds",
+      "C": "2.78 seconds",
+      "D": "25.71 seconds"
+    },
+    "correctAnswer": "B",
+    "explanation": "Relative speed (opposite directions) = (50+22) km/h = 72 x 5/18 m/s = 20.00 m/s. Total distance to be covered = sum of lengths = 90+110 = 200 m. Time = Distance/Speed = 200/20.00 = 10.00 seconds."
+  },
+  {
+    "id": "QA180",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "Two trains of length 160 m and 140 m are moving in opposite directions at 66 km/h and 54 km/h respectively. Find the time they take to cross each other completely.",
+    "options": {
+      "A": "11 seconds",
+      "B": "9 seconds",
+      "C": "2.50 seconds",
+      "D": "90 seconds"
+    },
+    "correctAnswer": "B",
+    "explanation": "Relative speed (opposite directions) = (66+54) km/h = 120 x 5/18 m/s = 33.33 m/s. Total distance to be covered = sum of lengths = 160+140 = 300 m. Time = Distance/Speed = 300/33.33 = 9.00 seconds."
+  },
+  {
+    "id": "QA181",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "The speed of a boat in still water is 15 km/h, and the speed of the stream is 3 km/h. Find the boat's downstream speed.",
+    "options": {
+      "A": "18 km/h",
+      "B": "20 km/h",
+      "C": "12 km/h",
+      "D": "15 km/h"
+    },
+    "correctAnswer": "A",
+    "explanation": "Downstream speed = speed of boat in still water + speed of stream = 15 + 3 = 18 km/h."
+  },
+  {
+    "id": "QA182",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "The speed of a boat in still water is 20 km/h, and the speed of the stream is 4 km/h. Find the boat's downstream speed.",
+    "options": {
+      "A": "16 km/h",
+      "B": "24 km/h",
+      "C": "20 km/h",
+      "D": "26 km/h"
+    },
+    "correctAnswer": "B",
+    "explanation": "Downstream speed = speed of boat in still water + speed of stream = 20 + 4 = 24 km/h."
+  },
+  {
+    "id": "QA183",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "The speed of a boat in still water is 12 km/h, and the speed of the stream is 2 km/h. Find the boat's downstream speed.",
+    "options": {
+      "A": "12 km/h",
+      "B": "10 km/h",
+      "C": "14 km/h",
+      "D": "16 km/h"
+    },
+    "correctAnswer": "C",
+    "explanation": "Downstream speed = speed of boat in still water + speed of stream = 12 + 2 = 14 km/h."
+  },
+  {
+    "id": "QA184",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "The speed of a boat in still water is 18 km/h, and the speed of the stream is 6 km/h. Find the boat's downstream speed.",
+    "options": {
+      "A": "18 km/h",
+      "B": "24 km/h",
+      "C": "12 km/h",
+      "D": "26 km/h"
+    },
+    "correctAnswer": "B",
+    "explanation": "Downstream speed = speed of boat in still water + speed of stream = 18 + 6 = 24 km/h."
+  },
+  {
+    "id": "QA185",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "The speed of a boat in still water is 25 km/h, and the speed of the stream is 5 km/h. Find the boat's downstream speed.",
+    "options": {
+      "A": "30 km/h",
+      "B": "25 km/h",
+      "C": "20 km/h",
+      "D": "32 km/h"
+    },
+    "correctAnswer": "A",
+    "explanation": "Downstream speed = speed of boat in still water + speed of stream = 25 + 5 = 30 km/h."
+  },
+  {
+    "id": "QA186",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "The speed of a boat in still water is 10 km/h, and the speed of the stream is 2.5 km/h. Find the boat's downstream speed.",
+    "options": {
+      "A": "10 km/h",
+      "B": "12.50 km/h",
+      "C": "14.50 km/h",
+      "D": "7.50 km/h"
+    },
+    "correctAnswer": "B",
+    "explanation": "Downstream speed = speed of boat in still water + speed of stream = 10 + 2.5 = 12.5 km/h."
+  },
+  {
+    "id": "QA187",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A motorist travels at 60 km/h for 2 hours and then at 90 km/h for 3 hours. Find his average speed for the entire journey.",
+    "options": {
+      "A": "81 km/h",
+      "B": "65 km/h",
+      "C": "75 km/h",
+      "D": "78 km/h"
+    },
+    "correctAnswer": "D",
+    "explanation": "Distance in first part = 60 x 2 = 120 km. Distance in second part = 90 x 3 = 270 km. Total distance = 120+270 = 390 km. Total time = 2+3 = 5 hours. Average speed = Total distance/Total time = 390/5 = 78.00 km/h."
+  },
+  {
+    "id": "QA188",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A motorist travels at 50 km/h for 3 hours and then at 80 km/h for 2 hours. Find his average speed for the entire journey.",
+    "options": {
+      "A": "83 km/h",
+      "B": "65 km/h",
+      "C": "51.67 km/h",
+      "D": "62 km/h"
+    },
+    "correctAnswer": "D",
+    "explanation": "Distance in first part = 50 x 3 = 150 km. Distance in second part = 80 x 2 = 160 km. Total distance = 150+160 = 310 km. Total time = 3+2 = 5 hours. Average speed = Total distance/Total time = 310/5 = 62.00 km/h."
+  },
+  {
+    "id": "QA189",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A motorist travels at 40 km/h for 4 hours and then at 70 km/h for 2 hours. Find his average speed for the entire journey.",
+    "options": {
+      "A": "53 km/h",
+      "B": "50 km/h",
+      "C": "37.50 km/h",
+      "D": "55 km/h"
+    },
+    "correctAnswer": "B",
+    "explanation": "Distance in first part = 40 x 4 = 160 km. Distance in second part = 70 x 2 = 140 km. Total distance = 160+140 = 300 km. Total time = 4+2 = 6 hours. Average speed = Total distance/Total time = 300/6 = 50.00 km/h."
+  },
+  {
+    "id": "QA190",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A motorist travels at 90 km/h for 1 hours and then at 60 km/h for 3 hours. Find his average speed for the entire journey.",
+    "options": {
+      "A": "90 km/h",
+      "B": "70.50 km/h",
+      "C": "75 km/h",
+      "D": "67.50 km/h"
+    },
+    "correctAnswer": "D",
+    "explanation": "Distance in first part = 90 x 1 = 90 km. Distance in second part = 60 x 3 = 180 km. Total distance = 90+180 = 270 km. Total time = 1+3 = 4 hours. Average speed = Total distance/Total time = 270/4 = 67.50 km/h."
+  },
+  {
+    "id": "QA191",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A motorist travels at 45 km/h for 3 hours and then at 75 km/h for 1 hours. Find his average speed for the entire journey.",
+    "options": {
+      "A": "70 km/h",
+      "B": "60 km/h",
+      "C": "52.50 km/h",
+      "D": "55.50 km/h"
+    },
+    "correctAnswer": "C",
+    "explanation": "Distance in first part = 45 x 3 = 135 km. Distance in second part = 75 x 1 = 75 km. Total distance = 135+75 = 210 km. Total time = 3+1 = 4 hours. Average speed = Total distance/Total time = 210/4 = 52.50 km/h."
+  },
+  {
+    "id": "QA192",
+    "section": "QA",
+    "difficulty": "Moderate",
+    "topic": "Time, Speed & Distance",
+    "estimatedTime": 2,
+    "question": "A motorist travels at 55 km/h for 2 hours and then at 65 km/h for 4 hours. Find his average speed for the entire journey.",
+    "options": {
+      "A": "61.67 km/h",
+      "B": "46.25 km/h",
+      "C": "60 km/h",
+      "D": "64.67 km/h"
+    },
+    "correctAnswer": "A",
+    "explanation": "Distance in first part = 55 x 2 = 110 km. Distance in second part = 65 x 4 = 260 km. Total distance = 110+260 = 370 km. Total time = 2+4 = 6 hours. Average speed = Total distance/Total time = 370/6 = 61.67 km/h."
+  }
+]
