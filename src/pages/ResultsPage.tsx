@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { testSeries } from '../data/questions';
+import { allMocks } from '../data/allMocks';
+import { useAuth } from '../contexts/AuthContext';
+import { getMockAttempts } from '../services/progressService';
+import type { MockAttemptRow } from '../types/progress';
 import { CircleCheck as CheckCircle, Circle as XCircle, CircleMinus as MinusCircle, TrendingUp, Trophy, Clock, ChartBar as BarChart2, ChevronDown, ChevronUp, Hop as Home, RotateCcw, BookOpen } from 'lucide-react';
 
 interface AttemptResult {
@@ -24,24 +27,68 @@ interface AttemptResult {
 export default function ResultsPage() {
   const { attemptId } = useParams<{ attemptId: string }>();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [result, setResult] = useState<AttemptResult | null>(null);
+  const [supabaseAttemptId, setSupabaseAttemptId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [expandedQuestion, setExpandedQuestion] = useState<number | null>(null);
   const [filter, setFilter] = useState<'all' | 'correct' | 'incorrect' | 'skipped'>('all');
 
   useEffect(() => {
     fetchResult();
-  }, [attemptId]);
+  }, [attemptId, user]);
 
-const fetchResult = async () => {
-  const savedResult = localStorage.getItem('svest_result');
+  const fetchResult = async () => {
+    // 1. Try localStorage first (for the just-completed test)
+    const savedResult = localStorage.getItem('svest_result');
+    if (savedResult) {
+      const parsed = JSON.parse(savedResult) as AttemptResult;
+      if (parsed.id === attemptId) {
+        setResult(parsed);
+      }
+    }
 
-  if (savedResult) {
-    setResult(JSON.parse(savedResult));
-  }
+    // 2. Also try to find matching Supabase attempt for retake support
+    if (user?.id) {
+      try {
+        const attempts = await getMockAttempts(user.id);
+        // Find the Supabase row that matches this attempt's timestamp ID
+        const match = attempts.find((a: MockAttemptRow) => {
+          // Match by timestamp proximity (within 5 seconds)
+          const attemptTs = Number(attemptId);
+          const rowTs = new Date(a.completed_at).getTime();
+          return Math.abs(attemptTs - rowTs) < 5000;
+        });
+        if (match) {
+          setSupabaseAttemptId(match.id);
+          // If localStorage didn't have it, hydrate from Supabase
+          if (!result) {
+            setResult({
+              id: attemptId!,
+              test_id: match.mock_id,
+              test_name: match.test_snapshot?.testName || '',
+              submitted_at: match.completed_at,
+              total_questions: match.total_questions,
+              attempted: match.correct + match.incorrect,
+              correct: match.correct,
+              incorrect: match.incorrect,
+              skipped: match.unattempted,
+              score: match.score,
+              max_score: match.test_snapshot?.maxScore || match.total_questions,
+              percentage: match.test_snapshot?.percentage || match.accuracy,
+              passed: match.test_snapshot?.passed || false,
+              time_taken_seconds: match.time_taken,
+              answers: match.test_snapshot?.answers || {},
+            });
+          }
+        }
+      } catch {
+        // Supabase fetch failed — localStorage result is still available
+      }
+    }
 
-  setLoading(false);
-};
+    setLoading(false);
+  };
 
   if (loading) {
     return (
@@ -62,7 +109,8 @@ const fetchResult = async () => {
     );
   }
 
-  const series = testSeries.find(s => s.id === result.test_id);
+  // Find the mock series from allMocks (covers both RA and MF tests)
+  const series = allMocks.find(s => String(s.id) === String(result.test_id));
   const questions = series?.questions || [];
 
   const formatTime = (s: number) => {
@@ -110,7 +158,10 @@ const fetchResult = async () => {
               <Home size={14} /> Dashboard
             </button>
             <button
-              onClick={() => navigate(`/exam/${result.test_id}`)}
+              onClick={() => {
+                const retakeParam = supabaseAttemptId ? `?retake=${supabaseAttemptId}` : '';
+                navigate(`/exam/${result.test_id}${retakeParam}`);
+              }}
               className="flex items-center gap-1.5 bg-blue-700 hover:bg-blue-600 text-white text-sm font-medium px-3 py-2 rounded-lg transition-colors"
             >
               <RotateCcw size={14} /> Retake
@@ -364,7 +415,10 @@ const fetchResult = async () => {
             <Home size={16} /> Back to Dashboard
           </button>
           <button
-            onClick={() => navigate(`/exam/${result.test_id}`)}
+            onClick={() => {
+              const retakeParam = supabaseAttemptId ? `?retake=${supabaseAttemptId}` : '';
+              navigate(`/exam/${result.test_id}${retakeParam}`);
+            }}
             className="flex-1 flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-600 text-white font-semibold py-3 rounded-xl transition-colors text-sm"
           >
             <RotateCcw size={16} /> Retake This Test

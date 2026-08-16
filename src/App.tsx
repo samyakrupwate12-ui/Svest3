@@ -13,6 +13,8 @@ import CategorySelectPage from './pages/CategorySelectPage';
 import CatDashboardPage from './pages/CAT/CatDashboardPage';
 import SprintPage from './pages/CAT/SprintPage';
 import ArchivePage from './pages/CAT/ArchivePage';
+import CatPyqDashboardPage from './pages/CAT/CatPyqDashboardPage';
+import CatPyqExamPage from './pages/CAT/CatPyqExamPage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -109,6 +111,22 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <ArchivePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/cat/pyqs"
+        element={
+          <ProtectedRoute>
+            <CatPyqDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/cat/pyq/:paperId"
+        element={
+          <ProtectedRoute>
+            <CatPyqExamPage />
           </ProtectedRoute>
         }
       />

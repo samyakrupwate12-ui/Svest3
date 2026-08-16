@@ -4,6 +4,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabaseClient';
 
 interface LocalUser {
+  id: string;
   email: string;
   fullName: string;
 }
@@ -20,8 +21,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 function mapSessionToUser(session: Session | null): LocalUser | null {
   if (!session?.user) return null;
-  const { email, user_metadata } = session.user;
+  const { id, email, user_metadata } = session.user;
   return {
+    id,
     email: email ?? '',
     fullName: (user_metadata?.full_name as string | undefined) || email?.split('@')[0] || '',
   };

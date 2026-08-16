@@ -1,6 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { allMocks } from '../data/allMocks';
+import { useAuth } from '../contexts/AuthContext';
+import { saveMockAttemptAsync, getMockAttemptById } from '../services/progressService';
+import type { MockType, TestSnapshot } from '../types/progress';
 import { Flag, ChevronLeft, ChevronRight, Clock, Send, TriangleAlert as AlertTriangle, X, Menu } from 'lucide-react';
 
 type QuestionStatus = 'not-visited' | 'not-answered' | 'answered' | 'marked-review' | 'answered-marked';
@@ -82,13 +85,44 @@ function normalizeQuestion(q: any, index: number) {
 export default function ExamPage() {
   const { testId } = useParams<{ testId: string }>();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { user } = useAuth();
+  const retakeAttemptId = searchParams.get('retake');
+
+  // ── Retake: load snapshot to replay exact same question order ──
+  const [snapshotQuestionIds, setSnapshotQuestionIds] = useState<string[] | null>(null);
+  const [snapshotLoading, setSnapshotLoading] = useState(!!retakeAttemptId);
+
+  useEffect(() => {
+    if (!retakeAttemptId) return;
+    let cancelled = false;
+    getMockAttemptById(retakeAttemptId).then((attempt) => {
+      if (!cancelled && attempt?.test_snapshot?.questionIds) {
+        setSnapshotQuestionIds(attempt.test_snapshot.questionIds);
+      }
+      if (!cancelled) setSnapshotLoading(false);
+    });
+    return () => { cancelled = true; };
+  }, [retakeAttemptId]);
 
   // Normalize ID comparison so it works whether mock IDs are strings or numbers
   // (this was the root cause of the blank page: RA mocks used one ID type,
   // Mutual Fund mocks used another, so === silently failed to match).
   const series = allMocks.find(s => String(s.id) === String(testId));
 
-  const questions = (series?.questions || []).map((q: any, idx: number) => normalizeQuestion(q, idx));
+  const allNormalized = (series?.questions || []).map((q: unknown, idx: number) => normalizeQuestion(q, idx));
+
+  // If retaking, reorder questions to match the snapshot's exact order.
+  // Otherwise, use the default order from the mock data.
+  const questions = (() => {
+    if (snapshotQuestionIds && snapshotQuestionIds.length > 0) {
+      const byId = new Map(allNormalized.map((q: ReturnType<typeof normalizeQuestion>) => [String(q.id), q]));
+      return snapshotQuestionIds
+        .map((id) => byId.get(String(id)))
+        .filter((q): q is ReturnType<typeof normalizeQuestion> => q !== undefined);
+    }
+    return allNormalized;
+  })();
 
   const [state, setState] = useState<ExamState>(() => {
     const statuses: Record<string, QuestionStatus> = {};
@@ -252,8 +286,38 @@ export default function ExamPage() {
     const attempts = savedAttempts ? JSON.parse(savedAttempts) : [];
     localStorage.setItem('svest_attempts', JSON.stringify([result, ...attempts]));
 
+    // ── Persist to Supabase (fire-and-forget) ──
+    if (user?.id) {
+      const mockType: MockType = testId!.startsWith('mf-') ? 'nism-mf' : 'nism-ra';
+      const snapshot: TestSnapshot = {
+        questionIds: questions.map((q) => String(q.id)),
+        testId: testId!,
+        testName: series?.name || '',
+        mockType,
+        answers: state.answers,
+        rawScore: Math.max(score, 0),
+        maxScore,
+        percentage: Math.max(percentage, 0),
+        passed,
+      };
+      saveMockAttemptAsync({
+        user_id: user.id,
+        mock_id: testId!,
+        mock_type: mockType,
+        score: Math.round(Math.max(score, 0)),
+        correct,
+        incorrect,
+        unattempted: skipped,
+        accuracy: attempted > 0 ? Math.round((correct / attempted) * 100) : 0,
+        time_taken: timeTaken,
+        total_questions: questions.length,
+        completed_at: new Date().toISOString(),
+        test_snapshot: snapshot,
+      });
+    }
+
     navigate(`/results/${attemptId}`);
-  }, [submitting, state, questions, series, testId, navigate]);
+  }, [submitting, state, questions, series, testId, navigate, user]);
 
   const statusCounts = {
     answered: Object.values(state.statuses).filter(s => s === 'answered').length,
@@ -279,6 +343,17 @@ export default function ExamPage() {
   // Instead of silently returning null (which produced the blank/black screen),
   // show a visible, actionable error. This makes any future mock-data mismatch
   // immediately obvious instead of a mystery blank page.
+  if (snapshotLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+          <span className="text-gray-400 text-sm">Loading retake data...</span>
+        </div>
+      </div>
+    );
+  }
+
   if (!series || !currentQ) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white flex items-center justify-center p-6">
