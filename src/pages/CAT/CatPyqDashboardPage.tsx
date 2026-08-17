@@ -12,8 +12,11 @@ import {
   CheckCircle2,
   Sparkles
 } from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
+import { getMockAttempts } from '../../services/progressService';
 
 interface AttemptHistory {
+  id?: string;
   paperId: string;
   paperTitle: string;
   submittedAt: string;
@@ -21,23 +24,71 @@ interface AttemptHistory {
   totalQuestions: number;
   accuracy: number;
   timeSpentSeconds: number;
+  dbId?: string;
 }
 
 export default function CatPyqDashboardPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [attempts, setAttempts] = useState<AttemptHistory[]>([]);
 
   useEffect(() => {
-    // Load attempts from localStorage
-    const savedAttempts = localStorage.getItem('svest_cat_pyq_attempts');
-    if (savedAttempts) {
-      try {
-        setAttempts(JSON.parse(savedAttempts));
-      } catch (e) {
-        console.error('Error parsing attempts', e);
+    const fetchAttempts = async () => {
+      let localAttempts: AttemptHistory[] = [];
+      const savedAttempts = localStorage.getItem('svest_cat_pyq_attempts');
+      if (savedAttempts) {
+        try {
+          localAttempts = JSON.parse(savedAttempts);
+        } catch {}
       }
-    }
-  }, []);
+
+      if (user?.id) {
+        try {
+          const dbAttempts = await getMockAttempts(user.id);
+          const pyqDbAttempts = dbAttempts
+            .filter((a) => a.mock_type === 'cat-pyq')
+            .map((a) => {
+              const snap = a.test_snapshot as any;
+              return {
+                id: a.id,
+                paperId: a.mock_id,
+                paperTitle: snap?.testName || `CAT Paper ${a.mock_id}`,
+                submittedAt: a.completed_at,
+                score: a.score,
+                totalQuestions: a.total_questions,
+                accuracy: Math.round(Number(a.accuracy)),
+                timeSpentSeconds: a.time_taken,
+                dbId: a.id,
+              };
+            });
+
+          // Merge local and db attempts (preventing duplicates by year/slot timestamp comparison)
+          const merged = [...pyqDbAttempts];
+          localAttempts.forEach((la) => {
+            const hasMatch = merged.some(
+              (ma) =>
+                ma.paperId === la.paperId &&
+                Math.abs(new Date(ma.submittedAt).getTime() - new Date(la.submittedAt).getTime()) < 5000
+            );
+            if (!hasMatch) {
+              merged.push(la);
+            }
+          });
+
+          // Sort newest first
+          merged.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
+          setAttempts(merged);
+          return;
+        } catch (err) {
+          console.error('[CatPyqDashboardPage] Failed to fetch attempts from Supabase:', err);
+        }
+      }
+
+      setAttempts(localAttempts);
+    };
+
+    fetchAttempts();
+  }, [user?.id]);
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
@@ -201,7 +252,12 @@ export default function CatPyqDashboardPage() {
               ) : (
                 <div className="space-y-3 max-h-[380px] overflow-y-auto pr-1">
                   {attempts.map((att, i) => (
-                    <div key={i} className="bg-gray-50 dark:bg-gray-850 rounded-xl p-3.5 border border-gray-150 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 transition-all">
+                    <div 
+                      key={i} 
+                      onClick={() => navigate(`/cat/pyq/${att.paperId}?review=true&attemptId=${att.dbId || att.id}`)}
+                      className="bg-gray-50 dark:bg-gray-850 rounded-xl p-3.5 border border-gray-150 dark:border-gray-800 hover:border-blue-500 dark:hover:border-blue-600 transition-all cursor-pointer hover:shadow-md"
+                      title="Click to review solutions"
+                    >
                       <div className="flex justify-between items-start">
                         <span className="font-bold text-xs text-gray-900 dark:text-gray-100 block truncate max-w-[140px]">
                           {att.paperTitle}
@@ -217,6 +273,9 @@ export default function CatPyqDashboardPage() {
                         <span className="text-gray-400 font-mono">
                           {Math.floor(att.timeSpentSeconds / 60)}m {att.timeSpentSeconds % 60}s
                         </span>
+                      </div>
+                      <div className="mt-2 text-[10px] text-blue-600 dark:text-blue-400 font-extrabold text-right uppercase tracking-wider flex items-center justify-end gap-1">
+                        Review Solutions &rarr;
                       </div>
                     </div>
                   ))}

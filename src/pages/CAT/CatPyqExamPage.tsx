@@ -1,10 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { getPyqPaperById } from '../../data/cat/pyqRegistry';
 import CatCalculator from '../../components/CAT/CatCalculator';
 import CatPyqPalette from '../../components/CAT/CatPyqPalette';
 import type { PyqQuestionStatus } from '../../components/CAT/CatPyqPalette';
-import { Maximize2, Minimize2, Calculator, AlertCircle, CheckCircle, Home, BarChart2 } from 'lucide-react';
+import { 
+  Maximize2, Minimize2, Calculator, AlertCircle, CheckCircle, Home, BarChart2,
+  Trophy, Check, X, Info
+} from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
+import { getMockAttemptById, saveMockAttempt } from '../../services/progressService';
+import { percentileRegistry, interpolatePercentile } from '../../services/catPercentiles';
 
 function FormattedText({ text, className = '' }: { text?: string; className?: string }) {
   if (!text) return null;
@@ -78,7 +84,7 @@ function FormattedText({ text, className = '' }: { text?: string; className?: st
                 </thead>
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-gray-900">
                   {block.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white dark:bg-gray-900' : 'bg-gray-50/80 dark:bg-gray-850'}>
+                    <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white dark:bg-gray-900' : 'bg-gray-55 dark:bg-gray-850'}>
                       {row.map((cell, cIdx) => (
                         <td key={cIdx} className="px-3.5 py-2 font-medium text-gray-800 dark:text-gray-200 border-r border-gray-200 dark:border-gray-800 last:border-r-0 text-center">
                           {cell}
@@ -99,6 +105,10 @@ function FormattedText({ text, className = '' }: { text?: string; className?: st
 export default function CatPyqExamPage() {
   const { paperId } = useParams<{ paperId: string }>();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isReviewMode = searchParams.get('review') === 'true';
+  const attemptId = searchParams.get('attemptId');
+  const { user } = useAuth();
 
   // Load paper
   const [paper, setPaper] = useState<any>(null);
@@ -179,9 +189,106 @@ export default function CatPyqExamPage() {
     setLoading(false);
   }, [paperId, isSectionalLock]);
 
+  // Load review attempt if URL flags are present
+  useEffect(() => {
+    if (!isReviewMode || !attemptId || !paper) return;
+
+    const loadAttemptData = async () => {
+      setLoading(true);
+      try {
+        let attemptData: any = null;
+
+        // 1. Try Supabase first
+        if (user?.id) {
+          try {
+            attemptData = await getMockAttemptById(attemptId);
+          } catch (e) {
+            console.warn('[CatPyqExamPage] Supabase fetch failed, trying local storage...', e);
+          }
+        }
+
+        // 2. Try LocalStorage fallback
+        if (!attemptData) {
+          const savedAttempts = localStorage.getItem('svest_cat_pyq_attempts');
+          if (savedAttempts) {
+            const list = JSON.parse(savedAttempts);
+            attemptData = list.find((a: any) => String(a.id) === String(attemptId) || String(a.dbId) === String(attemptId));
+          }
+        }
+
+        if (attemptData) {
+          const snap = attemptData.test_snapshot || attemptData;
+          const finalAnswers = snap.answers || {};
+          setAnswers(finalAnswers);
+
+          // Evaluate sections
+          const varcResult = evaluateSection(paper.sections.VARC || [], finalAnswers);
+          const dilrResult = evaluateSection(paper.sections.DILR || [], finalAnswers);
+          const qaResult   = evaluateSection(paper.sections.QA || [],   finalAnswers);
+
+          const totalQuestions = 
+            (paper.sections.VARC?.length || 0) + 
+            (paper.sections.DILR?.length || 0) + 
+            (paper.sections.QA?.length || 0);
+
+          const totalCorrect = varcResult.correct + dilrResult.correct + qaResult.correct;
+          const totalWrong   = varcResult.wrong   + dilrResult.wrong   + qaResult.wrong;
+          const totalMarks   = attemptData.score !== undefined ? attemptData.score : (varcResult.marks + dilrResult.marks + qaResult.marks);
+          const attempted    = Object.keys(finalAnswers).length;
+          const accuracy     = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+          
+          const yearPercentileData = percentileRegistry[paper.year] || percentileRegistry[2024];
+          const overallPercentile = snap.overallPercentile || snap.percentile || interpolatePercentile(totalMarks, yearPercentileData.overall);
+          const varcPercentile = snap.varcPercentile || interpolatePercentile(varcResult.marks, yearPercentileData.VARC);
+          const dilrPercentile = snap.dilrPercentile || interpolatePercentile(dilrResult.marks, yearPercentileData.DILR);
+          const qaPercentile = snap.qaPercentile || interpolatePercentile(qaResult.marks, yearPercentileData.QA);
+
+          setScoreReport({
+            score: totalMarks,
+            correctCount: totalCorrect,
+            wrongCount: totalWrong,
+            totalQuestions,
+            accuracy,
+            percentile: overallPercentile,
+            timeSpentSeconds: attemptData.time_taken || attemptData.timeSpentSeconds || 0,
+            sections: {
+              VARC: { 
+                ...varcResult,
+                percentile: varcPercentile,
+                posMarks: varcResult.mcqCorrect * 3 + varcResult.titaCorrect * 3,
+                negMarks: varcResult.mcqIncorrect * 1,
+              },
+              DILR: { 
+                ...dilrResult,
+                percentile: dilrPercentile,
+                posMarks: dilrResult.mcqCorrect * 3 + dilrResult.titaCorrect * 3,
+                negMarks: dilrResult.mcqIncorrect * 1,
+              },
+              QA:   { 
+                ...qaResult,
+                percentile: qaPercentile,
+                posMarks: qaResult.mcqCorrect * 3 + qaResult.titaCorrect * 3,
+                negMarks: qaResult.mcqIncorrect * 1,
+              }
+            }
+          });
+          setIsSubmitted(true);
+        } else {
+          alert('Attempt record not found.');
+        }
+      } catch (e) {
+        console.error('Error loading review attempt:', e);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadAttemptData();
+  }, [isReviewMode, attemptId, paper, user?.id]);
+
   // Timer Countdown Effect
   useEffect(() => {
-    if (isSubmitted || loading || !paper) return;
+    if (isSubmitted || loading || !paper || isReviewMode) return;
 
     timerRef.current = setInterval(() => {
       if (isSectionalLock) {
@@ -206,29 +313,16 @@ export default function CatPyqExamPage() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [currentSection, isSectionalLock, isSubmitted, loading, paper]);
+  }, [currentSection, isSectionalLock, isSubmitted, loading, paper, isReviewMode]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
+  // Formatter for timer remaining
+  const formatTime = (secs: number) => {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  };
 
-  if (!paper) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col items-center justify-center p-4">
-        <AlertCircle className="text-red-500 mb-2" size={32} />
-        <span className="text-sm font-semibold text-gray-500">Question paper not found.</span>
-        <button onClick={() => navigate('/cat/pyqs')} className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold">
-          Return to Dashboard
-        </button>
-      </div>
-    );
-  }
-
-  const activeSectionQuestions = paper.sections[currentSection] || [];
+  const activeSectionQuestions = paper?.sections[currentSection] || [];
   const currentQuestion = activeSectionQuestions[currentIndex];
 
   // Helper function to resolve active passage (inherits from set if missing)
@@ -242,7 +336,6 @@ export default function CatPyqExamPage() {
     }
 
     // If current question has a placeholder, look back to find the real passage for this set.
-    // Stop searching if we hit a question that has NO passage field (standalone question, different set).
     if (directPassage && (directPassage.includes('[Same Passage]') || directPassage.includes('[Same Rules]'))) {
       for (let i = currentIndex - 1; i >= 0 && i >= currentIndex - 8; i--) {
         const q = activeSectionQuestions[i];
@@ -253,7 +346,6 @@ export default function CatPyqExamPage() {
       }
     }
 
-    // No passage for this standalone question
     return null;
   };
 
@@ -405,58 +497,202 @@ export default function CatPyqExamPage() {
     }
   };
 
+  // Evaluate scorecard using CAT marking scheme
+  const evaluateSection = (questions: any[], finalAnswers: Record<string, string>) => {
+    let correct = 0;
+    let wrong = 0;
+    let marks = 0;
+    let mcqCorrect = 0;
+    let mcqIncorrect = 0;
+    let titaCorrect = 0;
+    let titaIncorrect = 0;
+    let unattempted = 0;
+
+    for (const q of questions) {
+      const userAns = (finalAnswers[q.id] || '').trim().toLowerCase();
+      const correctAns = (q.correctAnswer || '').trim().toLowerCase();
+      
+      if (!userAns) {
+        unattempted++;
+        continue;
+      }
+      
+      if (userAns === correctAns) {
+        correct++;
+        marks += 3;
+        if (q.type === 'mcq') {
+          mcqCorrect++;
+        } else {
+          titaCorrect++;
+        }
+      } else {
+        wrong++;
+        if (q.type === 'mcq') {
+          mcqIncorrect++;
+          marks -= 1;
+        } else {
+          titaIncorrect++;
+        }
+      }
+    }
+    
+    return { 
+      correct, 
+      wrong, 
+      marks, 
+      total: questions.length,
+      mcqCorrect,
+      mcqIncorrect,
+      titaCorrect,
+      titaIncorrect,
+      unattempted
+    };
+  };
+
   // Final Exam submission
-  const submitExam = (auto = false) => {
+  const submitExam = async (auto = false) => {
     if (timerRef.current) clearInterval(timerRef.current);
     
     // Save final TITA value if active before submitting
     let finalAnswers = { ...answers };
-    if (currentQuestion.type === 'tita' && titaInput.trim()) {
+    if (currentQuestion && currentQuestion.type === 'tita' && titaInput.trim()) {
       finalAnswers[currentQuestion.id] = titaInput.trim();
     }
 
-    // Evaluate scorecard
-    const varcCorrect = evaluateSection(paper.sections.VARC, finalAnswers);
-    const dilrCorrect = evaluateSection(paper.sections.DILR, finalAnswers);
-    const qaCorrect = evaluateSection(paper.sections.QA, finalAnswers);
+    // Evaluate scorecard using CAT marking scheme
+    const varcResult = evaluateSection(paper.sections.VARC || [], finalAnswers);
+    const dilrResult = evaluateSection(paper.sections.DILR || [], finalAnswers);
+    const qaResult   = evaluateSection(paper.sections.QA || [],   finalAnswers);
 
     const totalQuestions = 
-      paper.sections.VARC.length + 
-      paper.sections.DILR.length + 
-      paper.sections.QA.length;
+      (paper.sections.VARC?.length || 0) + 
+      (paper.sections.DILR?.length || 0) + 
+      (paper.sections.QA?.length || 0);
 
-    const totalCorrect = varcCorrect + dilrCorrect + qaCorrect;
-    const accuracy = totalQuestions > 0 ? Math.round((totalCorrect / Object.keys(finalAnswers).length || 0) * 100) : 0;
-    const timeTaken = Math.round((Date.now() - examStartTimestamp.current) / 1000);
+    const totalCorrect = varcResult.correct + dilrResult.correct + qaResult.correct;
+    const totalWrong   = varcResult.wrong   + dilrResult.wrong   + qaResult.wrong;
+    const totalMarks   = varcResult.marks   + dilrResult.marks   + qaResult.marks;
+    const attempted    = Object.keys(finalAnswers).length;
+    const accuracy     = attempted > 0 ? Math.round((totalCorrect / attempted) * 100) : 0;
+    
+    // Percentile calculations
+    const yearPercentileData = percentileRegistry[paper.year] || percentileRegistry[2024];
+    const overallPercentile = interpolatePercentile(totalMarks, yearPercentileData.overall);
+    const varcPercentile = interpolatePercentile(varcResult.marks, yearPercentileData.VARC);
+    const dilrPercentile = interpolatePercentile(dilrResult.marks, yearPercentileData.DILR);
+    const qaPercentile = interpolatePercentile(qaResult.marks, yearPercentileData.QA);
+    
+    const timeTaken    = Math.round((Date.now() - examStartTimestamp.current) / 1000);
 
     const report = {
-      score: totalCorrect,
+      score: totalMarks,
+      correctCount: totalCorrect,
+      wrongCount: totalWrong,
       totalQuestions,
       accuracy,
+      percentile: overallPercentile,
       timeSpentSeconds: timeTaken,
       sections: {
-        VARC: { correct: varcCorrect, total: paper.sections.VARC.length },
-        DILR: { correct: dilrCorrect, total: paper.sections.DILR.length },
-        QA: { correct: qaCorrect, total: paper.sections.QA.length }
+        VARC: { 
+          ...varcResult,
+          percentile: varcPercentile,
+          posMarks: varcResult.mcqCorrect * 3 + varcResult.titaCorrect * 3,
+          negMarks: varcResult.mcqIncorrect * 1,
+        },
+        DILR: { 
+          ...dilrResult,
+          percentile: dilrPercentile,
+          posMarks: dilrResult.mcqCorrect * 3 + dilrResult.titaCorrect * 3,
+          negMarks: dilrResult.mcqIncorrect * 1,
+        },
+        QA:   { 
+          ...qaResult,
+          percentile: qaPercentile,
+          posMarks: qaResult.mcqCorrect * 3 + qaResult.titaCorrect * 3,
+          negMarks: qaResult.mcqIncorrect * 1,
+        }
       }
     };
 
     // Save to history in localStorage
     const savedAttempts = localStorage.getItem('svest_cat_pyq_attempts') || '[]';
+    const localAttemptId = String(Date.now());
     try {
       const attemptsList = JSON.parse(savedAttempts);
       attemptsList.unshift({
+        id: localAttemptId,
         paperId: paper.id,
         paperTitle: paper.title,
         submittedAt: new Date().toISOString(),
-        score: totalCorrect,
+        score: totalMarks,
+        correctCount: totalCorrect,
+        wrongCount: totalWrong,
         totalQuestions,
         accuracy,
-        timeSpentSeconds: timeTaken
+        percentile: overallPercentile,
+        timeSpentSeconds: timeTaken,
+        answers: finalAnswers,
       });
       localStorage.setItem('svest_cat_pyq_attempts', JSON.stringify(attemptsList));
     } catch (e) {
       console.error(e);
+    }
+
+    // Save to Supabase if user is logged in
+    if (user?.id) {
+      try {
+        const attemptPayload = {
+          user_id: user.id,
+          mock_id: paper.id,
+          mock_type: 'cat-pyq' as const,
+          score: totalMarks,
+          correct: totalCorrect,
+          incorrect: totalWrong,
+          unattempted: totalQuestions - attempted,
+          accuracy: accuracy,
+          time_taken: timeTaken,
+          total_questions: totalQuestions,
+          completed_at: new Date().toISOString(),
+          test_snapshot: {
+            questionIds: [
+              ...(paper.sections.VARC || []).map((q: any) => q.id),
+              ...(paper.sections.DILR || []).map((q: any) => q.id),
+              ...(paper.sections.QA || []).map((q: any) => q.id),
+            ],
+            testId: paper.id,
+            testName: paper.title,
+            mockType: 'cat-pyq',
+            answers: finalAnswers,
+            pyqYear: paper.year,
+            mcqCorrect: varcResult.mcqCorrect + dilrResult.mcqCorrect + qaResult.mcqCorrect,
+            mcqIncorrect: varcResult.mcqIncorrect + dilrResult.mcqIncorrect + qaResult.mcqIncorrect,
+            titaCorrect: varcResult.titaCorrect + dilrResult.titaCorrect + qaResult.titaCorrect,
+            titaIncorrect: varcResult.titaIncorrect + dilrResult.titaIncorrect + qaResult.titaIncorrect,
+            varcScore: varcResult.marks,
+            dilrScore: dilrResult.marks,
+            qaScore: qaResult.marks,
+            overallPercentile,
+            varcPercentile,
+            dilrPercentile,
+            qaPercentile,
+          },
+          pyq_year: paper.year,
+          mcq_correct: varcResult.mcqCorrect + dilrResult.mcqCorrect + qaResult.mcqCorrect,
+          mcq_incorrect: varcResult.mcqIncorrect + dilrResult.mcqIncorrect + qaResult.mcqIncorrect,
+          tita_correct: varcResult.titaCorrect + dilrResult.titaCorrect + qaResult.titaCorrect,
+          tita_incorrect: varcResult.titaIncorrect + dilrResult.titaIncorrect + qaResult.titaIncorrect,
+          varc_score: varcResult.marks,
+          dilr_score: dilrResult.marks,
+          qa_score: qaResult.marks,
+          overall_percentile: overallPercentile,
+          varc_percentile: varcPercentile,
+          dilr_percentile: dilrPercentile,
+          qa_percentile: qaPercentile,
+        };
+        await saveMockAttempt(attemptPayload);
+      } catch (err) {
+        console.error('[CatPyqExamPage] Failed to save attempt to Supabase:', err);
+      }
     }
 
     setScoreReport(report);
@@ -468,21 +704,6 @@ export default function CatPyqExamPage() {
     }
   };
 
-  const evaluateSection = (questions: any[], finalAnswers: Record<string, string>) => {
-    return questions.filter((q) => {
-      const userAns = (finalAnswers[q.id] || '').trim().toLowerCase();
-      const correctAns = (q.correctAnswer || '').trim().toLowerCase();
-      return userAns === correctAns;
-    }).length;
-  };
-
-  // Formatter for timer remaining
-  const formatTime = (secs: number) => {
-    const m = Math.floor(secs / 60);
-    const s = secs % 60;
-    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-  };
-
   // Convert statuses for palette renderer
   const getPaletteStatuses = () => {
     const pStatuses: Record<number, PyqQuestionStatus> = {};
@@ -492,30 +713,135 @@ export default function CatPyqExamPage() {
     return pStatuses;
   };
 
+  // Strengths and weaknesses generator
+  const performanceFeedback = useMemo(() => {
+    if (!scoreReport) return null;
+    const { VARC, DILR, QA } = scoreReport.sections;
+    
+    const sections = [
+      { name: 'VARC', percentile: VARC.percentile, accuracy: VARC.total - VARC.unattempted > 0 ? Math.round((VARC.correct / (VARC.total - VARC.unattempted)) * 100) : 0, attemptRate: Math.round(((VARC.total - VARC.unattempted) / VARC.total) * 100) },
+      { name: 'DILR', percentile: DILR.percentile, accuracy: DILR.total - DILR.unattempted > 0 ? Math.round((DILR.correct / (DILR.total - DILR.unattempted)) * 100) : 0, attemptRate: Math.round(((DILR.total - DILR.unattempted) / DILR.total) * 100) },
+      { name: 'QA', percentile: QA.percentile, accuracy: QA.total - QA.unattempted > 0 ? Math.round((QA.correct / (QA.total - QA.unattempted)) * 100) : 0, attemptRate: Math.round(((QA.total - QA.unattempted) / QA.total) * 100) },
+    ];
+
+    const sorted = [...sections].sort((a, b) => b.percentile - a.percentile || b.accuracy - a.accuracy);
+    const strongest = sorted[0];
+    const weakest = sorted[2];
+    const middle = sorted[1];
+
+    return {
+      strongest: {
+        name: strongest.name,
+        text: `${strongest.name} is your strongest section. You achieved ${strongest.percentile}%ile with ${strongest.accuracy}% accuracy.`
+      },
+      improve: {
+        name: middle.name,
+        text: `${middle.name} needs more consistency. Your accuracy is ${middle.accuracy}%, but your attempt rate is ${middle.attemptRate}%.`
+      },
+      workOn: {
+        name: weakest.name,
+        text: `${weakest.name} is your biggest area to work on. Your accuracy is ${weakest.accuracy}% and sectional percentile is ${weakest.percentile}%ile, currently lower than other sections.`
+      }
+    };
+  }, [scoreReport]);
+
+  // Topic-level stats
+  const topicPerformance = useMemo(() => {
+    if (!paper || !answers) return null;
+    const stats: Record<string, { correct: number; total: number; attempted: number }> = {};
+    
+    const allQs = [
+      ...(paper.sections.VARC || []),
+      ...(paper.sections.DILR || []),
+      ...(paper.sections.QA || []),
+    ];
+
+    allQs.forEach(q => {
+      const topic = q.topic;
+      if (!topic) return;
+      if (!stats[topic]) {
+        stats[topic] = { correct: 0, total: 0, attempted: 0 };
+      }
+      stats[topic].total++;
+      const userAns = answers[q.id];
+      if (userAns) {
+        stats[topic].attempted++;
+        if (userAns.trim().toLowerCase() === q.correctAnswer.trim().toLowerCase()) {
+          stats[topic].correct++;
+        }
+      }
+    });
+
+    const strong: string[] = [];
+    const average: string[] = [];
+    const needsWork: string[] = [];
+
+    Object.entries(stats).forEach(([topic, data]) => {
+      if (data.attempted === 0) {
+        needsWork.push(topic);
+      } else {
+        const acc = (data.correct / data.attempted) * 100;
+        if (acc >= 75) {
+          strong.push(topic);
+        } else if (acc >= 50) {
+          average.push(topic);
+        } else {
+          needsWork.push(topic);
+        }
+      }
+    });
+
+    return { strong, average, needsWork };
+  }, [paper, answers]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-55 dark:bg-gray-950 flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!paper) {
+    return (
+      <div className="min-h-screen bg-gray-55 dark:bg-gray-950 flex flex-col items-center justify-center p-4">
+        <AlertCircle className="text-red-500 mb-2" size={32} />
+        <span className="text-sm font-semibold text-gray-500">Question paper not found.</span>
+        <button onClick={() => navigate('/cat/pyqs')} className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold">
+          Return to Dashboard
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <div className="h-screen flex flex-col bg-white text-gray-900 select-none overflow-hidden">
+    <div className="h-screen flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-white select-none overflow-hidden transition-colors">
       
       {/* Top Header Panel */}
       <header className="bg-[#222] text-white px-4 py-2.5 flex items-center justify-between z-10">
         <h1 className="text-sm md:text-base font-bold tracking-tight">
-          {paper.title} - {currentSection}
+          {paper.title} {isSubmitted ? '· Results' : `- ${currentSection}`}
         </h1>
 
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1.5 font-mono text-sm md:text-base bg-black/40 px-3 py-1 rounded border border-gray-700">
-            <span className="text-xs text-gray-400 font-semibold uppercase">Time Left:</span>
-            <span className="font-bold text-amber-400">
-              {formatTime(isSectionalLock ? timeLeft : overallTimeLeft)}
-            </span>
-          </div>
+          {!isSubmitted && (
+            <div className="flex items-center gap-1.5 font-mono text-sm md:text-base bg-black/40 px-3 py-1 rounded border border-gray-700">
+              <span className="text-xs text-gray-400 font-semibold uppercase">Time Left:</span>
+              <span className="font-bold text-amber-400">
+                {formatTime(isSectionalLock ? timeLeft : overallTimeLeft)}
+              </span>
+            </div>
+          )}
 
-          <button
-            onClick={() => setShowCalculator(!showCalculator)}
-            title="Toggle Calculator"
-            className="p-1.5 rounded hover:bg-gray-800 transition-colors text-gray-300 hover:text-white"
-          >
-            <Calculator size={18} />
-          </button>
+          {!isSubmitted && (
+            <button
+              onClick={() => setShowCalculator(!showCalculator)}
+              title="Toggle Calculator"
+              className="p-1.5 rounded hover:bg-gray-800 transition-colors text-gray-300 hover:text-white"
+            >
+              <Calculator size={18} />
+            </button>
+          )}
 
           <button
             onClick={toggleFullscreen}
@@ -537,28 +863,57 @@ export default function CatPyqExamPage() {
           <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-6">
             <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">Practice Scorecard</h2>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{paper.title} Attempt Summary</p>
+                <h2 className="text-xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+                  <Trophy className="text-amber-500" size={22} />
+                  Practice Results Dashboard
+                </h2>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{paper.title} · CAT Marking Scheme (+3 / −1 / 0)</p>
               </div>
 
-              <div className="flex flex-wrap gap-5">
-                <div className="bg-gray-50 dark:bg-gray-800/60 border border-gray-150 dark:border-gray-800 rounded-xl px-5 py-3 text-center">
+              <div className="flex flex-wrap gap-3">
+                {/* Scaled Score */}
+                <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-xl px-5 py-3 text-center">
                   <span className="text-2xl font-black text-blue-600 dark:text-blue-400">
-                    {scoreReport?.score} / {scoreReport?.totalQuestions}
+                    {scoreReport?.score}
                   </span>
-                  <span className="block text-[9px] font-semibold text-gray-500 uppercase mt-0.5">Total Score</span>
+                  <span className="block text-[9px] font-semibold text-blue-500 uppercase mt-0.5">Scaled Score</span>
+                  <span className="block text-[8px] text-blue-400">out of {(scoreReport?.totalQuestions ?? 0) * 3}</span>
                 </div>
 
-                <div className="bg-gray-55 dark:bg-gray-800/60 border border-gray-150 dark:border-gray-800 rounded-xl px-5 py-3 text-center">
+                {/* Estimated Percentile */}
+                <div className="bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900 rounded-xl px-5 py-3 text-center">
+                  <span className="text-2xl font-black text-purple-600 dark:text-purple-400">
+                    {scoreReport?.percentile}<span className="text-sm">%ile</span>
+                  </span>
+                  <span className="block text-[9px] font-semibold text-purple-500 uppercase mt-0.5">Estimated CAT Percentile</span>
+                </div>
+
+                {/* Correct / Wrong */}
+                <div className="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900 rounded-xl px-5 py-3 text-center">
                   <span className="text-2xl font-black text-green-600 dark:text-green-400">
+                    {scoreReport?.correctCount}
+                  </span>
+                  <span className="block text-[9px] font-semibold text-green-500 uppercase mt-0.5">Correct</span>
+                </div>
+                <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-5 py-3 text-center">
+                  <span className="text-2xl font-black text-red-600 dark:text-red-400">
+                    {scoreReport?.wrongCount}
+                  </span>
+                  <span className="block text-[9px] font-semibold text-red-500 uppercase mt-0.5">Incorrect</span>
+                </div>
+
+                {/* Accuracy */}
+                <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl px-5 py-3 text-center">
+                  <span className="text-2xl font-black text-amber-600 dark:text-amber-400">
                     {scoreReport?.accuracy}%
                   </span>
-                  <span className="block text-[9px] font-semibold text-gray-500 uppercase mt-0.5">Accuracy</span>
+                  <span className="block text-[9px] font-semibold text-amber-500 uppercase mt-0.5">Accuracy</span>
                 </div>
 
-                <div className="bg-gray-55 dark:bg-gray-800/60 border border-gray-150 dark:border-gray-800 rounded-xl px-5 py-3 text-center">
-                  <span className="text-2xl font-black text-gray-900 dark:text-white font-mono">
-                    {Math.floor(scoreReport?.timeSpentSeconds / 60)}m {scoreReport?.timeSpentSeconds % 60}s
+                {/* Time */}
+                <div className="bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-800 rounded-xl px-5 py-3 text-center">
+                  <span className="text-2xl font-black text-gray-700 dark:text-white font-mono">
+                    {Math.floor((scoreReport?.timeSpentSeconds ?? 0) / 60)}m {(scoreReport?.timeSpentSeconds ?? 0) % 60}s
                   </span>
                   <span className="block text-[9px] font-semibold text-gray-500 uppercase mt-0.5">Time Taken</span>
                 </div>
@@ -575,20 +930,208 @@ export default function CatPyqExamPage() {
 
           {/* Section Breakdown & Review Lists */}
           <div className="flex-1 max-w-5xl w-full mx-auto p-5 overflow-y-auto space-y-6">
-            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Sectional Breakdown</h3>
-            <div className="grid sm:grid-cols-3 gap-4">
-              {Object.entries(scoreReport?.sections || {}).map(([sec, data]: any) => (
-                <div key={sec} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 flex justify-between items-center shadow-sm">
-                  <div>
-                    <h4 className="font-bold text-sm text-gray-900 dark:text-white">{sec}</h4>
-                    <span className="text-[10px] text-gray-500">Correct answers</span>
+            
+            {/* Sectional Results Cards */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Sectional Performance</h3>
+              <div className="grid sm:grid-cols-3 gap-4">
+                {Object.entries(scoreReport?.sections || {}).map(([sec, data]: any) => (
+                  <div key={sec} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div className="flex justify-between items-center mb-3">
+                        <h4 className="font-extrabold text-sm text-gray-950 dark:text-gray-50">{sec}</h4>
+                        <span className="text-xs font-black text-purple-600 dark:text-purple-400 font-mono bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded">
+                          {data.percentile}%ile
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs mb-3 border-b border-gray-100 dark:border-gray-800 pb-2.5">
+                        <div className="text-gray-500">Correct: <strong className="text-green-600 font-bold">{data.correct}</strong></div>
+                        <div className="text-gray-500">Incorrect: <strong className="text-red-500 font-bold">{data.wrong}</strong></div>
+                        <div className="text-gray-500">Skipped: <strong className="text-gray-600 dark:text-gray-300 font-bold">{data.unattempted}</strong></div>
+                        <div className="text-gray-500">Accuracy: <strong className="text-amber-500 font-bold">{data.total - data.unattempted > 0 ? Math.round((data.correct / (data.total - data.unattempted)) * 100) : 0}%</strong></div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center text-[10px] uppercase font-bold text-gray-400">
+                      <span>Score:</span>
+                      <span className={`font-black text-sm ${data.marks >= 0 ? 'text-blue-600 dark:text-blue-400' : 'text-red-500'}`}>
+                        {data.marks} / {data.total * 3}
+                      </span>
+                    </div>
                   </div>
-                  <span className="font-extrabold text-base text-blue-600 dark:text-blue-400">
-                    {data.correct} / {data.total}
-                  </span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
+
+            {/* Score Breakdown Table */}
+            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm space-y-4">
+              <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Score Calculation Breakdown</div>
+              <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-800">
+                <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800 text-xs text-left">
+                  <thead className="bg-gray-50 dark:bg-gray-850">
+                    <tr>
+                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300">Section</th>
+                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300 text-center">Correct MCQs (+3)</th>
+                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300 text-center">Correct TITA (+3)</th>
+                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300 text-center">MCQ Penalty (-1)</th>
+                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300 text-right">Sectional Score</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-150 dark:divide-gray-800">
+                    {['VARC', 'DILR', 'QA'].map((sec) => {
+                      const data = scoreReport.sections[sec];
+                      return (
+                        <tr key={sec} className="hover:bg-gray-50/50 dark:hover:bg-gray-850/30">
+                          <td className="px-4 py-3.5 font-extrabold text-gray-950 dark:text-gray-50">{sec}</td>
+                          <td className="px-4 py-3.5 text-center font-semibold text-green-600">+{data.mcqCorrect * 3} ({data.mcqCorrect} Qs)</td>
+                          <td className="px-4 py-3.5 text-center font-semibold text-green-600">+{data.titaCorrect * 3} ({data.titaCorrect} Qs)</td>
+                          <td className="px-4 py-3.5 text-center font-semibold text-red-500">-{data.mcqIncorrect * 1} ({data.mcqIncorrect} Qs)</td>
+                          <td className="px-4 py-3.5 text-right font-black text-gray-950 dark:text-gray-50">{data.marks}</td>
+                        </tr>
+                      );
+                    })}
+                    <tr className="bg-gray-50/80 dark:bg-gray-850/50 font-black">
+                      <td className="px-4 py-4 uppercase">Overall Score</td>
+                      <td colSpan={3} className="px-4 py-4 text-right text-gray-500 dark:text-gray-400 font-bold">Estimated Percentile: {scoreReport.percentile}%ile</td>
+                      <td className="px-4 py-4 text-right text-blue-600 dark:text-blue-400 text-sm font-black">{scoreReport.score}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Performance Comparison Visualizations */}
+            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm space-y-6">
+              <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Sectional Score & Percentile Chart</div>
+              <div className="space-y-5">
+                {/* Score Chart */}
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-gray-400">Sectional Scores Compared</div>
+                  <div className="grid grid-cols-3 gap-4">
+                    {['VARC', 'DILR', 'QA'].map((sec) => {
+                      const marks = scoreReport.sections[sec].marks;
+                      const total = scoreReport.sections[sec].total * 3;
+                      const pct = Math.max(0, (marks / total) * 100);
+                      return (
+                        <div key={sec} className="bg-gray-50 dark:bg-gray-850 rounded-xl p-3 border border-gray-150 dark:border-gray-800">
+                          <div className="flex justify-between items-center text-xs font-bold mb-1.5">
+                            <span>{sec}</span>
+                            <span>{marks} / {total} marks</span>
+                          </div>
+                          <div className="w-full bg-gray-200 dark:bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div className="bg-blue-600 h-full rounded-full" style={{ width: `${pct}%` }} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Percentile Chart */}
+                <div className="space-y-2">
+                  <div className="text-xs font-semibold text-gray-400">Sectional Percentiles Compared</div>
+                  <div className="grid grid-cols-3 gap-4">
+                    {['VARC', 'DILR', 'QA'].map((sec) => {
+                      const pctVal = scoreReport.sections[sec].percentile;
+                      return (
+                        <div key={sec} className="bg-gray-50 dark:bg-gray-850 rounded-xl p-3 border border-gray-150 dark:border-gray-800">
+                          <div className="flex justify-between items-center text-xs font-bold mb-1.5">
+                            <span>{sec}</span>
+                            <span className="text-purple-600 dark:text-purple-400">{pctVal}%ile</span>
+                          </div>
+                          <div className="w-full bg-gray-200 dark:bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div className="bg-purple-600 h-full rounded-full" style={{ width: `${pctVal}%` }} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Your Performance Section */}
+            {performanceFeedback && (
+              <div className="grid md:grid-cols-3 gap-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm">
+                {/* Strongest */}
+                <div className="border border-green-200/50 dark:border-green-950/40 bg-green-50/20 dark:bg-green-950/10 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
+                    <span className="text-xs font-bold text-green-700 dark:text-green-400 uppercase tracking-wider">🟢 Your Strength</span>
+                  </div>
+                  <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-semibold">
+                    {performanceFeedback.strongest.text}
+                  </p>
+                </div>
+                {/* Improve */}
+                <div className="border border-amber-200/50 dark:border-amber-950/40 bg-amber-50/20 dark:bg-amber-950/10 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">🟡 Areas to Improve</span>
+                  </div>
+                  <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-semibold">
+                    {performanceFeedback.improve.text}
+                  </p>
+                </div>
+                {/* Work On */}
+                <div className="border border-red-200/50 dark:border-red-950/40 bg-red-50/20 dark:bg-red-950/10 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
+                    <span className="text-xs font-bold text-red-700 dark:text-red-400 uppercase tracking-wider">🔴 Work On</span>
+                  </div>
+                  <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-semibold">
+                    {performanceFeedback.workOn.text}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Topic Performance Section */}
+            {topicPerformance && (
+              <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm space-y-4">
+                <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider font-extrabold">Topic-Level Performance</div>
+                <div className="grid sm:grid-cols-3 gap-6">
+                  {/* Strong */}
+                  <div>
+                    <div className="text-xs font-extrabold text-green-600 dark:text-green-400 mb-2.5 flex items-center gap-1.5">
+                      <Check size={14} className="stroke-[3px]" /> Strong Topics
+                    </div>
+                    {topicPerformance.strong.length === 0 ? (
+                      <div className="text-xs text-gray-400 italic">None</div>
+                    ) : (
+                      <ul className="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 font-semibold list-none pl-0">
+                        {topicPerformance.strong.map(t => <li key={t} className="flex items-center gap-1.5">✓ {t}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                  {/* Average */}
+                  <div>
+                    <div className="text-xs font-extrabold text-blue-600 dark:text-blue-400 mb-2.5 flex items-center gap-1.5">
+                      <span className="font-mono text-sm leading-none">~</span> Average Topics
+                    </div>
+                    {topicPerformance.average.length === 0 ? (
+                      <div className="text-xs text-gray-400 italic">None</div>
+                    ) : (
+                      <ul className="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 font-semibold list-none pl-0">
+                        {topicPerformance.average.map(t => <li key={t} className="flex items-center gap-1.5">~ {t}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                  {/* Needs Work */}
+                  <div>
+                    <div className="text-xs font-extrabold text-red-600 dark:text-red-400 mb-2.5 flex items-center gap-1.5">
+                      <span className="font-mono text-sm leading-none">!</span> Needs Work
+                    </div>
+                    {topicPerformance.needsWork.length === 0 ? (
+                      <div className="text-xs text-gray-400 italic">None</div>
+                    ) : (
+                      <ul className="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 font-semibold list-none pl-0">
+                        {topicPerformance.needsWork.map(t => <li key={t} className="flex items-center gap-1.5">! {t}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Answer Key Review Details */}
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm overflow-hidden">
@@ -621,34 +1164,47 @@ export default function CatPyqExamPage() {
                   const userAns = answers[q.id] || '';
                   const correctAns = q.correctAnswer;
                   const isCorrect = userAns.trim().toLowerCase() === correctAns.trim().toLowerCase();
+                  const isAttempted = !!userAns;
+                  const qMarks = !isAttempted ? 0 : isCorrect ? 3 : q.type === 'mcq' ? -1 : 0;
                   
                   return (
                     <div key={q.id} className="p-5 space-y-4">
                       <div className="flex justify-between items-start gap-3">
-                        <span className="font-extrabold text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-1 rounded">
-                          Question {index + 1}
-                        </span>
-                        
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                          isCorrect 
-                            ? 'bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400 border border-green-200/20' 
-                            : userAns 
-                            ? 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200/20'
-                            : 'bg-gray-50 dark:bg-gray-800 text-gray-400 border border-gray-200 dark:border-gray-700'
-                        }`}>
-                          {isCorrect ? 'Correct' : userAns ? 'Incorrect' : 'Unanswered'}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-extrabold text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-1 rounded">
+                            Q{index + 1}
+                          </span>
+                          <span className="text-[9px] font-bold uppercase text-gray-400">{q.type === 'tita' ? 'TITA' : 'MCQ'} · {q.topic}</span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <span className={`text-[11px] font-black px-2 py-0.5 rounded font-mono ${
+                            qMarks > 0 ? 'bg-green-100 dark:bg-green-950/50 text-green-700 dark:text-green-400'
+                            : qMarks < 0 ? 'bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-500'
+                          }`}>
+                            {qMarks > 0 ? `+${qMarks}` : qMarks}
+                          </span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            isCorrect 
+                              ? 'bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400 border border-green-200/20' 
+                              : isAttempted 
+                              ? 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200/20'
+                              : 'bg-gray-50 dark:bg-gray-800 text-gray-400 border border-gray-200 dark:border-gray-700'
+                          }`}>
+                            {isCorrect ? 'Correct' : isAttempted ? 'Incorrect' : 'Skipped'}
+                          </span>
+                        </div>
                       </div>
 
                       {q.passage && (
-                        <div className="bg-gray-55 dark:bg-gray-850 p-4 rounded-lg border border-gray-150 dark:border-gray-800 text-xs text-gray-600 dark:text-gray-400 max-h-[150px] overflow-y-auto">
+                        <div className="bg-gray-50 dark:bg-gray-850 p-4 rounded-lg border border-gray-150 dark:border-gray-800 text-xs text-gray-600 dark:text-gray-400 max-h-[150px] overflow-y-auto">
                           {q.passage}
                         </div>
                       )}
 
-                      <p className="text-sm font-bold text-gray-800 dark:text-gray-200">{q.questionText}</p>
+                      <p className="text-sm font-bold text-gray-800 dark:text-gray-200 leading-snug">{q.questionText}</p>
 
-                      {/* Options or Answer Input */}
                       {q.type === 'mcq' ? (
                         <div className="grid sm:grid-cols-2 gap-3 text-xs">
                           {q.options.map((opt: any) => {
@@ -660,7 +1216,7 @@ export default function CatPyqExamPage() {
                                 key={opt.id} 
                                 className={`p-3 border rounded-xl flex items-start gap-2.5 ${
                                   isCorrectOpt 
-                                    ? 'bg-green-50/50 dark:bg-green-950/20 border-green-400 text-green-700 dark:text-green-400' 
+                                    ? 'bg-green-50/50 dark:bg-green-950/20 border-green-400 text-green-700 dark:text-green-400 font-semibold' 
                                     : isUserPicked 
                                     ? 'bg-red-50/50 dark:bg-red-950/20 border-red-400 text-red-700 dark:text-red-400' 
                                     : 'border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400'
@@ -673,13 +1229,12 @@ export default function CatPyqExamPage() {
                           })}
                         </div>
                       ) : (
-                        <div className="text-xs space-y-2">
+                        <div className="text-xs space-y-2 bg-gray-50 dark:bg-gray-850 p-3 rounded-lg border border-gray-200 dark:border-gray-800">
                           <div>Your Answer: <strong className={isCorrect ? 'text-green-600' : 'text-red-500'}>{userAns || 'None'}</strong></div>
                           <div>Correct Answer: <strong className="text-green-600">{correctAns}</strong></div>
                         </div>
                       )}
 
-                      {/* Explanation */}
                       {q.explanation && (
                         <div className="bg-blue-50/30 dark:bg-blue-950/10 border border-blue-100/50 dark:border-blue-950/40 rounded-xl p-4 text-xs text-gray-600 dark:text-gray-400">
                           <strong className="text-blue-600 dark:text-blue-400 block mb-1">Explanation:</strong>
@@ -703,30 +1258,30 @@ export default function CatPyqExamPage() {
             {/* Split Pane: Passages on Left, Questions/Options on Right */}
             <div className="flex-1 flex flex-col sm:flex-row overflow-hidden min-h-0">
               
-              {/* Left Pane - Passage (Render active passage for set questions) */}
+              {/* Left Pane - Passage */}
               {activePassage ? (
-                <div className="w-full sm:w-[50%] h-[50%] sm:h-full border-r border-[#c6cbd9] overflow-y-auto p-5 text-sm leading-relaxed text-gray-800 bg-[#f9fafc] border-b sm:border-b-0">
-                  <div className="border-b border-gray-200 pb-2.5 mb-4">
-                    <span className="font-extrabold text-xs text-blue-600 uppercase tracking-wider">Passage / Caselet Info</span>
+                <div className="w-full sm:w-[50%] h-[50%] sm:h-full border-r border-[#c6cbd9] dark:border-gray-800 overflow-y-auto p-5 text-sm leading-relaxed text-gray-800 bg-[#f9fafc] dark:bg-gray-900 border-b sm:border-b-0">
+                  <div className="border-b border-gray-200 dark:border-gray-800 pb-2.5 mb-4">
+                    <span className="font-extrabold text-xs text-blue-600 dark:text-blue-400 uppercase tracking-wider">Passage / Caselet Info</span>
                   </div>
-                  <FormattedText text={activePassage} className="text-gray-800 font-medium" />
+                  <FormattedText text={activePassage} className="text-gray-800 dark:text-gray-200 font-medium" />
                 </div>
               ) : null}
 
               {/* Right Pane - Question Text & Answer Inputs */}
-              <div className={`flex-1 h-full overflow-y-auto p-5 bg-white ${!activePassage ? 'max-w-3xl mx-auto w-full' : ''}`}>
-                <div className="border-b border-gray-150 pb-2 mb-4 flex justify-between items-center">
-                  <span className="font-black text-sm text-[#0f2d59]">
+              <div className={`flex-1 h-full overflow-y-auto p-5 bg-white dark:bg-gray-950 ${!activePassage ? 'max-w-3xl mx-auto w-full' : ''}`}>
+                <div className="border-b border-gray-150 dark:border-gray-800 pb-2 mb-4 flex justify-between items-center">
+                  <span className="font-black text-sm text-[#0f2d59] dark:text-blue-400">
                     Question No. {currentIndex + 1}
                   </span>
-                  <span className="text-[10px] text-gray-400 font-bold uppercase font-mono bg-gray-100 px-2 py-0.5 rounded">
+                  <span className="text-[10px] text-gray-400 font-bold uppercase font-mono bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">
                     {currentQuestion?.type === 'mcq' ? 'MCQ (Multiple Choice)' : 'TITA (Type In The Answer)'}
                   </span>
                 </div>
 
                 <div className="space-y-6">
                   {/* Question Text */}
-                  <div className="text-base font-bold text-gray-900 leading-snug">
+                  <div className="text-base font-bold text-gray-900 dark:text-white leading-snug">
                     <FormattedText text={currentQuestion?.questionText} />
                   </div>
 
@@ -741,14 +1296,14 @@ export default function CatPyqExamPage() {
                             onClick={() => selectOption(opt.id)}
                             className={`w-full text-left p-3.5 border rounded-xl flex items-start gap-3 transition-all ${
                               isSelected
-                                ? 'bg-blue-50/50 border-blue-500 text-blue-800 font-bold shadow-sm ring-1 ring-blue-500'
-                                : 'border-gray-200 hover:border-gray-300 text-gray-700 hover:bg-gray-50'
+                                ? 'bg-blue-50/50 border-blue-500 text-blue-800 dark:text-blue-300 font-bold shadow-sm ring-1 ring-blue-500'
+                                : 'border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900'
                             }`}
                           >
                             <span className={`w-5 h-5 rounded-full flex items-center justify-center border text-[11px] font-black uppercase shrink-0 ${
                               isSelected 
                                 ? 'bg-blue-600 border-blue-600 text-white' 
-                                : 'border-gray-300 text-gray-500 bg-white'
+                                : 'border-gray-300 text-gray-500 bg-white dark:bg-gray-850'
                             }`}>
                               {opt.id}
                             </span>
@@ -768,23 +1323,23 @@ export default function CatPyqExamPage() {
                           value={titaInput}
                           readOnly
                           placeholder="Your answer"
-                          className="flex-1 border-2 border-gray-300 focus:border-blue-500 rounded-xl px-4 py-3 font-mono text-base font-bold text-gray-900 bg-gray-50 shadow-inner outline-none text-center"
+                          className="flex-1 border-2 border-gray-300 dark:border-gray-700 focus:border-blue-500 rounded-xl px-4 py-3 font-mono text-base font-bold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900 shadow-inner outline-none text-center"
                         />
                         <button
                           onClick={clearResponse}
-                          className="border border-gray-300 hover:bg-gray-55 px-4 rounded-xl text-xs font-bold text-gray-600"
+                          className="border border-gray-300 dark:border-gray-700 hover:bg-gray-55 dark:hover:bg-gray-900 px-4 rounded-xl text-xs font-bold text-gray-600 dark:text-gray-400"
                         >
                           Clear
                         </button>
                       </div>
 
                       {/* On-Screen Keyboard */}
-                      <div className="grid grid-cols-4 gap-1.5 bg-[#e1e5ed] p-2.5 rounded-xl border border-gray-200 shadow-sm select-none">
+                      <div className="grid grid-cols-4 gap-1.5 bg-[#e1e5ed] dark:bg-gray-900 p-2.5 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm select-none">
                         {['1', '2', '3', '-'].map((key) => (
                           <button 
                             key={key} 
                             onClick={() => handleTitaKey(key)}
-                            className="bg-white hover:bg-gray-50 text-gray-800 font-black text-sm py-2.5 rounded-lg border border-gray-300/80 active:scale-95 transition-all"
+                            className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-white font-black text-sm py-2.5 rounded-lg border border-gray-300/80 dark:border-gray-700 active:scale-95 transition-all animate-none"
                           >
                             {key}
                           </button>
@@ -793,7 +1348,7 @@ export default function CatPyqExamPage() {
                           <button 
                             key={key} 
                             onClick={() => handleTitaKey(key)}
-                            className="bg-white hover:bg-gray-50 text-gray-800 font-black text-sm py-2.5 rounded-lg border border-gray-300/80 active:scale-95 transition-all"
+                            className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-white font-black text-sm py-2.5 rounded-lg border border-gray-300/80 dark:border-gray-700 active:scale-95 transition-all animate-none"
                           >
                             {key}
                           </button>
@@ -802,7 +1357,7 @@ export default function CatPyqExamPage() {
                           <button 
                             key={key} 
                             onClick={() => handleTitaKey(key)}
-                            className="bg-white hover:bg-gray-50 text-gray-800 font-black text-sm py-2.5 rounded-lg border border-gray-300/80 active:scale-95 transition-all"
+                            className="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-white font-black text-sm py-2.5 rounded-lg border border-gray-300/80 dark:border-gray-700 active:scale-95 transition-all animate-none"
                           >
                             {key}
                           </button>
@@ -830,17 +1385,17 @@ export default function CatPyqExamPage() {
             </div>
 
             {/* Bottom Exam Footer Controls */}
-            <div className="bg-[#f0f4f8] border-t border-[#c6cbd9] px-4 py-3 flex items-center justify-between z-10 select-none">
+            <div className="bg-[#f0f4f8] dark:bg-gray-900 border-t border-[#c6cbd9] dark:border-gray-800 px-4 py-3 flex items-center justify-between z-10 select-none">
               <div className="flex items-center gap-3">
                 <button
                   onClick={markForReview}
-                  className="bg-white hover:bg-gray-50 border border-gray-300 hover:border-gray-400 text-gray-700 font-bold text-xs px-4 py-2.5 rounded-md shadow-sm transition-all"
+                  className="bg-white dark:bg-gray-850 hover:bg-gray-50 dark:hover:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:border-gray-400 text-gray-700 dark:text-gray-300 font-bold text-xs px-4 py-2.5 rounded-md shadow-sm transition-all"
                 >
                   Mark for Review & Next
                 </button>
                 <button
                   onClick={clearResponse}
-                  className="bg-white hover:bg-gray-50 border border-gray-300 hover:border-gray-400 text-gray-700 font-bold text-xs px-4 py-2.5 rounded-md shadow-sm transition-all"
+                  className="bg-white dark:bg-gray-850 hover:bg-gray-50 dark:hover:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:border-gray-400 text-gray-700 dark:text-gray-300 font-bold text-xs px-4 py-2.5 rounded-md shadow-sm transition-all"
                 >
                   Clear Response
                 </button>
@@ -849,7 +1404,7 @@ export default function CatPyqExamPage() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={saveAndNext}
-                  className="bg-[#1c3c6b] hover:bg-[#163056] text-white font-bold text-xs px-5 py-2.5 rounded-md shadow transition-all"
+                  className="bg-[#1c3c6b] hover:bg-[#163056] text-white font-bold text-xs px-5 py-2.5 rounded-md shadow transition-all border-none"
                 >
                   Save & Next
                 </button>
@@ -865,13 +1420,13 @@ export default function CatPyqExamPage() {
           </div>
 
           {/* Right Sidebar - Status & Palette Panel */}
-          <aside className="w-full md:w-[260px] border-l border-[#c6cbd9] flex flex-col z-10 shrink-0 bg-white">
+          <aside className="w-full md:w-[260px] border-l border-[#c6cbd9] dark:border-gray-800 flex flex-col z-10 shrink-0 bg-white dark:bg-gray-950">
             
-            {/* Section Lock Controller / Mode selector */}
-            <div className="p-3 bg-gray-50 border-b border-[#e6e6e6]">
-              <div className="flex justify-between items-center">
-                <span className="text-[10px] font-bold text-gray-500 uppercase">Test Mode:</span>
-                <span className="text-[11px] font-bold text-blue-600">
+            {/* Section Lock Controller */}
+            <div className="p-3 bg-gray-50 dark:bg-gray-900 border-b border-[#e6e6e6] dark:border-gray-800">
+              <div className="flex justify-between items-center text-xs">
+                <span className="font-bold text-gray-500 uppercase">Test Mode:</span>
+                <span className="font-bold text-blue-600 dark:text-blue-400">
                   {isSectionalLock ? 'Standard CAT' : 'Free Practice'}
                 </span>
               </div>
@@ -881,14 +1436,14 @@ export default function CatPyqExamPage() {
                     setIsSectionalLock(!isSectionalLock);
                   }
                 }}
-                className="w-full mt-2 border border-gray-300 bg-white hover:bg-gray-50 text-[10px] font-bold py-1.5 rounded transition-all text-gray-600"
+                className="w-full mt-2 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-850 hover:bg-gray-50 dark:hover:bg-gray-800 text-[10px] font-bold py-1.5 rounded transition-all text-gray-600 dark:text-gray-300"
               >
                 Switch to {!isSectionalLock ? 'Standard CAT' : 'Free Practice'}
               </button>
             </div>
 
             {/* Section tabs */}
-            <div className="grid grid-cols-3 bg-[#e6e6e6] p-1 border-b border-[#cccccc] select-none">
+            <div className="grid grid-cols-3 bg-[#e6e6e6] dark:bg-gray-900 p-1 border-b border-[#cccccc] dark:border-gray-800 select-none">
               {['VARC', 'DILR', 'QA'].map((sec) => {
                 const isActive = currentSection === sec;
                 return (
@@ -897,8 +1452,8 @@ export default function CatPyqExamPage() {
                     onClick={() => handleSectionSwitch(sec as any)}
                     className={`py-2 text-[11px] font-black tracking-wide rounded transition-all ${
                       isActive 
-                        ? 'bg-[#1c3c6b] text-white shadow-sm' 
-                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-300'
+                        ? 'bg-[#1c3c6b] text-white shadow-sm border-none' 
+                        : 'text-gray-700 dark:text-gray-350 hover:text-gray-900 dark:hover:text-white hover:bg-gray-300 dark:hover:bg-gray-800 border-none'
                     }`}
                   >
                     {sec}
@@ -907,7 +1462,7 @@ export default function CatPyqExamPage() {
               })}
             </div>
 
-            {/* Custom shaped question palette and legend component */}
+            {/* Question palette */}
             <div className="flex-1 overflow-hidden">
               <CatPyqPalette
                 questionsCount={activeSectionQuestions.length}

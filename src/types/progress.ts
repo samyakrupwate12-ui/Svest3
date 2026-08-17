@@ -5,6 +5,7 @@ export type MockType =
   | 'nism-ra'
   | 'nism-mf'
   | 'cat-sprint'
+  | 'cat-pyq'
   | 'sectional'
   | 'full-mock';
 
@@ -31,6 +32,22 @@ export interface TestSnapshot {
   dilrSetId?: string;
   qaQuestionIds?: string[];
   vaQuestionIds?: string[];
+  statuses?: Record<string, string>;
+  timeSpentSeconds?: Record<string, number>;
+
+  // ── CAT PYQ-specific (also stored in dedicated columns) ──
+  pyqYear?: number;
+  mcqCorrect?: number;
+  mcqIncorrect?: number;
+  titaCorrect?: number;
+  titaIncorrect?: number;
+  varcScore?: number;
+  dilrScore?: number;
+  qaScore?: number;
+  overallPercentile?: number;
+  varcPercentile?: number;
+  dilrPercentile?: number;
+  qaPercentile?: number;
 }
 
 // ── mock_attempts ────────────────────────────────────────────
@@ -51,6 +68,20 @@ export interface MockAttemptRow {
   completed_at: string;
   test_snapshot: TestSnapshot;
   created_at: string;
+
+  // CAT PYQ dedicated columns (nullable for non-PYQ attempts)
+  pyq_year?: number | null;
+  mcq_correct?: number | null;
+  mcq_incorrect?: number | null;
+  tita_correct?: number | null;
+  tita_incorrect?: number | null;
+  varc_score?: number | null;
+  dilr_score?: number | null;
+  qa_score?: number | null;
+  overall_percentile?: number | null;
+  varc_percentile?: number | null;
+  dilr_percentile?: number | null;
+  qa_percentile?: number | null;
 }
 
 /** Payload for inserting a new row into `mock_attempts`. */
@@ -66,7 +97,21 @@ export interface MockAttemptInsert {
   time_taken: number;
   total_questions: number;
   completed_at: string;
-  test_snapshot: TestSnapshot;
+  test_snapshot: TestSnapshot | Record<string, unknown>;
+
+  // CAT PYQ dedicated columns (optional)
+  pyq_year?: number;
+  mcq_correct?: number;
+  mcq_incorrect?: number;
+  tita_correct?: number;
+  tita_incorrect?: number;
+  varc_score?: number;
+  dilr_score?: number;
+  qa_score?: number;
+  overall_percentile?: number;
+  varc_percentile?: number;
+  dilr_percentile?: number;
+  qa_percentile?: number;
 }
 
 // ── daily_sprint_progress ────────────────────────────────────
@@ -80,6 +125,7 @@ export interface SprintProgressRow {
   score: number;
   completed_at: string;
   created_at: string;
+  attempt_id?: string | null;
 }
 
 /** Payload for upserting into `daily_sprint_progress`. */
@@ -89,4 +135,5 @@ export interface SprintProgressUpsert {
   completed: boolean;
   score: number;
   completed_at: string;
+  attempt_id?: string | null;
 }
