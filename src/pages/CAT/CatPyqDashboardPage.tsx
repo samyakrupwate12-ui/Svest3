@@ -92,6 +92,9 @@ export default function CatPyqDashboardPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+      <title>CAT Previous Year Papers (PYQs) | SVEST</title>
+      <meta name="robots" content="noindex, nofollow" />
+      <link rel="canonical" href="https://www.svest.in/cat/pyqs" />
       <Navbar backTo="/cat" title="CAT PYQs" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">

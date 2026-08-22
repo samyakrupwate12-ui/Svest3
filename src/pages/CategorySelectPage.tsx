@@ -49,6 +49,9 @@ export default function CategorySelectPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+      <title>Choose Your Preparation Track | SVEST</title>
+      <meta name="robots" content="noindex, nofollow" />
+      <link rel="canonical" href="https://www.svest.in/select" />
       <Navbar />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">

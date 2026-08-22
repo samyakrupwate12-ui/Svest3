@@ -42,6 +42,10 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex transition-colors">
+      <title>Sign In / Register | SVEST Mock Test Platform</title>
+      <meta name="description" content="Access your SVEST account to practice CAT daily sprints and attempt exam-accurate NISM series mock tests." />
+      <link rel="canonical" href="https://www.svest.in/login" />
+
       {/* Left Panel — intentionally kept on a fixed gradient in both themes */}
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 flex-col justify-between p-12">
         <div className="flex items-center gap-3">
@@ -50,10 +54,10 @@ export default function LoginPage() {
         </div>
 
         <div>
-          <h1 className="text-4xl font-bold text-white leading-tight mb-6">
+          <div className="text-4xl font-bold text-white leading-tight mb-6">
             Prepare Smarter.<br />
             <span className="text-blue-300">Perform Better.</span>
-          </h1>
+          </div>
           <p className="text-blue-200 text-lg mb-10 leading-relaxed">
             SVEST is a modern exam preparation platform built for CAT aspirants and NISM certification candidates. Practice Daily Sprints, take mock tests, and track your performance.
           </p>
@@ -90,9 +94,9 @@ export default function LoginPage() {
           </div>
 
           <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-8 shadow-sm dark:shadow-none">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
               {isLogin ? 'Welcome back' : 'Create account'}
-            </h2>
+            </h1>
             <p className="text-gray-500 dark:text-gray-400 mb-8 text-sm">
               {isLogin ? 'Sign in to continue your preparation' : 'Create your account to get started'}
             </p>

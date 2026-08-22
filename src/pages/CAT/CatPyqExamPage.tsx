@@ -816,6 +816,9 @@ export default function CatPyqExamPage() {
 
   return (
     <div className="h-screen flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-white select-none overflow-hidden transition-colors">
+      <title>{paper?.title ? `${paper.title} | SVEST` : 'CAT PYQ Practice | SVEST'}</title>
+      <meta name="robots" content="noindex, nofollow" />
+      <link rel="canonical" href={`https://www.svest.in/cat/pyq/${paperId}`} />
       
       {/* Top Header Panel */}
       <header className="bg-[#222] text-white px-4 py-2.5 flex items-center justify-between z-10">

@@ -394,6 +394,9 @@ export default function ExamPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white flex flex-col">
+      <title>{series?.name ? `${series.name} | SVEST` : 'Mock Test Player | SVEST'}</title>
+      <meta name="robots" content="noindex, nofollow" />
+      <link rel="canonical" href={`https://www.svest.in/exam/${testId}`} />
       <header className="bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-3 min-w-0">
           <button onClick={() => setShowNav(true)} className="lg:hidden p-1.5 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400">

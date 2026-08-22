@@ -1,18 +1,126 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import {
   TrendingUp, Clock, BookOpen, Target, ChartBar as BarChart2, Shield, ChevronRight,
-  Mail, ArrowRight, CircleCheck as CheckCircle2, Zap, Flame, Sun, Moon,
+  Mail, ArrowRight, CircleCheck as CheckCircle2, Zap, Flame, Sun, Moon, ChevronDown, ChevronUp
 } from 'lucide-react';
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SVEST",
+  "url": "https://www.svest.in",
+  "logo": "https://www.svest.in/logo.png",
+  "sameAs": [
+    "https://www.youtube.com/placeholder-svest",
+    "https://x.com/placeholder-svest",
+    "https://www.linkedin.com/placeholder-svest",
+    "https://www.instagram.com/placeholder-svest",
+    "https://www.facebook.com/placeholder-svest"
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is SVEST and is it free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SVEST is a modern exam preparation platform designed for CAT aspirants and finance professionals preparing for NISM certification exams. The platform is completely free, offering mock tests, study modes, and performance tracking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which NISM certification modules are covered on SVEST?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SVEST covers top NISM certification exams including NISM Series XV Research Analyst, NISM Series V-A Mutual Fund Distributor, NISM Series VIII Equity Derivatives, and NISM Series X-A Investment Adviser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SVEST use real exam timing and negative marking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, mock tests on SVEST emulate the actual test environment with exact exam durations (e.g., 120 minutes) and the standard 25% negative marking scheme to help you practice pacing and precision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the CAT Daily Sprint work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CAT Daily Sprint delivers a structured set of 16 hand-picked questions every day: 4 Verbal Ability & Reading Comprehension (VARC), 1 Data Interpretation & Logical Reasoning (DILR) set, and 8 Quantitative Ability (QA) questions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I track my test score history and performance progress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every practice and mock test attempt is saved locally or synced with your account. You can review section-wise accuracy, time taken, passing rate, and progress graphs over time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is SVEST mobile-friendly and optimized for smartphones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. SVEST is designed with responsive HTML5 layout elements and minimum 16px body text sizes, ensuring a seamless prep experience on desktop, tablet, and mobile screens."
+      }
+    }
+  ]
+};
 
 export default function HomePage() {
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const faqs = [
+    {
+      q: "What is SVEST and is it free to use?",
+      a: "SVEST is a modern exam preparation platform designed for CAT aspirants and finance professionals preparing for NISM certification exams. The platform is completely free, offering mock tests, study modes, and performance tracking."
+    },
+    {
+      q: "Which NISM certification modules are covered on SVEST?",
+      a: "SVEST covers top NISM certification exams including NISM Series XV Research Analyst, NISM Series V-A Mutual Fund Distributor, NISM Series VIII Equity Derivatives, and NISM Series X-A Investment Adviser."
+    },
+    {
+      q: "Does SVEST use real exam timing and negative marking?",
+      a: "Yes, mock tests on SVEST emulate the actual test environment with exact exam durations (e.g., 120 minutes) and the standard 25% negative marking scheme to help you practice pacing and precision."
+    },
+    {
+      q: "How does the CAT Daily Sprint work?",
+      a: "The CAT Daily Sprint delivers a structured set of 16 hand-picked questions every day: 4 Verbal Ability & Reading Comprehension (VARC), 1 Data Interpretation & Logical Reasoning (DILR) set, and 8 Quantitative Ability (QA) questions."
+    },
+    {
+      q: "Can I track my test score history and performance progress?",
+      a: "Yes. Every practice and mock test attempt is saved locally or synced with your account. You can review section-wise accuracy, time taken, passing rate, and progress graphs over time."
+    },
+    {
+      q: "Is SVEST mobile-friendly and optimized for smartphones?",
+      a: "Absolutely. SVEST is designed with responsive HTML5 layout elements and minimum 16px body text sizes, ensuring a seamless prep experience on desktop, tablet, and mobile screens."
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+      <title>Free NISM Mock Test Platform & Practice Exams | SVEST</title>
+      <meta name="description" content="Practice free, exam-accurate NISM mock tests online. Prepare for Research Analyst, Mutual Fund Distributor, and Equity Derivatives certifications." />
+      <link rel="canonical" href="https://www.svest.in/" />
+      <script type="application/ld+json">
+        {JSON.stringify(organizationSchema)}
+      </script>
+      <script type="application/ld+json">
+        {JSON.stringify(faqSchema)}
+      </script>
       {/* Navbar */}
       <nav className="bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl border-b border-gray-200/70 dark:border-gray-800/50 sticky top-0 z-50 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
@@ -81,9 +189,9 @@ export default function HomePage() {
               <span className="text-blue-700 dark:text-blue-300 text-xs font-medium">🎯 CAT &amp; NISM Preparation Platform</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-[1.1] mb-6 tracking-tight">
-              Prepare Smarter.<br />
+              Free NISM Mock Test Platform – <br />
               <span className="bg-gradient-to-r from-blue-500 to-cyan-500 dark:from-blue-400 dark:to-cyan-400 bg-clip-text text-transparent">
-                Perform Better.
+                Practice Online
               </span>
             </h1>
             <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
@@ -352,6 +460,87 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Detailed Platform Information & FAQ Section */}
+      <section className="bg-gray-50 dark:bg-gray-900/30 border-y border-gray-200 dark:border-gray-800 transition-colors py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight mb-4">
+              Comprehensive Exam Preparation with SVEST
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto">
+              Learn about our platform, NISM modules covered, CAT preparation track, and find answers to common questions.
+            </p>
+          </div>
+
+          <div className="prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 space-y-8 mb-16 text-sm leading-relaxed">
+            <div>
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">What is SVEST?</h3>
+              <p>
+                SVEST is a high-performance, responsive online mock test platform built to support CAT and NISM exam candidates. We believe that top-quality certification prep material should be accessible to all students and professionals. SVEST delivers realistic practice exams, timed trackers, section analysis, and progress metrics completely free of cost.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Supported NISM Certification Modules</h3>
+              <p>
+                Our mock test system is tailored to cover the most high-demand financial market certifications. We cover fundamental analysis, technical analysis, portfolio planning, and regulatory compliance.
+              </p>
+              <ul className="list-disc pl-5 mt-2 space-y-1">
+                <li><strong>NISM Series XV (Research Analyst):</strong> Ideal for individuals aiming for careers in research reports, fundamental analysis, and equity research.</li>
+                <li><strong>NISM Series V-A (Mutual Fund Distributor):</strong> For distribution partners, agent networks, relationship managers, and wealth management support.</li>
+                <li><strong>NISM Series VIII (Equity Derivatives):</strong> Covering futures, options, hedging, and derivatives trading strategies.</li>
+                <li><strong>NISM Series X-A (Investment Adviser):</strong> Focused on financial planning, client risk profiles, asset allocation, and tax schemes.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">How the Online Mock Tests Work</h3>
+              <p>
+                SVEST emulates the official SEBI/NISM exam environment. Every full-length mock test features exactly 100 questions to be completed within 120 minutes, including a 25% negative marking penalty for incorrect choices. The test interface includes a floating scientific calculator, a question navigator palette (answered, review, unvisited), and automatic saving so you never lose your progress.
+              </p>
+            </div>
+          </div>
+
+          {/* FAQ Accordion */}
+          <div className="border-t border-gray-200 dark:border-gray-800 pt-16">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center tracking-tight">
+              Frequently Asked Questions (FAQ)
+            </h2>
+
+            <div className="space-y-4 max-w-3xl mx-auto">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div
+                    key={index}
+                    className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden transition-all shadow-sm dark:shadow-none"
+                  >
+                    <button
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      className="w-full flex items-center justify-between p-5 text-left font-semibold text-gray-900 dark:text-white text-sm sm:text-base hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors"
+                      aria-expanded={isOpen}
+                    >
+                      <span>{faq.q}</span>
+                      {isOpen ? (
+                        <ChevronUp size={18} className="text-blue-500 shrink-0 ml-2" />
+                      ) : (
+                        <ChevronDown size={18} className="text-gray-400 dark:text-gray-500 shrink-0 ml-2" />
+                      )}
+                    </button>
+
+                    {isOpen && (
+                      <div className="p-5 pt-0 text-sm text-gray-600 dark:text-gray-300 border-t border-gray-100 dark:border-gray-800/80 leading-relaxed bg-gray-50/50 dark:bg-gray-900/20">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA — intentionally kept on a colored gradient in both themes */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-slate-900 dark:from-blue-950 dark:to-slate-900" />
@@ -430,12 +619,28 @@ export default function HomePage() {
             <span className="font-semibold text-gray-900 dark:text-white text-sm">SVEST</span>
           </div>
           <p className="text-gray-500 dark:text-gray-500 text-xs">&copy; 2026 SVEST. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <a href="mailto:samyakrupwate12@gmail.com" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+          <div className="flex items-center gap-4 flex-wrap">
+            <a href="mailto:samyakrupwate12@gmail.com" title="Email" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
               <Mail size={16} />
             </a>
-            <a href="https://www.linkedin.com/in/samyak-rupwate-49345832a" target="_blank" rel="noopener noreferrer" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+            <a href="https://www.linkedin.com/in/samyak-rupwate-49345832a" target="_blank" rel="noopener noreferrer" title="Founder LinkedIn" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <span className="text-gray-300 dark:text-gray-800">|</span>
+            <a href="https://www.youtube.com/placeholder-svest" target="_blank" rel="noopener noreferrer" title="YouTube (Placeholder)" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors text-xs font-semibold">
+              YouTube
+            </a>
+            <a href="https://x.com/placeholder-svest" target="_blank" rel="noopener noreferrer" title="X (Twitter) (Placeholder)" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors text-xs font-semibold">
+              X
+            </a>
+            <a href="https://www.linkedin.com/placeholder-svest" target="_blank" rel="noopener noreferrer" title="LinkedIn (Placeholder)" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors text-xs font-semibold">
+              LinkedIn
+            </a>
+            <a href="https://www.instagram.com/placeholder-svest" target="_blank" rel="noopener noreferrer" title="Instagram (Placeholder)" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors text-xs font-semibold">
+              Instagram
+            </a>
+            <a href="https://www.facebook.com/placeholder-svest" target="_blank" rel="noopener noreferrer" title="Facebook (Placeholder)" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors text-xs font-semibold">
+              Facebook
             </a>
           </div>
         </div>

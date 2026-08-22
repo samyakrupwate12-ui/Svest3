@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom';
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white px-6 py-10 transition-colors">
+      <title>About SVEST – NISM & CAT Prep Platform</title>
+      <meta name="description" content="Learn about SVEST, India's modern exam preparation platform for finance certifications like NISM and competitive exams like CAT." />
+      <link rel="canonical" href="https://www.svest.in/about" />
+
       <div className="max-w-5xl mx-auto">
 
         <div className="mb-10">
@@ -12,7 +16,7 @@ export default function AboutPage() {
         </div>
 
         <section className="text-center mb-14">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">About SVEST</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">About SVEST – NISM & CAT Prep Platform</h1>
           <p className="text-gray-600 dark:text-gray-300 text-lg max-w-3xl mx-auto">
             SVEST is a modern exam preparation platform designed to help students and professionals prepare for certification exams through realistic mock tests and performance-based learning.
           </p>
@@ -20,7 +24,7 @@ export default function AboutPage() {
 
         <section className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 mb-10 border border-gray-200 dark:border-gray-800">
           <h2 className="text-2xl font-bold mb-4">Our Story</h2>
-          <p className="text-gray-300 leading-relaxed">
+          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
             SVEST was created with a simple idea: many certification aspirants have access to study material but lack a realistic platform to test their knowledge under exam conditions.
             Our platform helps users improve speed, accuracy, confidence, and exam readiness for exams like CAT, NISM, IRDAI, Mutual Fund Distributor, and other competitive and finance-related certifications.
           </p>

@@ -130,8 +130,26 @@ export default function NismCertifications() {
     },
   ];
 
+  const courseSchema = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "NISM Certifications Practice & Mock Tests",
+    "description": "Comprehensive guide and mock tests for top SEBI-regulated NISM certifications including Series XV (Research Analyst) and Series V-A (Mutual Fund Distributor).",
+    "provider": {
+      "@type": "Organization",
+      "name": "SVEST",
+      "sameAs": "https://www.svest.in"
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+      <title>Understanding NISM Certifications & Career Paths | SVEST</title>
+      <meta name="description" content="Explore NISM certifications like Research Analyst, Mutual Fund Distributor, and Investment Adviser. Learn about syllabus, exams, and careers." />
+      <link rel="canonical" href="https://www.svest.in/nism-certifications" />
+      <script type="application/ld+json">
+        {JSON.stringify(courseSchema)}
+      </script>
       <nav className="border-b border-gray-200 dark:border-gray-800 bg-gray-50/80 dark:bg-gray-950/80 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link to="/" className="text-2xl font-bold text-blue-500">
@@ -405,9 +423,9 @@ export default function NismCertifications() {
           </div>
 
           <div className="bg-gradient-to-br from-blue-600/20 to-gray-900 border border-blue-500/20 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold mb-4">
+            <h2 className="text-2xl font-bold mb-4">
               Career Paths After NISM
-            </h3>
+            </h2>
             <p className="text-gray-700 dark:text-gray-300 mb-6">
               Depending on the certification, NISM can support career paths in:
             </p>

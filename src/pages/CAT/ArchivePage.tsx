@@ -42,6 +42,9 @@ export default function ArchivePage() {
   if (drilldown) {
     return (
       <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+        <title>CAT Sprint Archive | SVEST</title>
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href="https://www.svest.in/cat/archive" />
         <Navbar title="Archive" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
           <div className="flex items-center gap-3 mb-6">
@@ -71,6 +74,9 @@ export default function ArchivePage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+      <title>CAT Sprint Archive | SVEST</title>
+      <meta name="robots" content="noindex, nofollow" />
+      <link rel="canonical" href="https://www.svest.in/cat/archive" />
       <Navbar backTo="/cat" title="Archive" />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
         <div className="mb-8">

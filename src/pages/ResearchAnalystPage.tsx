@@ -11,6 +11,9 @@ export default function ResearchAnalystPage() {
 
   return (
     <div className="min-h-screen bg-gray-950 text-white">
+      <title>NISM Research Analyst Tests | SVEST</title>
+      <meta name="robots" content="noindex, nofollow" />
+      <link rel="canonical" href="https://www.svest.in/research-analyst" />
 
       <div className="max-w-5xl mx-auto px-4 py-8">
 

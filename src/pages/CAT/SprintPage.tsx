@@ -217,6 +217,9 @@ export default function SprintPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+      <title>CAT Daily Sprint - Day {dayNum} | SVEST</title>
+      <meta name="robots" content="noindex, nofollow" />
+      <link rel="canonical" href={`https://www.svest.in/cat/sprint/${day}`} />
       <Navbar backTo="/cat" title={reviewMode ? 'Review' : 'Daily Sprint'} />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
