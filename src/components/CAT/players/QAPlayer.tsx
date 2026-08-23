@@ -1,4 +1,5 @@
 import type { CatQuestion } from '../../../types/cat';
+import MathRenderer from '../../MathRenderer';
 
 interface QAPlayerProps {
   question: CatQuestion;
@@ -22,7 +23,9 @@ export default function QAPlayer({
 }: QAPlayerProps) {
   return (
     <div>
-      <p className="text-gray-900 dark:text-white text-[15px] leading-relaxed mb-6">{question.text}</p>
+      <p className="text-gray-900 dark:text-white text-[15px] leading-relaxed mb-6">
+        <MathRenderer text={question.text} />
+      </p>
 
       <div className="space-y-2.5">
         {question.options.map((opt) => {
@@ -45,7 +48,9 @@ export default function QAPlayer({
               <span className="w-6 h-6 rounded-full border border-gray-300 dark:border-gray-700 flex items-center justify-center text-xs font-semibold flex-shrink-0">
                 {opt.id}
               </span>
-              <span className="text-gray-700 dark:text-gray-200">{opt.text}</span>
+              <span className="text-gray-700 dark:text-gray-200">
+                <MathRenderer text={opt.text} />
+              </span>
             </button>
           );
         })}
@@ -58,7 +63,9 @@ export default function QAPlayer({
             <span>Correct answer: <strong className="text-green-600 dark:text-green-400">{question.correct}</strong></span>
             <span>Time spent: <strong className="text-gray-800 dark:text-gray-200">{timeSpentSeconds ?? 0}s</strong></span>
           </div>
-          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{question.explanation}</p>
+          <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+            <MathRenderer text={question.explanation} />
+          </p>
         </div>
       )}
     </div>

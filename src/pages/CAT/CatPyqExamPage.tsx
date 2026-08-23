@@ -11,6 +11,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import { getMockAttemptById, saveMockAttempt } from '../../services/progressService';
 import { percentileRegistry, interpolatePercentile } from '../../services/catPercentiles';
+import MathRenderer from '../../components/MathRenderer';
 
 function FormattedText({ text, className = '' }: { text?: string; className?: string }) {
   if (!text) return null;
@@ -66,7 +67,7 @@ function FormattedText({ text, className = '' }: { text?: string; className?: st
         if (block.type === 'text') {
           return (
             <div key={idx} className="whitespace-pre-wrap leading-relaxed">
-              {block.content}
+              <MathRenderer text={block.content} />
             </div>
           );
         } else {
@@ -1206,7 +1207,7 @@ export default function CatPyqExamPage() {
                         </div>
                       )}
 
-                      <p className="text-sm font-bold text-gray-800 dark:text-gray-200 leading-snug">{q.questionText}</p>
+                      <p className="text-sm font-bold text-gray-800 dark:text-gray-200 leading-snug"><MathRenderer text={q.questionText} /></p>
 
                       {q.type === 'mcq' ? (
                         <div className="grid sm:grid-cols-2 gap-3 text-xs">
@@ -1226,7 +1227,7 @@ export default function CatPyqExamPage() {
                                 }`}
                               >
                                 <span className="font-extrabold uppercase">{opt.id}.</span>
-                                <span>{opt.text}</span>
+                                <span><MathRenderer text={opt.text} /></span>
                               </div>
                             );
                           })}
@@ -1241,7 +1242,7 @@ export default function CatPyqExamPage() {
                       {q.explanation && (
                         <div className="bg-blue-50/30 dark:bg-blue-950/10 border border-blue-100/50 dark:border-blue-950/40 rounded-xl p-4 text-xs text-gray-600 dark:text-gray-400">
                           <strong className="text-blue-600 dark:text-blue-400 block mb-1">Explanation:</strong>
-                          {q.explanation}
+                          <MathRenderer text={q.explanation} />
                         </div>
                       )}
                     </div>
@@ -1310,7 +1311,7 @@ export default function CatPyqExamPage() {
                             }`}>
                               {opt.id}
                             </span>
-                            <span className="text-xs leading-relaxed">{opt.text}</span>
+                            <span className="text-xs leading-relaxed"><MathRenderer text={opt.text} /></span>
                           </button>
                         );
                       })}
