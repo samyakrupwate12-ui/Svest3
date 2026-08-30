@@ -144,8 +144,8 @@ export default function NismCertifications() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
-      <title>Understanding NISM Certifications & Career Paths | SVEST</title>
-      <meta name="description" content="Explore NISM certifications like Research Analyst, Mutual Fund Distributor, and Investment Adviser. Learn about syllabus, exams, and careers." />
+      <title>NISM Certifications & Exam Preparation | SVEST</title>
+      <meta name="description" content="Explore NISM certification information and preparation resources with SVEST." />
       <link rel="canonical" href="https://www.svest.in/nism-certifications" />
       <script type="application/ld+json">
         {JSON.stringify(courseSchema)}
@@ -179,8 +179,7 @@ export default function NismCertifications() {
           </div>
 
           <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-            Understanding{' '}
-            <span className="text-blue-500">NISM Certifications</span>
+            NISM Certifications &amp; Exam Preparation
           </h1>
 
           <p className="mt-6 max-w-3xl mx-auto text-gray-700 dark:text-gray-300 text-lg">
@@ -474,9 +473,15 @@ export default function NismCertifications() {
       </section>
 
       <footer className="border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950">
-        <div className="max-w-7xl mx-auto px-4 py-8 text-center text-gray-500 text-sm">
-          © {new Date().getFullYear()} SVEST. Learn financial certifications
-          with confidence.
+        <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-500 text-xs sm:text-sm">
+          <div>
+            © {new Date().getFullYear()} SVEST. Learn financial certifications with confidence.
+          </div>
+          <div className="flex gap-4 font-semibold text-gray-400 dark:text-gray-550">
+            <Link to="/" className="hover:text-blue-500 transition-colors">SVEST Home</Link>
+            <span>&middot;</span>
+            <Link to="/about" className="hover:text-blue-500 transition-colors">About SVEST</Link>
+          </div>
         </div>
       </footer>
     </div>

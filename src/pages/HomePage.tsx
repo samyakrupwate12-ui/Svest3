@@ -124,8 +124,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
-      <title>SVEST - CAT & NISM Preparation Platform</title>
-      <meta name="description" content="Prepare for CAT and NISM certification exams with mock tests, daily sprints, previous-year questions, and detailed performance tracking." />
+      <title>SVEST | CAT & NISM Preparation Platform</title>
+      <meta name="description" content="SVEST is an exam preparation platform for CAT and NISM with daily practice, CAT PYQs, mock-style tests and preparation resources." />
       <link rel="canonical" href="https://www.svest.in/" />
       <script type="application/ld+json">
         {JSON.stringify(organizationSchema)}
@@ -197,7 +197,7 @@ export default function HomePage() {
               <span className="text-blue-700 dark:text-blue-300 text-xs font-medium">🎯 CAT + NISM Preparation Platform</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-[1.1] mb-6 tracking-tight">
-              Prepare. Practice. Perform.
+              Prepare Smarter for CAT & NISM
             </h1>
             <h2 className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-450 mb-4">
               CAT &amp; NISM preparation, all in one place.
@@ -287,7 +287,7 @@ export default function HomePage() {
 
         <div className="text-center mt-12">
           <button
-            onClick={() => navigate(user ? '/cat' : '/login')}
+            onClick={() => navigate('/cat')}
             className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
           >
             Explore CAT &rarr;
@@ -340,7 +340,7 @@ export default function HomePage() {
 
         <div className="text-center mt-12">
           <button
-            onClick={() => navigate(user ? '/dashboard' : '/login')}
+            onClick={() => navigate('/nism-certifications')}
             className="inline-flex items-center gap-2 bg-gray-900 dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-100 text-white dark:text-gray-900 font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
           >
             Explore NISM &rarr;
@@ -367,28 +367,36 @@ export default function HomePage() {
                 title: 'Practice Questions',
                 desc: 'Build concepts through focused practice.',
                 color: 'text-blue-600 dark:text-blue-400',
-                bg: 'bg-blue-50 dark:bg-blue-950/50'
+                bg: 'bg-blue-50 dark:bg-blue-950/50',
+                link: '/cat',
+                linkText: 'Start practice sessions'
               },
               {
                 icon: Award,
                 title: 'Mock Tests',
                 desc: 'Experience realistic exam-style tests.',
                 color: 'text-teal-600 dark:text-teal-400',
-                bg: 'bg-teal-50 dark:bg-teal-950/50'
+                bg: 'bg-teal-50 dark:bg-teal-950/50',
+                link: '/nism-certifications',
+                linkText: 'Explore NISM certifications'
               },
               {
                 icon: Flame,
                 title: 'Daily Sprint',
                 desc: 'Stay consistent with focused daily practice.',
                 color: 'text-amber-600 dark:text-amber-405',
-                bg: 'bg-amber-50 dark:bg-amber-950/50'
+                bg: 'bg-amber-50 dark:bg-amber-950/50',
+                link: '/cat',
+                linkText: 'Start your CAT Daily Sprint'
               },
               {
                 icon: Clock,
                 title: 'CAT PYQs',
                 desc: 'Practice previous-year CAT questions.',
                 color: 'text-purple-650 dark:text-purple-400',
-                bg: 'bg-purple-50 dark:bg-purple-950/50'
+                bg: 'bg-purple-50 dark:bg-purple-950/50',
+                link: '/cat/pyqs',
+                linkText: 'Practise CAT previous year questions'
               },
               {
                 icon: BarChart2,
@@ -407,13 +415,23 @@ export default function HomePage() {
             ].map((f) => (
               <div
                 key={f.title}
-                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 hover:shadow-md dark:hover:shadow-none transition-all"
+                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 hover:shadow-md dark:hover:shadow-none transition-all flex flex-col justify-between"
               >
-                <div className={`w-11 h-11 ${f.bg} rounded-xl flex items-center justify-center mb-4`}>
-                  <f.icon size={20} className={f.color} />
+                <div>
+                  <div className={`w-11 h-11 ${f.bg} rounded-xl flex items-center justify-center mb-4`}>
+                    <f.icon size={20} className={f.color} />
+                  </div>
+                  <h3 className="text-gray-950 dark:text-white font-bold text-base mb-2">{f.title}</h3>
+                  <p className="text-gray-500 dark:text-gray-400 text-xs leading-relaxed">{f.desc}</p>
                 </div>
-                <h3 className="text-gray-950 dark:text-white font-bold text-base mb-2">{f.title}</h3>
-                <p className="text-gray-500 dark:text-gray-400 text-xs leading-relaxed">{f.desc}</p>
+                {'link' in f && f.link && (
+                  <button
+                    onClick={() => navigate(f.link)}
+                    className="mt-4 text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1 cursor-pointer self-start"
+                  >
+                    {f.linkText} &rarr;
+                  </button>
+                )}
               </div>
             ))}
           </div>
@@ -496,8 +514,8 @@ export default function HomePage() {
 
           <div className="flex items-center gap-6 text-xs font-semibold text-gray-500 dark:text-gray-400">
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</button>
-            <button onClick={() => navigate(user ? '/cat' : '/login')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">CAT</button>
-            <button onClick={() => navigate(user ? '/dashboard' : '/login')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">NISM</button>
+            <button onClick={() => navigate('/cat')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">CAT</button>
+            <button onClick={() => navigate('/nism-certifications')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">NISM</button>
             <button onClick={() => navigate('/nism-certifications')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Learn</button>
             <button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</button>
           </div>

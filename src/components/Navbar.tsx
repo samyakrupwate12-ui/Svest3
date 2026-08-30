@@ -49,17 +49,28 @@ export default function Navbar({ backTo, title }: NavbarProps) {
           >
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           </button>
-          <div className="hidden sm:flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
-            <User size={14} />
-            <span>{user?.fullName || user?.email}</span>
-          </div>
-          <button
-            onClick={handleSignOut}
-            className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors text-sm px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
-          >
-            <LogOut size={15} />
-            <span className="hidden sm:inline">Sign Out</span>
-          </button>
+          {user ? (
+            <>
+              <div className="hidden sm:flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
+                <User size={14} />
+                <span>{user?.fullName || user?.email}</span>
+              </div>
+              <button
+                onClick={handleSignOut}
+                className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors text-sm px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+              >
+                <LogOut size={15} />
+                <span className="hidden sm:inline">Sign Out</span>
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => navigate('/login')}
+              className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+            >
+              Sign In
+            </button>
+          )}
         </div>
       </div>
     </nav>

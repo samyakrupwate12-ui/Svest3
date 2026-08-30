@@ -92,8 +92,8 @@ export default function CatPyqDashboardPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
-      <title>CAT Previous Year Papers (PYQs) | SVEST</title>
-      <meta name="robots" content="noindex, nofollow" />
+      <title>CAT Previous Year Questions (PYQs) | SVEST</title>
+      <meta name="description" content="Practise CAT previous year questions with SVEST and use PYQs to understand CAT-style questions and improve your preparation routine." />
       <link rel="canonical" href="https://www.svest.in/cat/pyqs" />
       <Navbar backTo="/cat" title="CAT PYQs" />
 
@@ -110,7 +110,7 @@ export default function CatPyqDashboardPage() {
                 Official Previous Year Question Papers
               </span>
               <h1 className="text-2xl md:text-3xl font-extrabold mt-3 tracking-tight">
-                CAT PYQs Practice Portal
+                CAT Previous Year Questions (PYQs)
               </h1>
               <p className="text-white/85 text-sm mt-1.5 max-w-2xl leading-relaxed">
                 Experience authentic real-exam practice across CAT 2024, 2023, 2022, 2021, and 2020 papers. Features sectional timing, full question palettes, on-screen calculator, TITA keypad, and comprehensive solution analysis.
@@ -288,6 +288,39 @@ export default function CatPyqDashboardPage() {
 
           </div>
 
+        </div>
+
+        {/* Educational SEO block */}
+        <div className="mt-12 pt-10 border-t border-gray-200 dark:border-gray-800">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+            Why Practising CAT Previous Year Questions (PYQs) is Crucial
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6 text-sm text-gray-600 dark:text-gray-455 leading-relaxed">
+            <div>
+              <p className="mb-4">
+                Solving official CAT previous year questions is the most effective way to understand the actual difficulty level and pattern of the exam. Unlike ordinary mock questions, PYQs reflect the exact phrasing, traps, and concepts designed by the Indian Institutes of Management (IIMs).
+              </p>
+              <p>
+                By practicing these papers in a simulated test environment, you get accustomed to the pressure of sectional time limits, helping you refine your question selection strategy and time distribution.
+              </p>
+            </div>
+            <div>
+              <p className="mb-4">
+                SVEST provides a highly accurate replication of the actual CAT test interface, featuring sectional lockdowns, a floating on-screen calculator, and a virtual numerical keyboard for TITA (Type In The Answer) questions.
+              </p>
+              <p>
+                After submitting your attempt, you can instantly review detailed step-by-step solution guides to analyze your mistakes, learn alternative shortcut methods, and build a consistent preparation routine.
+              </p>
+            </div>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold text-gray-500 dark:text-gray-400">
+            <span>Related links:</span>
+            <button onClick={() => navigate('/cat')} className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">Start your CAT Daily Sprint</button>
+            <span>&middot;</span>
+            <button onClick={() => navigate('/nism-certifications')} className="text-blue-600 dark:text-blue-400 hover:underline">Explore NISM certifications</button>
+            <span>&middot;</span>
+            <button onClick={() => navigate('/')} className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">Go to Homepage</button>
+          </div>
         </div>
 
       </div>

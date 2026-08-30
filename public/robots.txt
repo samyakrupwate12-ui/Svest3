@@ -2,12 +2,16 @@ User-agent: *
 Allow: /
 Allow: /about
 Allow: /nism-certifications
-Allow: /login
+Allow: /cat
+Allow: /cat/pyqs
+Disallow: /login
 Disallow: /select
 Disallow: /dashboard
-Disallow: /cat
 Disallow: /exam/
 Disallow: /results/
 Disallow: /research-analyst
+Disallow: /cat/sprint/
+Disallow: /cat/pyq/
+Disallow: /cat/archive
 
 Sitemap: https://www.svest.in/sitemap.xml

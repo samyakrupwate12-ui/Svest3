@@ -105,14 +105,7 @@ function AppRoutes() {
         />
 
         {/* CAT module */}
-        <Route
-          path="/cat"
-          element={
-            <ProtectedRoute>
-              <CatDashboardPage />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/cat" element={<CatDashboardPage />} />
         <Route
           path="/cat/sprint/:day"
           element={
@@ -129,14 +122,7 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-        <Route
-          path="/cat/pyqs"
-          element={
-            <ProtectedRoute>
-              <CatPyqDashboardPage />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/cat/pyqs" element={<CatPyqDashboardPage />} />
         <Route
           path="/cat/pyq/:paperId"
           element={
