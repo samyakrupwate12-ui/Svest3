@@ -19,6 +19,13 @@ const ArchivePage = lazy(() => import('./pages/CAT/ArchivePage'));
 const CatPyqDashboardPage = lazy(() => import('./pages/CAT/CatPyqDashboardPage'));
 const CatPyqExamPage = lazy(() => import('./pages/CAT/CatPyqExamPage'));
 
+// Lazy loaded legal components
+const TermsAndConditionsPage = lazy(() => import('./pages/TermsAndConditionsPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const RefundPolicyPage = lazy(() => import('./pages/RefundPolicyPage'));
+const CopyrightDisclaimerPage = lazy(() => import('./pages/CopyrightDisclaimerPage'));
+const LearnPage = lazy(() => import('./pages/LearnPage'));
+
 function LoadingFallback() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
@@ -69,6 +76,15 @@ function AppRoutes() {
 
         {/* About Page */}
         <Route path="/about" element={<AboutPage />} />
+
+        {/* Learn Page */}
+        <Route path="/learn" element={<LearnPage />} />
+
+        {/* Legal Pages */}
+        <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/refund-policy" element={<RefundPolicyPage />} />
+        <Route path="/copyright-disclaimer" element={<CopyrightDisclaimerPage />} />
 
         {/* NISM Certifications Page */}
         <Route
