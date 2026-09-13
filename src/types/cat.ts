@@ -93,7 +93,8 @@ export interface DayMeta {
 }
 
 export interface MonthSchedule {
-  month: string; // e.g. "August 2026"
+  month: string; // e.g. "September 2026"
+  monthKey?: string; // e.g. "2026-09"
   totalDays: number;
   days: DayMeta[];
 }

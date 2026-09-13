@@ -4,9 +4,9 @@
 // `dilr_sets` tables), `monthly_sprints`, and `user_progress`, and no
 // component needs to change.
 
-import { mockMonthSchedule, mockDaySprints } from '../data/cat/mockSprint';
+import { getDynamicMonthSchedule, mockDaySprints } from '../data/cat/mockSprint';
+import { getPastISTMonthLabels } from '../utils/dateUtils';
 import { mockQuestions, mockDilrSets } from '../data/cat/mockQuestions';
-import { mockArchive } from '../data/cat/mockArchive';
 import type { DilrSetWithChart } from '../data/cat/dilrBank';
 import type {
   MonthSchedule,
@@ -18,9 +18,7 @@ import type {
 } from '../types/cat';
 
 export function getMonthlySchedule(): MonthSchedule {
-  // TODO: Load the current month's day-by-day status for this user from
-  // `monthly_sprints` (schedule) + `user_progress` (completion/score).
-  return mockMonthSchedule;
+  return getDynamicMonthSchedule();
 }
 
 export function getDaySprint(day: number): DaySprint | null {
@@ -77,6 +75,11 @@ export function submitSprintAttempt(attempt: SprintAttempt): void {
 }
 
 export function getArchive(): ArchiveMonth[] {
-  // TODO: Load past months aggregated from `user_progress`.
-  return mockArchive;
+  const pastMonths = getPastISTMonthLabels(2);
+  return pastMonths.map((p) => ({
+    label: p.label,
+    totalDays: p.totalDays,
+    completedDays: p.totalDays,
+    current: false,
+  }));
 }

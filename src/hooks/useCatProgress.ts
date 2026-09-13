@@ -202,6 +202,10 @@ export function useCatProgress() {
     .filter((a) => a.submittedAt && a.rcPassageId)
     .map((a) => a.rcPassageId as string);
 
+  const completedCount = completedDays.length;
+  const totalPool = schedule.totalDays;
+  const remainingSets = Math.max(0, totalPool - completedCount);
+
   return {
     schedule,
     getAttempt,
@@ -211,6 +215,9 @@ export function useCatProgress() {
     totalSolved,
     overallAccuracy,
     completedRcIds,
+    completedCount,
+    totalPool,
+    remainingSets,
   };
 }
 

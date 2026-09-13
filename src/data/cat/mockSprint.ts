@@ -16,14 +16,12 @@
 
 import type { DaySprint, DayMeta, MonthSchedule } from '../../types/cat';
 import { RC_IDS } from './rcIds';
+import { getISTMonthInfo } from '../../utils/dateUtils';
 
-const DAYS_IN_MONTH = 31;
-const CURRENT_MONTH_LABEL = 'August 2026';
+const TOTAL_CONTENT_POOL_SETS = 30; // Total available DILR sets / content pool
 
 // Assigns the 26 RC passage IDs across `length` days with no repeats until
-// every passage has been used once, then reshuffles and cycles again — the
-// exact rule the brief asks for. Runs once at schedule-generation time, not
-// per view, so a user always sees the same passage on a given day.
+// every passage has been used once, then reshuffles and cycles again
 function assignRcPassages(ids: string[], length: number): string[] {
   const assignment: string[] = [];
   while (assignment.length < length) {
@@ -37,46 +35,44 @@ function assignRcPassages(ids: string[], length: number): string[] {
   return assignment.slice(0, length);
 }
 
-function buildDaySprints(): DaySprint[] {
-  const rcAssignment = assignRcPassages(RC_IDS, DAYS_IN_MONTH);
+function buildDaySprints(count: number = TOTAL_CONTENT_POOL_SETS): DaySprint[] {
+  const rcAssignment = assignRcPassages(RC_IDS, count);
   const days: DaySprint[] = [];
-  for (let day = 1; day <= DAYS_IN_MONTH; day++) {
+  for (let day = 1; day <= count; day++) {
     const qaStart = (day - 1) * 8;
     days.push({
       day,
       rcSetId: rcAssignment[day - 1], // no repeat until all 26 used, then reshuffled
-      vaQuestionIds: [], // TODO: mix in standalone VA questions once the bank supports it
-      dilrSetId: `DILR${String(((day - 1) % 30) + 1).padStart(3, '0')}`, // real DILR set IDs from the bank (cycles through 30 sets)
+      vaQuestionIds: [],
+      dilrSetId: `DILR${String(((day - 1) % 30) + 1).padStart(3, '0')}`, // DILR set IDs DILR001 to DILR030
       qaQuestionIds: Array.from({ length: 8 }, (_, i) => `qa-${qaStart + i + 1}`),
     });
   }
   return days;
 }
 
-// Demo progress: Day 1 starts as "current" (interactive), everything after
-// it locked — no days are pre-marked "completed", so a fresh app doesn't
-// open in confusing read-only review mode before the user has done anything.
-// Bump COMPLETED_THROUGH back up if you want to demo the "past days are
-// reviewable" behavior deliberately.
-function buildDayMeta(): DayMeta[] {
-  const COMPLETED_THROUGH = 0;
-  const meta: DayMeta[] = [];
-  for (let day = 1; day <= DAYS_IN_MONTH; day++) {
-    if (day <= COMPLETED_THROUGH) {
-      meta.push({ day, status: 'completed', score: 11 + (day % 5), accuracy: 68 + (day % 4) * 6 });
-    } else if (day === COMPLETED_THROUGH + 1) {
-      meta.push({ day, status: 'current', score: null, accuracy: null });
-    } else {
-      meta.push({ day, status: 'locked', score: null, accuracy: null });
-    }
+export function getDynamicMonthSchedule(): MonthSchedule {
+  const istInfo = getISTMonthInfo();
+  const days: DayMeta[] = [];
+  
+  for (let day = 1; day <= TOTAL_CONTENT_POOL_SETS; day++) {
+    days.push({
+      day,
+      status: day === 1 ? 'current' : 'locked',
+      score: null,
+      accuracy: null,
+    });
   }
-  return meta;
+
+  return {
+    month: istInfo.monthLabel,
+    monthKey: istInfo.monthKey,
+    totalDays: TOTAL_CONTENT_POOL_SETS,
+    days,
+  };
 }
 
-export const mockDaySprints: DaySprint[] = buildDaySprints();
+export const mockDaySprints: DaySprint[] = buildDaySprints(TOTAL_CONTENT_POOL_SETS);
 
-export const mockMonthSchedule: MonthSchedule = {
-  month: CURRENT_MONTH_LABEL,
-  totalDays: DAYS_IN_MONTH,
-  days: buildDayMeta(),
-};
+export const mockMonthSchedule: MonthSchedule = getDynamicMonthSchedule();
+

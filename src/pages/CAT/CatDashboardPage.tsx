@@ -145,12 +145,11 @@ export default function CatDashboardPage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 relative">
+          <div className="grid sm:grid-cols-3 gap-3 mt-6 relative">
             {[
               { icon: Flame, label: 'Current Streak', value: `${streak} days`, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-950' },
               { icon: BookOpen, label: 'Questions Solved', value: totalSolved, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-950' },
               { icon: Target, label: 'Accuracy', value: `${overallAccuracy}%`, color: 'text-green-600 dark:text-green-400', bg: 'bg-green-50 dark:bg-green-950' },
-              { icon: Target, label: 'Progress', value: `${progressPct}%`, color: 'text-purple-600 dark:text-purple-400', bg: 'bg-purple-50 dark:bg-purple-950' },
             ].map((s) => (
               <div key={s.label} className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
                 <div className={`w-8 h-8 ${s.bg} rounded-lg flex items-center justify-center mb-2`}>
