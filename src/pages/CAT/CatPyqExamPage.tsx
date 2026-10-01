@@ -6,7 +6,7 @@ import CatPyqPalette from '../../components/CAT/CatPyqPalette';
 import type { PyqQuestionStatus } from '../../components/CAT/CatPyqPalette';
 import { 
   Maximize2, Minimize2, Calculator, AlertCircle, CheckCircle, Home, BarChart2,
-  Trophy, Check, X, Info
+  Check, X, Info
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { getMockAttemptById, saveMockAttempt } from '../../services/progressService';
@@ -862,102 +862,113 @@ export default function CatPyqExamPage() {
 
       {/* Post-Submit Scorecard Review Mode */}
       {isSubmitted ? (
-        <div className="flex-1 bg-gray-50 dark:bg-gray-950 flex flex-col overflow-hidden">
+        <div className="flex-1 flex flex-col overflow-hidden" style={{ background: '#F8FAFC' }}>
           {/* Summary Panel */}
-          <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 p-6">
-            <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div>
-                <h2 className="text-xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-                  <Trophy className="text-amber-500" size={22} />
-                  Practice Results Dashboard
-                </h2>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{paper.title} · CAT Marking Scheme (+3 / −1 / 0)</p>
+          <div className="bg-white border-b border-gray-200 p-6">
+            <div className="max-w-5xl mx-auto">
+              {/* Header row */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-6">
+                <div>
+                  <h2 className="text-xl font-extrabold flex items-center gap-2" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
+                    <BarChart2 size={20} style={{ color: '#2563EB' }} />
+                    Practice Results Dashboard
+                  </h2>
+                  <p className="text-xs text-gray-500 mt-0.5">{paper.title} · CAT Marking Scheme (+3 / −1 / 0)</p>
+                </div>
+                <button
+                  onClick={() => navigate('/cat/pyqs')}
+                  className="flex items-center gap-1.5 font-bold text-xs px-5 py-2.5 rounded-lg transition-colors self-start md:self-auto"
+                  style={{ background: '#2563EB', color: '#fff' }}
+                >
+                  <Home size={13} /> Back to Dashboard
+                </button>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              {/* Metric cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 {/* Scaled Score */}
-                <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-xl px-5 py-3 text-center">
-                  <span className="text-2xl font-black text-blue-600 dark:text-blue-400">
+                <div className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-center">
+                  <span className="text-2xl font-black block" style={{ color: '#2563EB' }}>
                     {scoreReport?.score}
                   </span>
-                  <span className="block text-[9px] font-semibold text-blue-500 uppercase mt-0.5">Scaled Score</span>
-                  <span className="block text-[8px] text-blue-400">out of {(scoreReport?.totalQuestions ?? 0) * 3}</span>
+                  <span className="block text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Scaled Score</span>
+                  <span className="block text-[8px] text-gray-400">out of {(scoreReport?.totalQuestions ?? 0) * 3}</span>
                 </div>
 
                 {/* Estimated Percentile */}
-                <div className="bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900 rounded-xl px-5 py-3 text-center">
-                  <span className="text-2xl font-black text-purple-600 dark:text-purple-400">
-                    {scoreReport?.percentile}<span className="text-sm">%ile</span>
+                <div className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-center">
+                  <span className="text-2xl font-black block" style={{ color: '#2563EB' }}>
+                    {scoreReport?.percentile}<span className="text-sm font-bold">%ile</span>
                   </span>
-                  <span className="block text-[9px] font-semibold text-purple-500 uppercase mt-0.5">Estimated CAT Percentile</span>
+                  <span className="block text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>CAT Percentile</span>
+                  <span className="block text-[8px] text-gray-400">Estimated</span>
                 </div>
 
-                {/* Correct / Wrong */}
-                <div className="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-900 rounded-xl px-5 py-3 text-center">
-                  <span className="text-2xl font-black text-green-600 dark:text-green-400">
+                {/* Correct */}
+                <div className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-center">
+                  <span className="text-2xl font-black block" style={{ color: '#2563EB' }}>
                     {scoreReport?.correctCount}
                   </span>
-                  <span className="block text-[9px] font-semibold text-green-500 uppercase mt-0.5">Correct</span>
+                  <span className="block text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Correct</span>
+                  <span className="block text-[8px] text-gray-400">questions</span>
                 </div>
-                <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-xl px-5 py-3 text-center">
-                  <span className="text-2xl font-black text-red-600 dark:text-red-400">
+
+                {/* Incorrect */}
+                <div className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-center">
+                  <span className="text-2xl font-black block" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                     {scoreReport?.wrongCount}
                   </span>
-                  <span className="block text-[9px] font-semibold text-red-500 uppercase mt-0.5">Incorrect</span>
+                  <span className="block text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Incorrect</span>
+                  <span className="block text-[8px] text-gray-400">questions</span>
                 </div>
 
                 {/* Accuracy */}
-                <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl px-5 py-3 text-center">
-                  <span className="text-2xl font-black text-amber-600 dark:text-amber-400">
+                <div className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-center">
+                  <span className="text-2xl font-black block" style={{ color: '#2563EB' }}>
                     {scoreReport?.accuracy}%
                   </span>
-                  <span className="block text-[9px] font-semibold text-amber-500 uppercase mt-0.5">Accuracy</span>
+                  <span className="block text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Accuracy</span>
+                  <span className="block text-[8px] text-gray-400">of attempted</span>
                 </div>
 
-                {/* Time */}
-                <div className="bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-800 rounded-xl px-5 py-3 text-center">
-                  <span className="text-2xl font-black text-gray-700 dark:text-white font-mono">
+                {/* Time Taken */}
+                <div className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-center">
+                  <span className="text-xl font-black block font-mono" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                     {Math.floor((scoreReport?.timeSpentSeconds ?? 0) / 60)}m {(scoreReport?.timeSpentSeconds ?? 0) % 60}s
                   </span>
-                  <span className="block text-[9px] font-semibold text-gray-500 uppercase mt-0.5">Time Taken</span>
+                  <span className="block text-[9px] font-bold uppercase tracking-wider mt-0.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Time Taken</span>
+                  <span className="block text-[8px] text-gray-400">&nbsp;</span>
                 </div>
               </div>
-
-              <button
-                onClick={() => navigate('/cat/pyqs')}
-                className="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-5 py-3 rounded-lg flex items-center gap-1.5 transition-all self-start md:self-auto shadow"
-              >
-                <Home size={13} /> Back to Dashboard
-              </button>
             </div>
           </div>
 
           {/* Section Breakdown & Review Lists */}
-          <div className="flex-1 max-w-5xl w-full mx-auto p-5 overflow-y-auto space-y-6">
-            
+          <div className="flex-1 max-w-5xl w-full mx-auto p-5 overflow-y-auto space-y-5">
+
             {/* Sectional Results Cards */}
-            <div className="space-y-3">
-              <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Sectional Performance</h3>
+            <div className="space-y-2">
+              <h3 className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#64748B' }}>Sectional Performance</h3>
               <div className="grid sm:grid-cols-3 gap-4">
                 {Object.entries(scoreReport?.sections || {}).map(([sec, data]: any) => (
-                  <div key={sec} className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+                  <div key={sec} className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col justify-between">
                     <div>
                       <div className="flex justify-between items-center mb-3">
-                        <h4 className="font-extrabold text-sm text-gray-950 dark:text-gray-50">{sec}</h4>
-                        <span className="text-xs font-black text-purple-600 dark:text-purple-400 font-mono bg-purple-50 dark:bg-purple-950/40 px-2 py-0.5 rounded">
+                        <h4 className="font-extrabold text-sm" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>{sec}</h4>
+                        <span className="text-xs font-black font-mono px-2 py-0.5 rounded border border-gray-200" style={{ color: '#2563EB', background: '#F8FAFC' }}>
                           {data.percentile}%ile
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs mb-3 border-b border-gray-100 dark:border-gray-800 pb-2.5">
-                        <div className="text-gray-500">Correct: <strong className="text-green-600 font-bold">{data.correct}</strong></div>
-                        <div className="text-gray-500">Incorrect: <strong className="text-red-500 font-bold">{data.wrong}</strong></div>
-                        <div className="text-gray-500">Skipped: <strong className="text-gray-600 dark:text-gray-300 font-bold">{data.unattempted}</strong></div>
-                        <div className="text-gray-500">Accuracy: <strong className="text-amber-500 font-bold">{data.total - data.unattempted > 0 ? Math.round((data.correct / (data.total - data.unattempted)) * 100) : 0}%</strong></div>
+                      <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs mb-3 border-b border-gray-100 pb-2.5">
+                        <div className="text-gray-500">Correct: <strong style={{ color: 'oklch(20.8% 0.042 265.755)' }}>{data.correct}</strong></div>
+                        <div className="text-gray-500">Incorrect: <strong style={{ color: 'oklch(20.8% 0.042 265.755)' }}>{data.wrong}</strong></div>
+                        <div className="text-gray-500">Skipped: <strong className="text-gray-600">{data.unattempted}</strong></div>
+                        <div className="text-gray-500">Accuracy: <strong style={{ color: '#2563EB' }}>{data.total - data.unattempted > 0 ? Math.round((data.correct / (data.total - data.unattempted)) * 100) : 0}%</strong></div>
                       </div>
                     </div>
                     <div className="flex justify-between items-center text-[10px] uppercase font-bold text-gray-400">
                       <span>Score:</span>
-                      <span className={`font-black text-sm ${data.marks >= 0 ? 'text-blue-600 dark:text-blue-400' : 'text-red-500'}`}>
+                      <span className="font-black text-sm" style={{ color: '#2563EB' }}>
                         {data.marks} / {data.total * 3}
                       </span>
                     </div>
@@ -967,36 +978,36 @@ export default function CatPyqExamPage() {
             </div>
 
             {/* Score Breakdown Table */}
-            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm space-y-4">
-              <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Score Calculation Breakdown</div>
-              <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-800">
-                <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800 text-xs text-left">
-                  <thead className="bg-gray-50 dark:bg-gray-850">
+            <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+              <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#64748B' }}>Score Calculation Breakdown</div>
+              <div className="overflow-x-auto rounded-lg border border-gray-200">
+                <table className="min-w-full divide-y divide-gray-200 text-xs text-left">
+                  <thead style={{ background: '#F8FAFC' }}>
                     <tr>
-                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300">Section</th>
-                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300 text-center">Correct MCQs (+3)</th>
-                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300 text-center">Correct TITA (+3)</th>
-                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300 text-center">MCQ Penalty (-1)</th>
-                      <th className="px-4 py-3 font-bold text-gray-700 dark:text-gray-300 text-right">Sectional Score</th>
+                      <th className="px-4 py-3 font-bold" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Section</th>
+                      <th className="px-4 py-3 font-bold text-center" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Correct MCQs (+3)</th>
+                      <th className="px-4 py-3 font-bold text-center" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Correct TITA (+3)</th>
+                      <th className="px-4 py-3 font-bold text-center" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>MCQ Penalty (−1)</th>
+                      <th className="px-4 py-3 font-bold text-right" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Sectional Score</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-150 dark:divide-gray-800">
+                  <tbody className="divide-y divide-gray-100">
                     {['VARC', 'DILR', 'QA'].map((sec) => {
                       const data = scoreReport.sections[sec];
                       return (
-                        <tr key={sec} className="hover:bg-gray-50/50 dark:hover:bg-gray-850/30">
-                          <td className="px-4 py-3.5 font-extrabold text-gray-950 dark:text-gray-50">{sec}</td>
-                          <td className="px-4 py-3.5 text-center font-semibold text-green-600">+{data.mcqCorrect * 3} ({data.mcqCorrect} Qs)</td>
-                          <td className="px-4 py-3.5 text-center font-semibold text-green-600">+{data.titaCorrect * 3} ({data.titaCorrect} Qs)</td>
-                          <td className="px-4 py-3.5 text-center font-semibold text-red-500">-{data.mcqIncorrect * 1} ({data.mcqIncorrect} Qs)</td>
-                          <td className="px-4 py-3.5 text-right font-black text-gray-950 dark:text-gray-50">{data.marks}</td>
+                        <tr key={sec} className="hover:bg-gray-50/50">
+                          <td className="px-4 py-3.5 font-extrabold" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>{sec}</td>
+                          <td className="px-4 py-3.5 text-center font-semibold" style={{ color: '#2563EB' }}>+{data.mcqCorrect * 3} ({data.mcqCorrect} Qs)</td>
+                          <td className="px-4 py-3.5 text-center font-semibold" style={{ color: '#2563EB' }}>+{data.titaCorrect * 3} ({data.titaCorrect} Qs)</td>
+                          <td className="px-4 py-3.5 text-center font-semibold" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>−{data.mcqIncorrect * 1} ({data.mcqIncorrect} Qs)</td>
+                          <td className="px-4 py-3.5 text-right font-black" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>{data.marks}</td>
                         </tr>
                       );
                     })}
-                    <tr className="bg-gray-50/80 dark:bg-gray-850/50 font-black">
-                      <td className="px-4 py-4 uppercase">Overall Score</td>
-                      <td colSpan={3} className="px-4 py-4 text-right text-gray-500 dark:text-gray-400 font-bold">Estimated Percentile: {scoreReport.percentile}%ile</td>
-                      <td className="px-4 py-4 text-right text-blue-600 dark:text-blue-400 text-sm font-black">{scoreReport.score}</td>
+                    <tr style={{ background: '#F8FAFC' }} className="font-black">
+                      <td className="px-4 py-4 uppercase text-xs" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Overall Score</td>
+                      <td colSpan={3} className="px-4 py-4 text-right text-xs" style={{ color: '#64748B' }}>Estimated Percentile: {scoreReport.percentile}%ile</td>
+                      <td className="px-4 py-4 text-right text-sm font-black" style={{ color: '#2563EB' }}>{scoreReport.score}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1004,25 +1015,25 @@ export default function CatPyqExamPage() {
             </div>
 
             {/* Performance Comparison Visualizations */}
-            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm space-y-6">
-              <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Sectional Score & Percentile Chart</div>
+            <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-6">
+              <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#64748B' }}>Sectional Score &amp; Percentile Chart</div>
               <div className="space-y-5">
                 {/* Score Chart */}
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-gray-400">Sectional Scores Compared</div>
+                  <div className="text-xs font-semibold" style={{ color: '#64748B' }}>Sectional Scores</div>
                   <div className="grid grid-cols-3 gap-4">
                     {['VARC', 'DILR', 'QA'].map((sec) => {
                       const marks = scoreReport.sections[sec].marks;
                       const total = scoreReport.sections[sec].total * 3;
                       const pct = Math.max(0, (marks / total) * 100);
                       return (
-                        <div key={sec} className="bg-gray-50 dark:bg-gray-850 rounded-xl p-3 border border-gray-150 dark:border-gray-800">
-                          <div className="flex justify-between items-center text-xs font-bold mb-1.5">
+                        <div key={sec} className="rounded-xl p-3 border border-gray-100" style={{ background: '#F8FAFC' }}>
+                          <div className="flex justify-between items-center text-xs font-bold mb-1.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                             <span>{sec}</span>
-                            <span>{marks} / {total} marks</span>
+                            <span style={{ color: '#2563EB' }}>{marks} / {total}</span>
                           </div>
-                          <div className="w-full bg-gray-200 dark:bg-gray-800 h-2 rounded-full overflow-hidden">
-                            <div className="bg-blue-600 h-full rounded-full" style={{ width: `${pct}%` }} />
+                          <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                            <div className="h-full rounded-full" style={{ width: `${pct}%`, background: '#2563EB' }} />
                           </div>
                         </div>
                       );
@@ -1032,18 +1043,18 @@ export default function CatPyqExamPage() {
 
                 {/* Percentile Chart */}
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold text-gray-400">Sectional Percentiles Compared</div>
+                  <div className="text-xs font-semibold" style={{ color: '#64748B' }}>Sectional Percentiles</div>
                   <div className="grid grid-cols-3 gap-4">
                     {['VARC', 'DILR', 'QA'].map((sec) => {
                       const pctVal = scoreReport.sections[sec].percentile;
                       return (
-                        <div key={sec} className="bg-gray-50 dark:bg-gray-850 rounded-xl p-3 border border-gray-150 dark:border-gray-800">
-                          <div className="flex justify-between items-center text-xs font-bold mb-1.5">
+                        <div key={sec} className="rounded-xl p-3 border border-gray-100" style={{ background: '#F8FAFC' }}>
+                          <div className="flex justify-between items-center text-xs font-bold mb-1.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                             <span>{sec}</span>
-                            <span className="text-purple-600 dark:text-purple-400">{pctVal}%ile</span>
+                            <span style={{ color: '#2563EB' }}>{pctVal}%ile</span>
                           </div>
-                          <div className="w-full bg-gray-200 dark:bg-gray-800 h-2 rounded-full overflow-hidden">
-                            <div className="bg-purple-600 h-full rounded-full" style={{ width: `${pctVal}%` }} />
+                          <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                            <div className="h-full rounded-full" style={{ width: `${pctVal}%`, background: 'oklch(20.8% 0.042 265.755)' }} />
                           </div>
                         </div>
                       );
@@ -1055,34 +1066,34 @@ export default function CatPyqExamPage() {
 
             {/* Your Performance Section */}
             {performanceFeedback && (
-              <div className="grid md:grid-cols-3 gap-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm">
+              <div className="grid md:grid-cols-3 gap-4 bg-white border border-gray-200 rounded-xl p-5">
                 {/* Strongest */}
-                <div className="border border-green-200/50 dark:border-green-950/40 bg-green-50/20 dark:bg-green-950/10 rounded-xl p-4 space-y-2">
+                <div className="border border-gray-200 rounded-xl p-4 space-y-2" style={{ background: '#F8FAFC' }}>
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
-                    <span className="text-xs font-bold text-green-700 dark:text-green-400 uppercase tracking-wider">🟢 Your Strength</span>
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#2563EB' }} />
+                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Your Strength</span>
                   </div>
-                  <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-semibold">
+                  <p className="text-xs leading-relaxed font-semibold" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                     {performanceFeedback.strongest.text}
                   </p>
                 </div>
                 {/* Improve */}
-                <div className="border border-amber-200/50 dark:border-amber-950/40 bg-amber-50/20 dark:bg-amber-950/10 rounded-xl p-4 space-y-2">
+                <div className="border border-gray-200 rounded-xl p-4 space-y-2" style={{ background: '#F8FAFC' }}>
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                    <span className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">🟡 Areas to Improve</span>
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#2563EB', opacity: 0.5 }} />
+                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Areas to Improve</span>
                   </div>
-                  <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-semibold">
+                  <p className="text-xs leading-relaxed font-semibold" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                     {performanceFeedback.improve.text}
                   </p>
                 </div>
                 {/* Work On */}
-                <div className="border border-red-200/50 dark:border-red-950/40 bg-red-50/20 dark:bg-red-950/10 rounded-xl p-4 space-y-2">
+                <div className="border border-gray-200 rounded-xl p-4 space-y-2" style={{ background: '#F8FAFC' }}>
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
-                    <span className="text-xs font-bold text-red-700 dark:text-red-400 uppercase tracking-wider">🔴 Work On</span>
+                    <span className="w-2.5 h-2.5 rounded-full border-2" style={{ borderColor: 'oklch(20.8% 0.042 265.755)', background: 'transparent' }} />
+                    <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Work On</span>
                   </div>
-                  <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed font-semibold">
+                  <p className="text-xs leading-relaxed font-semibold" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                     {performanceFeedback.workOn.text}
                   </p>
                 </div>
@@ -1091,44 +1102,44 @@ export default function CatPyqExamPage() {
 
             {/* Topic Performance Section */}
             {topicPerformance && (
-              <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 shadow-sm space-y-4">
-                <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider font-extrabold">Topic-Level Performance</div>
+              <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+                <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: '#64748B' }}>Topic-Level Performance</div>
                 <div className="grid sm:grid-cols-3 gap-6">
                   {/* Strong */}
                   <div>
-                    <div className="text-xs font-extrabold text-green-600 dark:text-green-400 mb-2.5 flex items-center gap-1.5">
+                    <div className="text-xs font-extrabold mb-2.5 flex items-center gap-1.5" style={{ color: '#2563EB' }}>
                       <Check size={14} className="stroke-[3px]" /> Strong Topics
                     </div>
                     {topicPerformance.strong.length === 0 ? (
                       <div className="text-xs text-gray-400 italic">None</div>
                     ) : (
-                      <ul className="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 font-semibold list-none pl-0">
+                      <ul className="space-y-1.5 text-xs font-semibold list-none pl-0" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                         {topicPerformance.strong.map(t => <li key={t} className="flex items-center gap-1.5">✓ {t}</li>)}
                       </ul>
                     )}
                   </div>
                   {/* Average */}
                   <div>
-                    <div className="text-xs font-extrabold text-blue-600 dark:text-blue-400 mb-2.5 flex items-center gap-1.5">
+                    <div className="text-xs font-extrabold mb-2.5 flex items-center gap-1.5" style={{ color: '#2563EB' }}>
                       <span className="font-mono text-sm leading-none">~</span> Average Topics
                     </div>
                     {topicPerformance.average.length === 0 ? (
                       <div className="text-xs text-gray-400 italic">None</div>
                     ) : (
-                      <ul className="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 font-semibold list-none pl-0">
+                      <ul className="space-y-1.5 text-xs font-semibold list-none pl-0" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                         {topicPerformance.average.map(t => <li key={t} className="flex items-center gap-1.5">~ {t}</li>)}
                       </ul>
                     )}
                   </div>
                   {/* Needs Work */}
                   <div>
-                    <div className="text-xs font-extrabold text-red-600 dark:text-red-400 mb-2.5 flex items-center gap-1.5">
+                    <div className="text-xs font-extrabold mb-2.5 flex items-center gap-1.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                       <span className="font-mono text-sm leading-none">!</span> Needs Work
                     </div>
                     {topicPerformance.needsWork.length === 0 ? (
                       <div className="text-xs text-gray-400 italic">None</div>
                     ) : (
-                      <ul className="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 font-semibold list-none pl-0">
+                      <ul className="space-y-1.5 text-xs font-semibold list-none pl-0" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
                         {topicPerformance.needsWork.map(t => <li key={t} className="flex items-center gap-1.5">! {t}</li>)}
                       </ul>
                     )}
@@ -1138,23 +1149,22 @@ export default function CatPyqExamPage() {
             )}
 
             {/* Answer Key Review Details */}
-            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm overflow-hidden">
-              <div className="bg-gray-50 dark:bg-gray-850 p-4 border-b border-gray-200 dark:border-gray-800 flex justify-between items-center">
-                <span className="font-bold text-sm text-gray-900 dark:text-white flex items-center gap-1.5">
-                  <BarChart2 size={16} className="text-blue-500" /> Question-by-Question Review
+            <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+              <div className="p-4 border-b border-gray-200 flex justify-between items-center" style={{ background: '#F8FAFC' }}>
+                <span className="font-bold text-sm flex items-center gap-1.5" style={{ color: 'oklch(20.8% 0.042 265.755)' }}>
+                  <BarChart2 size={16} style={{ color: '#2563EB' }} /> Question-by-Question Review
                 </span>
-                
+
                 {/* Section selection */}
-                <div className="flex gap-1.5 bg-gray-200 dark:bg-gray-800 p-0.5 rounded-lg">
+                <div className="flex gap-1.5 bg-gray-200 p-0.5 rounded-lg">
                   {['VARC', 'DILR', 'QA'].map((sec) => (
                     <button
                       key={sec}
                       onClick={() => { setCurrentSection(sec as any); setCurrentIndex(0); }}
-                      className={`text-[10px] font-bold px-3 py-1.5 rounded-md ${
-                        currentSection === sec 
-                          ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm' 
-                          : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-300'
-                      }`}
+                      className="text-[10px] font-bold px-3 py-1.5 rounded-md transition-colors"
+                      style={currentSection === sec
+                        ? { background: '#fff', color: 'oklch(20.8% 0.042 265.755)', boxShadow: '0 1px 2px rgba(0,0,0,0.06)' }
+                        : { color: '#64748B' }}
                     >
                       {sec}
                     </button>
@@ -1163,68 +1173,68 @@ export default function CatPyqExamPage() {
               </div>
 
               {/* Scrollable Questions list */}
-              <div className="divide-y divide-gray-150 dark:divide-gray-800">
+              <div className="divide-y divide-gray-100">
                 {activeSectionQuestions.map((q, index) => {
                   const userAns = answers[q.id] || '';
                   const correctAns = q.correctAnswer;
                   const isCorrect = userAns.trim().toLowerCase() === correctAns.trim().toLowerCase();
                   const isAttempted = !!userAns;
                   const qMarks = !isAttempted ? 0 : isCorrect ? 3 : q.type === 'mcq' ? -1 : 0;
-                  
+
                   return (
                     <div key={q.id} className="p-5 space-y-4">
                       <div className="flex justify-between items-start gap-3">
                         <div className="flex items-center gap-2">
-                          <span className="font-extrabold text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-1 rounded">
+                          <span className="font-extrabold text-xs px-2 py-1 rounded border" style={{ color: '#2563EB', borderColor: '#E5E7EB', background: '#F8FAFC' }}>
                             Q{index + 1}
                           </span>
                           <span className="text-[9px] font-bold uppercase text-gray-400">{q.type === 'tita' ? 'TITA' : 'MCQ'} · {q.topic}</span>
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className={`text-[11px] font-black px-2 py-0.5 rounded font-mono ${
-                            qMarks > 0 ? 'bg-green-100 dark:bg-green-950/50 text-green-700 dark:text-green-400'
-                            : qMarks < 0 ? 'bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-500'
-                          }`}>
+                          <span className="text-[11px] font-black px-2 py-0.5 rounded font-mono border border-gray-200" style={{
+                            background: '#F8FAFC',
+                            color: qMarks > 0 ? '#2563EB' : qMarks < 0 ? 'oklch(20.8% 0.042 265.755)' : '#64748B'
+                          }}>
                             {qMarks > 0 ? `+${qMarks}` : qMarks}
                           </span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            isCorrect 
-                              ? 'bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400 border border-green-200/20' 
-                              : isAttempted 
-                              ? 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border border-red-200/20'
-                              : 'bg-gray-50 dark:bg-gray-800 text-gray-400 border border-gray-200 dark:border-gray-700'
-                          }`}>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border" style={
+                            isCorrect
+                              ? { background: '#EFF6FF', color: '#2563EB', borderColor: '#BFDBFE' }
+                              : isAttempted
+                              ? { background: '#F8FAFC', color: 'oklch(20.8% 0.042 265.755)', borderColor: '#E5E7EB' }
+                              : { background: '#F8FAFC', color: '#64748B', borderColor: '#E5E7EB' }
+                          }>
                             {isCorrect ? 'Correct' : isAttempted ? 'Incorrect' : 'Skipped'}
                           </span>
                         </div>
                       </div>
 
                       {q.passage && (
-                        <div className="bg-gray-50 dark:bg-gray-850 p-4 rounded-lg border border-gray-150 dark:border-gray-800 text-xs text-gray-600 dark:text-gray-400 max-h-[150px] overflow-y-auto">
+                        <div className="p-4 rounded-lg border border-gray-100 text-xs max-h-[150px] overflow-y-auto" style={{ background: '#F8FAFC', color: '#64748B' }}>
                           {q.passage}
                         </div>
                       )}
 
-                      <p className="text-sm font-bold text-gray-800 dark:text-gray-200 leading-snug"><MathRenderer text={q.questionText} /></p>
+                      <p className="text-sm font-bold leading-snug" style={{ color: 'oklch(20.8% 0.042 265.755)' }}><MathRenderer text={q.questionText} /></p>
 
                       {q.type === 'mcq' ? (
                         <div className="grid sm:grid-cols-2 gap-3 text-xs">
                           {q.options.map((opt: any) => {
                             const isUserPicked = userAns === opt.id;
                             const isCorrectOpt = correctAns === opt.id;
-                            
+
                             return (
-                              <div 
-                                key={opt.id} 
-                                className={`p-3 border rounded-xl flex items-start gap-2.5 ${
-                                  isCorrectOpt 
-                                    ? 'bg-green-50/50 dark:bg-green-950/20 border-green-400 text-green-700 dark:text-green-400 font-semibold' 
-                                    : isUserPicked 
-                                    ? 'bg-red-50/50 dark:bg-red-950/20 border-red-400 text-red-700 dark:text-red-400' 
-                                    : 'border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400'
-                                }`}
+                              <div
+                                key={opt.id}
+                                className="p-3 border rounded-xl flex items-start gap-2.5"
+                                style={
+                                  isCorrectOpt
+                                    ? { background: '#EFF6FF', borderColor: '#2563EB', color: '#1e3a6e', fontWeight: 600 }
+                                    : isUserPicked
+                                    ? { background: '#F8FAFC', borderColor: 'oklch(20.8% 0.042 265.755)', color: 'oklch(20.8% 0.042 265.755)' }
+                                    : { borderColor: '#E5E7EB', color: '#64748B' }
+                                }
                               >
                                 <span className="font-extrabold uppercase">{opt.id}.</span>
                                 <span><MathRenderer text={opt.text} /></span>
@@ -1233,15 +1243,15 @@ export default function CatPyqExamPage() {
                           })}
                         </div>
                       ) : (
-                        <div className="text-xs space-y-2 bg-gray-50 dark:bg-gray-850 p-3 rounded-lg border border-gray-200 dark:border-gray-800">
-                          <div>Your Answer: <strong className={isCorrect ? 'text-green-600' : 'text-red-500'}>{userAns || 'None'}</strong></div>
-                          <div>Correct Answer: <strong className="text-green-600">{correctAns}</strong></div>
+                        <div className="text-xs space-y-2 p-3 rounded-lg border border-gray-100" style={{ background: '#F8FAFC' }}>
+                          <div style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Your Answer: <strong style={{ color: isCorrect ? '#2563EB' : 'oklch(20.8% 0.042 265.755)' }}>{userAns || 'None'}</strong></div>
+                          <div style={{ color: 'oklch(20.8% 0.042 265.755)' }}>Correct Answer: <strong style={{ color: '#2563EB' }}>{correctAns}</strong></div>
                         </div>
                       )}
 
                       {q.explanation && (
-                        <div className="bg-blue-50/30 dark:bg-blue-950/10 border border-blue-100/50 dark:border-blue-950/40 rounded-xl p-4 text-xs text-gray-600 dark:text-gray-400">
-                          <strong className="text-blue-600 dark:text-blue-400 block mb-1">Explanation:</strong>
+                        <div className="border border-gray-100 rounded-xl p-4 text-xs" style={{ background: '#F8FAFC', color: '#64748B' }}>
+                          <strong className="block mb-1" style={{ color: '#2563EB' }}>Explanation:</strong>
                           <MathRenderer text={q.explanation} />
                         </div>
                       )}
