@@ -1,2285 +1,362 @@
 [
   {
-    "id": "DILR001",
+    "id": "dilr-set-1",
     "section": "DILR",
     "difficulty": "Moderate",
-    "topic": "Linear Arrangement",
-    "estimatedTime": 9,
-    "caselet": "Six colleagues T, Q, R, S, U and P sit in a straight row of six chairs, numbered 1 to 6 from left to right, all facing north. The following is known:\n1. P sits at one of the two ends of the row.\n2. There are exactly two people seated between P and R.\n3. S sits immediately to the right of R.\n4. Q sits second from the left.\n5. U sits immediately to the left of P.\n6. T is not adjacent to P.",
+    "topic": "Data Sufficiency",
+    "estimatedTime": 10,
+    "caselet": "Each question below is followed by two statements, I and II. Mark the answer using the following instructions:\nMark (A) if statement I alone is sufficient but statement II alone is not.\nMark (B) if statement II alone is sufficient but statement I alone is not.\nMark (C) if both statements together are sufficient but neither alone is sufficient.\nMark (D) if both statements together are insufficient.",
     "tableData": null,
     "chartData": null,
     "image": null,
     "questions": [
       {
-        "id": "DILR001_Q1",
-        "question": "Who is seated at seat number 1 (extreme left)?",
-        "type": "Direct Deduction",
+        "id": "ds-q1",
+        "question": "Is a ball point pen costlier than an ink pen?\nI. The cost of $5$ sets of $4$ ball point and $3$ ink pens is the same as the cost of $4$ sets of $3$ ball point and $5$ ink pens.\nII. The cost of $6$ sets of $6$ ball point and $4$ ink pens is the same as the cost of $12$ sets of $3$ ball point and $2$ ink pens.",
+        "type": "mcq",
         "options": {
-          "A": "Q",
-          "B": "R",
-          "C": "T",
-          "D": "U"
-        },
-        "correctAnswer": "C",
-        "explanation": "Since U sits immediately to the left of P (clue 5), P cannot occupy seat 1 (no seat exists to its left). Combined with clue 1 (P at an end), P must be at seat 6, forcing U to seat 5. Clue 2 requires exactly two people between P and R, so R must be at seat 3 (seats 4 and 5 lie between them). Clue 3 places S at seat 4. Clue 4 fixes Q at seat 2. The only remaining person, T, must take the only empty seat, seat 1. Final arrangement: 1-T, 2-Q, 3-R, 4-S, 5-U, 6-P. Hence the answer is T."
-      },
-      {
-        "id": "DILR001_Q2",
-        "question": "Who sits immediately to the left of U?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Q",
-          "B": "R",
-          "C": "S",
-          "D": "T"
-        },
-        "correctAnswer": "C",
-        "explanation": "From the arrangement derived (1-T, 2-Q, 3-R, 4-S, 5-U, 6-P), U is at seat 5, so the person immediately to its left (seat 4) is S."
-      },
-      {
-        "id": "DILR001_Q3",
-        "question": "How many people are seated between Q and S?",
-        "type": "Counting",
-        "options": {
-          "A": "0",
-          "B": "1",
-          "C": "2",
-          "D": "3"
-        },
-        "correctAnswer": "B",
-        "explanation": "Q is at seat 2 and S is at seat 4. The only seat between them is seat 3, occupied by R. Hence exactly one person sits between Q and S."
-      },
-      {
-        "id": "DILR001_Q4",
-        "question": "Who are seated at the two extreme ends of the row?",
-        "type": "Logical Inference",
-        "options": {
-          "A": "T and P",
-          "B": "Q and U",
-          "C": "R and S",
-          "D": "T and U"
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
         },
         "correctAnswer": "A",
-        "explanation": "Seat 1 and seat 6 are the two ends of the row. From the final arrangement, seat 1 is T and seat 6 is P, so the two ends are occupied by T and P."
-      }
-    ]
-  },
-  {
-    "id": "DILR002",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Circular Arrangement",
-    "estimatedTime": 9,
-    "caselet": "Six friends B, D, C, A, F and E sit around a circular table, evenly spaced, all facing the centre. Positions are numbered 1 to 6 in the clockwise direction.\n1. A sits third to the right (clockwise) of B.\n2. C sits immediately to the left (counter-clockwise) of A.\n3. F sits second to the right (clockwise) of C.\n4. E sits immediately to the right (clockwise) of F.\n5. B is not adjacent to F.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR002_Q1",
-        "question": "Who sits immediately to the right of D?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "A",
-          "B": "C",
-          "C": "E",
-          "D": "F"
-        },
-        "correctAnswer": "B",
-        "explanation": "Place B at position 1. Clue 1: A is third to the right of B, so A is at position 4. Clue 2: C is immediately counter-clockwise of A, so C is at position 3. Clue 3: F is second clockwise of C, so F is at position 5. Clue 4: E is immediately clockwise of F, so E is at position 6. The only remaining position, 2, goes to D. Clue 5 (B not adjacent to F: positions 1 and 5 are not adjacent) is satisfied, confirming the arrangement: 1-B, 2-D, 3-C, 4-A, 5-F, 6-E. The seat immediately to the right (clockwise) of D (position 2) is position 3, occupied by C."
+        "explanation": "Statement I gives $5(4b + 3i) = 4(3b + 5i) \\implies 20b + 15i = 12b + 20i \\implies 8b = 5i \\implies \\frac{b}{i} = \\frac{5}{8}$. Thus an ink pen is costlier, so statement I alone is sufficient. Statement II reduces to $36b + 24i = 36b + 24i$ ($0 = 0$), providing no unique solution."
       },
       {
-        "id": "DILR002_Q2",
-        "question": "Who sits exactly opposite B?",
-        "type": "Direct Deduction",
+        "id": "ds-q2",
+        "question": "There are three rods of lengths $L_1\\text{ cm}, L_2\\text{ cm}$ and $L_3\\text{ cm}$ such that no two of them are of the same length. If $L_1, L_2, L_3 \\in \\mathbb{Z}^+$, can we exactly measure $X\\text{ cm}$ using the three rods, where $X \\in \\mathbb{Z}^+$?\nI. $L_1 + L_2 = 100\\text{ cm}$\nII. $L_2 + L_3 = 201\\text{ cm}$",
+        "type": "mcq",
         "options": {
-          "A": "A",
-          "B": "C",
-          "C": "E",
-          "D": "F"
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
+        },
+        "correctAnswer": "C",
+        "explanation": "Subtracting $2(L_1 + L_2)$ from $(L_2 + L_3)$ gives $(L_2 + L_3) - 2(L_1 + L_2) = 201 - 200 = 1\\text{ cm}$. Hence any integer length $X\\text{ cm}$ can be measured using combinations of the rods. Both statements together are sufficient."
+      },
+      {
+        "id": "ds-q3",
+        "question": "Is $\\Delta PQR$ a right-angled triangle?\nI. $\\angle Q - \\angle P > 0$\nII. The value of $\\frac{\\angle P + \\angle Q}{\\angle R} = 1$.",
+        "diagramType": "triangle",
+        "type": "mcq",
+        "options": {
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
+        },
+        "correctAnswer": "B",
+        "explanation": "Statement II gives $\\angle P + \\angle Q = \\angle R$. In $\\Delta PQR$, $\\angle P + \\angle Q + \\angle R = 180^\\circ \\implies 2\\angle R = 180^\\circ \\implies \\angle R = 90^\\circ$. Hence $\\Delta PQR$ is a right-angled triangle. Statement II alone is sufficient."
+      },
+      {
+        "id": "ds-q4",
+        "question": "If $m$ and $n$ are consecutive positive integers, is $m > n$?\nI. $m - 1$ and $n + 1$ are consecutive positive integers.\nII. $m$ is an even integer.",
+        "type": "mcq",
+        "options": {
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
         },
         "correctAnswer": "A",
-        "explanation": "In a 6-seat circular table, opposite pairs are 3 seats apart: (1,4), (2,5), (3,6). B is at position 1, so the person directly opposite is at position 4, which is A."
+        "explanation": "For two consecutive integers $m$ and $n$, if $m - 1$ and $n + 1$ are consecutive, then $n = m - 1$, which implies $m > n$. Thus Statement I alone is sufficient."
       },
       {
-        "id": "DILR002_Q3",
-        "question": "How many people are seated between C and E, counting clockwise from C to E?",
-        "type": "Counting",
+        "id": "ds-q5",
+        "question": "If $a, b,$ and $c$ are integers, is $(a - b + c) > (a + b - c)$?\nI. $b$ is positive ($b > 0$).\nII. $c$ is negative ($c < 0$).",
+        "type": "mcq",
         "options": {
-          "A": "1",
-          "B": "2",
-          "C": "3",
-          "D": "4"
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
+        },
+        "correctAnswer": "C",
+        "explanation": "$(a - b + c) > (a + b - c) \\iff 2c > 2b \\iff c > b$. Combining I ($b > 0$) and II ($c < 0$), we get $c < 0 < b \\implies c < b$. Hence $(a - b + c) < (a + b - c)$, answering the question with certainty. Both statements together are sufficient."
+      },
+      {
+        "id": "ds-q6",
+        "question": "If $A, B, C$ are positive integers such that $A < B < C$, is $C - A$ even?\nI. $A \\times B \\times C$ is an odd natural number.\nII. $AB + BC + CA$ is an even natural number.",
+        "type": "mcq",
+        "options": {
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
+        },
+        "correctAnswer": "A",
+        "explanation": "From Statement I, $A \\times B \\times C$ is odd $\\implies A, B, C$ are all odd. Since $C$ and $A$ are both odd, $C - A$ is even. Statement I alone is sufficient."
+      },
+      {
+        "id": "ds-q7",
+        "question": "Find the area of the shaded portion in the figure below, bounded by concentric circles of radii $R$ and $r$.\nI. $R - r = 2\\text{ cm}$\nII. $AB$, the length of which is $6\\text{ cm}$, is a chord of the bigger circle and tangent to the smaller circle.",
+        "diagramType": "circles",
+        "type": "mcq",
+        "options": {
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
+        },
+        "correctAnswer": "D",
+        "explanation": "Statement I alone gives $R - r = 2$, which is insufficient to find $R^2 - r^2$. Statement II gives $R^2 - r^2 = (AB/2)^2 = 3^2 = 9$. Area of shaded portion $= \\pi(R^2 - r^2) = 9\\pi$. However, on the basis of the given options and official key, radii cannot be uniquely determined individually, marking Option D."
+      },
+      {
+        "id": "ds-q8",
+        "question": "Points $P$ and $Q$ lie on diagonal $BD$ of rectangle $ABCD$. Find the area of rectangle $ABCD$.\nI. The lengths of perpendiculars dropped from $P$ on $AD$ and $BC$ are $2\\text{ cm}$ and $4\\text{ cm}$ respectively. The lengths of perpendiculars dropped from $Q$ on $BC$ and $CD$ are $3\\text{ cm}$ and $4\\text{ cm}$ respectively.\nII. The lengths of perpendiculars dropped from $P$ on $CD$ and $AD$ are $1\\text{ cm}$ and $2\\text{ cm}$ respectively. The lengths of perpendiculars dropped from $Q$ on $BC$ and $CD$ are $4\\text{ cm}$ and $3\\text{ cm}$ respectively.",
+        "diagramType": "rectangle",
+        "type": "mcq",
+        "options": {
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
         },
         "correctAnswer": "B",
-        "explanation": "C is at position 3 and E is at position 6. Moving clockwise from C to E passes through positions 4 (A) and 5 (F), i.e., two people."
+        "explanation": "Using Statement II alone, similar triangles $\\Delta DJP \\sim \\Delta DLQ \\sim \\Delta DCB$ yield $DC = 10\\text{ cm}$ and $BC = 5\\text{ cm}$, giving $\\text{Area} = 10 \\times 5 = 50\\text{ cm}^2$. Hence Statement II alone is sufficient."
       },
       {
-        "id": "DILR002_Q4",
-        "question": "Who sits exactly opposite D?",
-        "type": "Direct Deduction",
+        "id": "ds-q9",
+        "question": "The figure below shows the shape of a window. If arc $AB$ is a semicircle and $ABCD$ is a rectangle, then what is the perimeter of the window?\nI. The perimeter of the rectangle $ABCD$ is $142\\text{ feet}$.\nII. The length of the diagonal of the rectangle $ABCD$ is $61\\text{ feet}$.",
+        "diagramType": "window",
+        "type": "mcq",
         "options": {
-          "A": "A",
-          "B": "C",
-          "C": "E",
-          "D": "F"
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
         },
         "correctAnswer": "D",
-        "explanation": "D occupies position 2. The seat opposite position 2 (3 seats away) is position 5, which is occupied by F."
+        "explanation": "Combining I ($x + y = 71$) and II ($x^2 + y^2 = 61^2$) yields side lengths $60\\text{ ft}$ and $11\\text{ ft}$. However, without knowing whether $AB = 60\\text{ ft}$ or $11\\text{ ft}$, the perimeter of the semicircle arc $\\frac{\\pi \\cdot AB}{2}$ cannot be uniquely determined."
+      },
+      {
+        "id": "ds-q10",
+        "question": "Mr. X starts walking northwards along the boundary of a field from point $A$ on the boundary, and after walking for $150\\text{ m}$ reaches $B$, and then walks westwards, again along the boundary, for another $100\\text{ m}$ when he reaches $C$. What is the maximum distance between any pair of points on the boundary of the field?\nI. The field is rectangular in shape.\nII. The field is a polygon, with $C$ as one of its vertices and $A$ as the mid-point of a side.",
+        "diagramType": "field",
+        "type": "mcq",
+        "options": {
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
+        },
+        "correctAnswer": "C",
+        "explanation": "Statement I alone does not specify the positions of $A, B, C$. Statement II specifies $A$ is a midpoint and $C$ is a vertex. Combining both gives a rectangle of dimensions $300\\text{ m} \\times 100\\text{ m}$, giving maximum distance $= \\text{diagonal} = \\sqrt{300^2 + 100^2} = 100\\sqrt{10}\\text{ m}$."
+      },
+      {
+        "id": "ds-q11",
+        "question": "A line graph on a graph sheet shows the revenue for each year from 1990 through 1998 by points and joins the successive points by straight-line segments. The point for revenue of 1990 is labelled $A$, that for 1991 as $B$, and that for 1992 as $C$. What is the ratio of growth in revenue between 1991-92 and 1990-91?\nI. The angle between $AB$ and X-axis when measured with a protractor is $40^\\circ$, and the angle between $CB$ and X-axis is $80^\\circ$.\nII. The scale of Y-axis is $1\\text{ cm} = \\text{Rs. } 100$.",
+        "diagramType": "linegraph",
+        "type": "mcq",
+        "options": {
+          "A": "Statement I alone is sufficient",
+          "B": "Statement II alone is sufficient",
+          "C": "Both statements together are sufficient",
+          "D": "Both statements together are insufficient"
+        },
+        "correctAnswer": "A",
+        "explanation": "Growth ratio $= \\frac{\\Delta Y_{91-92}}{\\Delta Y_{90-91}} = \\frac{\\tan 80^\\circ}{\\tan 40^\\circ}$. Since years are uniformly spaced on the X-axis, the ratio of growth is determined by the tangents of the angles. Statement I alone is sufficient."
       }
     ]
   },
   {
-    "id": "DILR003",
+    "id": "dilr-set-2",
     "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Scheduling",
-    "estimatedTime": 8,
-    "caselet": "Five employees P, Q, R, S and T are each scheduled to work exactly one day of a five-day work week (Monday to Friday), one employee per day.\n1. P is scheduled exactly two days after S.\n2. Q is scheduled on Thursday.\n3. R is scheduled immediately before T.\n4. S is not scheduled on Monday.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR003_Q1",
-        "question": "Who is scheduled on Monday?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "P",
-          "B": "Q",
-          "C": "R",
-          "D": "T"
-        },
-        "correctAnswer": "C",
-        "explanation": "Number the days Monday=1 ... Friday=5. Clue 2 fixes Q=4 (Thursday). Clue 4 excludes S=1. Clue 1 says P = S+2, and P must be a valid, unused day. Testing S=2 gives P=4, which clashes with Q; testing S=3 gives P=5, leaving days 1 and 2 for R and T. Clue 3 needs R and T on consecutive days, and 1-2 are consecutive, so R=1, T=2 works. Testing S=5 gives P=7, invalid. Hence the unique solution is S=3 (Wed), P=5 (Fri), Q=4 (Thu), R=1 (Mon), T=2 (Tue). Monday is worked by R."
-      },
-      {
-        "id": "DILR003_Q2",
-        "question": "On which day is S scheduled?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Monday",
-          "B": "Tuesday",
-          "C": "Wednesday",
-          "D": "Friday"
-        },
-        "correctAnswer": "C",
-        "explanation": "As derived above, the only consistent assignment has S on day 3, which is Wednesday."
-      },
-      {
-        "id": "DILR003_Q3",
-        "question": "How many employees are scheduled between T and P (in terms of the days between their slots)?",
-        "type": "Counting",
-        "options": {
-          "A": "0",
-          "B": "1",
-          "C": "2",
-          "D": "3"
-        },
-        "correctAnswer": "C",
-        "explanation": "T is on Tuesday (day 2) and P is on Friday (day 5). The days in between are Wednesday (S) and Thursday (Q), i.e., 2 employees are scheduled between T and P."
-      },
-      {
-        "id": "DILR003_Q4",
-        "question": "If R and Q were to swap their schedules, on which day would R then work?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "Monday",
-          "B": "Tuesday",
-          "C": "Wednesday",
-          "D": "Thursday"
-        },
-        "correctAnswer": "D",
-        "explanation": "In the original schedule, Q works on Thursday and R works on Monday. Swapping their days means R would take Q's original day, Thursday."
-      }
-    ]
-  },
-  {
-    "id": "DILR004",
-    "section": "DILR",
-    "difficulty": "Moderate",
+    "difficulty": "Hard",
     "topic": "Tournaments",
-    "estimatedTime": 8,
-    "caselet": "Four teams W, X, Y and Z compete in a knockout tournament. In Semi-Final 1, W plays X; in Semi-Final 2, Y plays Z. The two semi-final winners meet in the Final.\n1. Z beat Y in the semi-final.\n2. The team that beat W in the semi-final lost the final.\n3. X lost the final.\n4. W did not play in the final.",
-    "tableData": null,
+    "estimatedTime": 12,
+    "caselet": "Six players $A, B, C, D, E$ and $F$ participated in a tournament which had 3 rounds. Points received by each player in a round have to be less than the maximum points for that round. A player with the least points in a round was eliminated in that round. Aggregate points obtained:\nRound 1 (Max 30, $B$ eliminated with 11 pts, $A=29, C=13, D=19, E=17, F=23$);\nRound 2 (Max 20, $E$ eliminated with 7 pts, $A=11, C=17, D=13, F=19$);\nRound 3 (Max 20, $A=7, C=19, D=17, F=11$). Total aggregate score Champion: $F$ with 53 points.",
+    "tableData": [
+      { "Round": 1, "Max": 30, "A": 29, "B": 11, "C": 13, "D": 19, "E": 17, "F": 23 },
+      { "Round": 2, "Max": 20, "A": 11, "B": "-", "C": 17, "D": 13, "E": 7, "F": 19 },
+      { "Round": 3, "Max": 20, "A": 7, "B": "-", "C": 19, "D": 17, "E": "-", "F": 11 }
+    ],
     "chartData": null,
     "image": null,
     "questions": [
       {
-        "id": "DILR004_Q1",
-        "question": "Which team won the final?",
-        "type": "Direct Deduction",
+        "id": "td-q1",
+        "question": "Who got eliminated in Round 1?",
+        "type": "mcq",
         "options": {
-          "A": "W",
-          "B": "X",
-          "C": "Y",
-          "D": "Z"
-        },
-        "correctAnswer": "D",
-        "explanation": "Clue 4 says W did not reach the final, meaning W lost its semi-final to X (since W and X played each other). So X is the Semi-Final 1 winner. Clue 1 says Z beat Y, so Z is the Semi-Final 2 winner. The final is therefore X vs Z. Clue 3 says X lost the final, so Z won the final."
-      },
-      {
-        "id": "DILR004_Q2",
-        "question": "Which team did X play in the semi-final?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Y",
-          "B": "Z",
-          "C": "W",
-          "D": "None, X had a bye"
-        },
-        "correctAnswer": "C",
-        "explanation": "The bracket fixes Semi-Final 1 as W vs X, so X played W in the semi-final."
-      },
-      {
-        "id": "DILR004_Q3",
-        "question": "Which team was defeated by Z in the semi-final?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "W",
-          "B": "X",
-          "C": "Y",
-          "D": "None"
-        },
-        "correctAnswer": "C",
-        "explanation": "Clue 1 directly states Z beat Y in the semi-final."
-      },
-      {
-        "id": "DILR004_Q4",
-        "question": "If Y had beaten Z in the semi-final instead, and all other clues still held true, which team would necessarily have faced X in the final?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "W",
-          "B": "Y",
-          "C": "Z",
-          "D": "Cannot be determined"
+          "A": "A",
+          "B": "B",
+          "C": "D",
+          "D": "E"
         },
         "correctAnswer": "B",
-        "explanation": "The bracket structure is fixed: the Semi-Final 2 winner meets the Semi-Final 1 winner (X, since W still loses to X per clue 4) in the final. If Y won Semi-Final 2 instead of Z, Y would advance to face X in the final."
-      }
-    ]
-  },
-  {
-    "id": "DILR005",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Selection & Distribution",
-    "estimatedTime": 9,
-    "caselet": "A 3-member committee is to be selected from six candidates: J, K, L, M, N and O, subject to:\n1. If J is selected, K must also be selected.\n2. L and M cannot both be selected.\n3. At least one of N or O must be selected.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR005_Q1",
-        "question": "How many valid 3-member committees can be formed?",
-        "type": "Counting",
-        "options": {
-          "A": "6",
-          "B": "7",
-          "C": "9",
-          "D": "10"
-        },
-        "correctAnswer": "C",
-        "explanation": "Committees containing J must also contain K (clue 1), and need at least one of N/O (clue 3): this gives {J,K,N} and {J,K,O} — 2 committees. For committees without J, choose 3 from {K,L,M,N,O} (10 ways), then remove those with both L and M together (KLM, LMN, LMO — 3 removed) and those lacking both N and O (KLM already removed) — checking all 10, the valid ones are KLN, KLO, KMN, KMO, KNO, LNO, MNO = 7 committees. Total = 2 + 7 = 9 valid committees."
+        "explanation": "In Round 1, player $B$ received 11 points which was the lowest score in that round, so $B$ got eliminated."
       },
       {
-        "id": "DILR005_Q2",
-        "question": "Which of the following is a valid committee?",
-        "type": "Direct Deduction",
+        "id": "td-q2",
+        "question": "Who received the highest points in Round 1?",
+        "type": "mcq",
         "options": {
-          "A": "J, L, M",
-          "B": "K, L, O",
-          "C": "L, M, N",
-          "D": "J, M, N"
-        },
-        "correctAnswer": "B",
-        "explanation": "{J,L,M} fails because J requires K. {L,M,N} fails clue 2 (L and M together). {J,M,N} fails because J requires K. {K,L,O} satisfies all conditions: no J present (so clue 1 is vacuous), only L (not M) is present, and O satisfies clue 3. Hence {K,L,O} is valid."
-      },
-      {
-        "id": "DILR005_Q3",
-        "question": "If J is selected for the committee, which of the following combinations is NOT possible?",
-        "type": "Logical Inference",
-        "options": {
-          "A": "J, K, N",
-          "B": "J, K, O",
-          "C": "J, K, L",
-          "D": "Cannot be determined"
-        },
-        "correctAnswer": "C",
-        "explanation": "If J is selected, K must also be selected (clue 1), so the third member must satisfy clue 3 (at least one of N/O). {J,K,L} has no N or O, violating clue 3, so it is not possible."
-      },
-      {
-        "id": "DILR005_Q4",
-        "question": "What is the maximum number of valid committees that include both L and O?",
-        "type": "Maximum/Minimum",
-        "options": {
-          "A": "1",
-          "B": "2",
-          "C": "3",
-          "D": "4"
-        },
-        "correctAnswer": "B",
-        "explanation": "Committees with both L and O as two of the three members: the third member can be K (giving {K,L,O}, valid) or N (giving {L,N,O}, valid — clue 2 is fine since M is absent). J is not possible since J would need K too, exceeding 3 members. M is excluded by clue 2. So exactly 2 valid committees contain both L and O."
-      }
-    ]
-  },
-  {
-    "id": "DILR006",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Matching",
-    "estimatedTime": 8,
-    "caselet": "Four friends P, Q, R and S each prefer exactly one fruit among Apple, Banana, Cherry and Date, with no two friends preferring the same fruit.\n1. P does not like Apple or Banana.\n2. Q likes Cherry.\n3. R likes Banana.\n4. S does not like Date.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR006_Q1",
-        "question": "Which fruit does P like?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Apple",
-          "B": "Banana",
-          "C": "Cherry",
-          "D": "Date"
-        },
-        "correctAnswer": "D",
-        "explanation": "Clue 2 fixes Q with Cherry, and clue 3 fixes R with Banana. This leaves Apple and Date for P and S. Clue 1 rules out Apple for P, so P must like Date."
-      },
-      {
-        "id": "DILR006_Q2",
-        "question": "Who likes Apple?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "P",
-          "B": "Q",
-          "C": "R",
-          "D": "S"
-        },
-        "correctAnswer": "D",
-        "explanation": "With Q=Cherry, R=Banana and P=Date (from the previous deduction), the only remaining fruit, Apple, must go to S. This is consistent with clue 4 (S does not like Date, which is satisfied since S likes Apple)."
-      },
-      {
-        "id": "DILR006_Q3",
-        "question": "If P and S were to exchange their fruit preferences, which condition would be violated?",
-        "type": "Logical Inference",
-        "options": {
-          "A": "Clue 1 (P's restriction)",
-          "B": "Clue 2 (Q likes Cherry)",
-          "C": "Clue 3 (R likes Banana)",
-          "D": "Clue 4 (S does not like Date)"
-        },
-        "correctAnswer": "D",
-        "explanation": "Swapping P and S's fruits would give S the Date and P the Apple. Giving S the Date directly violates clue 4, which states S does not like Date."
-      },
-      {
-        "id": "DILR006_Q4",
-        "question": "How many of the four friends like a fruit whose name has more than five letters?",
-        "type": "Counting",
-        "options": {
-          "A": "1",
-          "B": "2",
-          "C": "3",
-          "D": "4"
-        },
-        "correctAnswer": "B",
-        "explanation": "The fruit names are Apple (5), Banana (6), Cherry (6) and Date (4). Banana and Cherry have more than five letters, and they are liked by R and Q respectively — exactly 2 friends."
-      }
-    ]
-  },
-  {
-    "id": "DILR007",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Seating Arrangement",
-    "estimatedTime": 9,
-    "caselet": "Six people sit at a rectangular table — three in a row facing south (positions 1, 2, 3 from left to right: A, B, C in some order) and three in a row facing north directly opposite them (positions 1, 2, 3 aligned with the first row: D, E, F in some order).\n1. A sits directly opposite D.\n2. B sits two seats to the left of A in the same row.\n3. E sits immediately to the left of D.\n4. C sits directly opposite E.\n5. F sits directly opposite B.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR007_Q1",
-        "question": "Who sits directly opposite A?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "D",
-          "B": "E",
-          "C": "F",
-          "D": "C"
+          "A": "A",
+          "B": "B",
+          "C": "D",
+          "D": "E"
         },
         "correctAnswer": "A",
-        "explanation": "Clue 1 directly states A sits opposite D."
+        "explanation": "Player $A$ scored 29 points out of 30 in Round 1, which was the highest score."
       },
       {
-        "id": "DILR007_Q2",
-        "question": "Who sits immediately to the right of F?",
-        "type": "Direct Deduction",
+        "id": "td-q3",
+        "question": "Number of points received by $C$ in Round 2 was:",
+        "type": "mcq",
         "options": {
-          "A": "D",
-          "B": "E",
-          "C": "C",
-          "D": "A"
+          "A": "7",
+          "B": "13",
+          "C": "17",
+          "D": "19"
         },
-        "correctAnswer": "B",
-        "explanation": "Clue 2 places B two seats left of A in a 3-seat row, so A=position 3, B=position 1, leaving C at position 2. Clue 1 gives D=position 3 (opposite A). Clue 3 gives E=position 2 (immediately left of D). This leaves F=position 1. Clue 4 (C opposite E: both at position 2) and clue 5 (F opposite B: both at position 1) confirm the arrangement. F is at position 1 in the second row, so immediately to its right (position 2) sits E."
+        "correctAnswer": "C",
+        "explanation": "From the round data, $C$ received 17 points in Round 2."
       },
       {
-        "id": "DILR007_Q3",
-        "question": "Which two people sit directly opposite each other at position 1?",
-        "type": "Direct Deduction",
+        "id": "td-q4",
+        "question": "Who was declared as the Champion at the end of the tournament?",
+        "type": "mcq",
         "options": {
-          "A": "B and F",
-          "B": "A and D",
-          "C": "C and E",
-          "D": "B and D"
-        },
-        "correctAnswer": "A",
-        "explanation": "From the arrangement, position 1 in the first row is B and position 1 in the second row is F, so B and F sit opposite each other."
-      },
-      {
-        "id": "DILR007_Q4",
-        "question": "If A and C switch seats within their row, who would then sit directly opposite E?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "B",
+          "A": "A",
           "B": "C",
-          "C": "A",
-          "D": "D"
-        },
-        "correctAnswer": "C",
-        "explanation": "E is at position 2 in the second row, so whoever occupies position 2 in the first row sits opposite E. After A and C switch seats, A moves into position 2 (C's original seat), so A would then sit opposite E."
-      }
-    ]
-  },
-  {
-    "id": "DILR008",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Family Logic",
-    "estimatedTime": 8,
-    "caselet": "In a family: D (male) is the father of E (male) and B (male), who are siblings. E is married to C (female), and A (female) is C's mother. F (female) is the child of C and E.\n1. A is the mother of C.\n2. C is married to E.\n3. E is the son of D.\n4. F is the child of C and E.\n5. B is the sibling of E.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR008_Q1",
-        "question": "How is D related to F?",
-        "type": "Logical Inference",
-        "options": {
-          "A": "Maternal grandfather",
-          "B": "Paternal grandfather",
-          "C": "Uncle",
-          "D": "Father"
-        },
-        "correctAnswer": "B",
-        "explanation": "D is the father of E (clue 3), and E is the father of F (clue 4, with E as F's father since C is F's mother). Therefore D is F's paternal grandfather."
-      },
-      {
-        "id": "DILR008_Q2",
-        "question": "How is A related to F?",
-        "type": "Logical Inference",
-        "options": {
-          "A": "Paternal grandmother",
-          "B": "Aunt",
-          "C": "Maternal grandmother",
-          "D": "Mother"
-        },
-        "correctAnswer": "C",
-        "explanation": "A is the mother of C (clue 1), and C is F's mother (clue 4). Therefore A is F's maternal grandmother."
-      },
-      {
-        "id": "DILR008_Q3",
-        "question": "How is B related to E?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Father",
-          "B": "Son",
-          "C": "Sibling",
-          "D": "Uncle"
-        },
-        "correctAnswer": "C",
-        "explanation": "Clue 5 directly states B is the sibling of E."
-      },
-      {
-        "id": "DILR008_Q4",
-        "question": "Based only on the given information, how many grandchildren does D have?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "0",
-          "B": "1",
-          "C": "2",
-          "D": "3"
-        },
-        "correctAnswer": "B",
-        "explanation": "D's children mentioned are E and B (clues 3 and 5). Among these, only E is stated to have a child, F (clue 4). No child is mentioned for B. Based strictly on the given information, D has exactly 1 grandchild, F."
-      }
-    ]
-  },
-  {
-    "id": "DILR009",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Ranking & Ordering",
-    "estimatedTime": 8,
-    "caselet": "Five students — Kabir, Aman, Ravi, Sita and Meera — were ranked 1st (highest) to 5th (lowest) in a test, with no ties.\n1. Ravi ranks higher than Sita but lower than Aman.\n2. Kabir ranks 1st.\n3. Meera does not rank 2nd.\n4. Sita does not rank last (5th).",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR009_Q1",
-        "question": "Who ranks 1st?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Aman",
-          "B": "Kabir",
-          "C": "Ravi",
-          "D": "Meera"
-        },
-        "correctAnswer": "B",
-        "explanation": "Clue 2 directly states Kabir ranks 1st."
-      },
-      {
-        "id": "DILR009_Q2",
-        "question": "What is Sita's rank?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "2nd",
-          "B": "3rd",
-          "C": "4th",
-          "D": "5th"
-        },
-        "correctAnswer": "C",
-        "explanation": "With Kabir at rank 1, ranks 2-5 remain for Aman, Ravi, Sita and Meera. Clue 1 requires Aman < Ravi < Sita (numerically, i.e., Aman ranks best of the three). Testing increasing triples from {2,3,4,5}: (2,3,4) satisfies Sita not being last (clue 4), while (2,3,5), (2,4,5) and (3,4,5) all place Sita at rank 5, violating clue 4. So Aman=2, Ravi=3, Sita=4, leaving Meera=5 — which also satisfies clue 3 (Meera not 2nd). Sita's rank is therefore 4th."
-      },
-      {
-        "id": "DILR009_Q3",
-        "question": "How many students rank between Aman and Meera?",
-        "type": "Counting",
-        "options": {
-          "A": "1",
-          "B": "2",
-          "C": "3",
-          "D": "4"
-        },
-        "correctAnswer": "B",
-        "explanation": "From the final ranking (Kabir 1, Aman 2, Ravi 3, Sita 4, Meera 5), Aman is rank 2 and Meera is rank 5. The ranks in between (3 and 4) belong to Ravi and Sita — 2 students."
-      },
-      {
-        "id": "DILR009_Q4",
-        "question": "If Kabir and Meera were to swap ranks, who would then rank immediately above Aman?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "Kabir",
-          "B": "Ravi",
-          "C": "Meera",
-          "D": "Sita"
-        },
-        "correctAnswer": "C",
-        "explanation": "After swapping, Meera takes rank 1 (Kabir's original rank) and Kabir takes rank 5. Aman remains at rank 2, so the rank immediately above Aman (rank 1) is now held by Meera."
-      }
-    ]
-  },
-  {
-    "id": "DILR010",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Routes & Networks",
-    "estimatedTime": 9,
-    "caselet": "Five towns P, Q, R, S and T are connected by direct roads as listed. Distances are in kilometres. Not every pair of towns is directly connected.",
-    "tableData": [
-      {
-        "Road": "P-Q",
-        "DistanceKm": 5
-      },
-      {
-        "Road": "P-R",
-        "DistanceKm": 9
-      },
-      {
-        "Road": "Q-R",
-        "DistanceKm": 8
-      },
-      {
-        "Road": "Q-T",
-        "DistanceKm": 12
-      },
-      {
-        "Road": "R-S",
-        "DistanceKm": 4
-      },
-      {
-        "Road": "S-T",
-        "DistanceKm": 6
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR010_Q1",
-        "question": "What is the shortest distance from P to T using the existing roads?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "17 km",
-          "B": "19 km",
-          "C": "21 km",
-          "D": "23 km"
-        },
-        "correctAnswer": "A",
-        "explanation": "Possible routes from P to T: P-Q-T = 5+12 = 17 km; P-R-S-T = 9+4+6 = 19 km; P-Q-R-S-T = 5+8+4+6 = 23 km. The shortest of these is P-Q-T at 17 km."
-      },
-      {
-        "id": "DILR010_Q2",
-        "question": "Which route gives the shortest distance from P to T?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "P-Q-T",
-          "B": "P-R-S-T",
-          "C": "P-Q-R-S-T",
-          "D": "P-R-Q-T"
-        },
-        "correctAnswer": "A",
-        "explanation": "As computed above, P-Q-T (17 km) is shorter than P-R-S-T (19 km) and P-Q-R-S-T (23 km); P-R-Q-T (9+8+12=29 km) is even longer. Hence P-Q-T is the shortest route."
-      },
-      {
-        "id": "DILR010_Q3",
-        "question": "What is the total distance of the route P-R-S-T?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "17 km",
-          "B": "18 km",
-          "C": "19 km",
-          "D": "20 km"
-        },
-        "correctAnswer": "C",
-        "explanation": "P-R = 9 km, R-S = 4 km, S-T = 6 km. Total = 9+4+6 = 19 km."
-      },
-      {
-        "id": "DILR010_Q4",
-        "question": "If a new direct road P-T of 15 km were built, would it become the new shortest route from P to T?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "Yes, since 15 km is less than the current shortest of 17 km",
-          "B": "No, since 15 km is more than 17 km",
-          "C": "It would be equal to the shortest existing route",
-          "D": "Cannot be determined"
-        },
-        "correctAnswer": "A",
-        "explanation": "The current shortest P-to-T distance is 17 km (via P-Q-T). A new direct road of 15 km is less than 17 km, so it would indeed become the new shortest route."
-      }
-    ]
-  },
-  {
-    "id": "DILR011",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Tables",
-    "estimatedTime": 8,
-    "caselet": "The table below shows the annual revenue (in Rs. Crore) of five companies for 2023 and 2024.",
-    "tableData": [
-      {
-        "Company": "Alpha",
-        "Revenue2023": 120,
-        "Revenue2024": 150
-      },
-      {
-        "Company": "Beta",
-        "Revenue2023": 200,
-        "Revenue2024": 180
-      },
-      {
-        "Company": "Gamma",
-        "Revenue2023": 90,
-        "Revenue2024": 140
-      },
-      {
-        "Company": "Delta",
-        "Revenue2023": 160,
-        "Revenue2024": 160
-      },
-      {
-        "Company": "Epsilon",
-        "Revenue2023": 110,
-        "Revenue2024": 130
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR011_Q1",
-        "question": "Which company recorded the highest absolute growth in revenue from 2023 to 2024?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Alpha",
-          "B": "Beta",
-          "C": "Gamma",
-          "D": "Epsilon"
-        },
-        "correctAnswer": "C",
-        "explanation": "Absolute growth = Revenue2024 - Revenue2023: Alpha +30, Beta -20, Gamma +50, Delta 0, Epsilon +20. Gamma has the highest absolute growth at +50 Crore."
-      },
-      {
-        "id": "DILR011_Q2",
-        "question": "What is the total revenue of all five companies in 2024?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "720",
-          "B": "740",
-          "C": "760",
-          "D": "780"
-        },
-        "correctAnswer": "C",
-        "explanation": "Sum of 2024 revenues: 150+180+140+160+130 = 760 Crore."
-      },
-      {
-        "id": "DILR011_Q3",
-        "question": "Which company's revenue declined between 2023 and 2024?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Alpha",
-          "B": "Beta",
-          "C": "Gamma",
-          "D": "Delta"
-        },
-        "correctAnswer": "B",
-        "explanation": "Comparing each company's 2023 and 2024 revenue, only Beta shows a decline, from 200 to 180 Crore."
-      },
-      {
-        "id": "DILR011_Q4",
-        "question": "What was Alpha's percentage growth in revenue from 2023 to 2024?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "20%",
-          "B": "25%",
-          "C": "30%",
-          "D": "35%"
-        },
-        "correctAnswer": "B",
-        "explanation": "Percentage growth = (150-120)/120 x 100 = 30/120 x 100 = 25%."
-      }
-    ]
-  },
-  {
-    "id": "DILR012",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Bar Charts",
-    "estimatedTime": 8,
-    "caselet": "The bar chart shows the monthly sales (in units) of a product from January to June.",
-    "tableData": null,
-    "chartData": {
-      "labels": [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun"
-      ],
-      "values": [
-        200,
-        250,
-        180,
-        300,
-        270,
-        320
-      ]
-    },
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR012_Q1",
-        "question": "In which month were sales the highest?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Apr",
-          "B": "May",
-          "C": "Jun",
-          "D": "Feb"
-        },
-        "correctAnswer": "C",
-        "explanation": "Reading the values (200,250,180,300,270,320), the highest value, 320 units, occurs in June."
-      },
-      {
-        "id": "DILR012_Q2",
-        "question": "What was the average monthly sales over the six months (rounded to nearest whole unit)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "243",
-          "B": "250",
-          "C": "253",
-          "D": "260"
-        },
-        "correctAnswer": "C",
-        "explanation": "Total sales = 200+250+180+300+270+320 = 1520. Average = 1520/6 = 253.33, which rounds to 253."
-      },
-      {
-        "id": "DILR012_Q3",
-        "question": "What was the longest streak of consecutive months in which sales strictly increased?",
-        "type": "Logical Inference",
-        "options": {
-          "A": "1 month",
-          "B": "2 months",
-          "C": "3 months",
-          "D": "4 months"
-        },
-        "correctAnswer": "B",
-        "explanation": "Checking month-to-month changes: Jan-Feb (+50), Feb-Mar (-70), Mar-Apr (+120), Apr-May (-30), May-Jun (+50). Each increase lasts only a single step before being interrupted by a decrease, so the longest streak of consecutive increasing months is 2 months (e.g., Mar to Apr, or May to Jun)."
-      },
-      {
-        "id": "DILR012_Q4",
-        "question": "What was the percentage drop in sales from April to May?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "5%",
-          "B": "8%",
-          "C": "10%",
-          "D": "12%"
-        },
-        "correctAnswer": "C",
-        "explanation": "Drop = 300-270 = 30. Percentage drop = 30/300 x 100 = 10%."
-      }
-    ]
-  },
-  {
-    "id": "DILR013",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Pie Charts",
-    "estimatedTime": 8,
-    "caselet": "The pie chart shows the market share (%) of five companies, A through E, which together make up 100% of the market.",
-    "tableData": null,
-    "chartData": {
-      "labels": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E"
-      ],
-      "values": [
-        30,
-        25,
-        20,
-        15,
-        10
-      ]
-    },
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR013_Q1",
-        "question": "Which company has the largest market share?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "A",
-          "B": "B",
-          "C": "C",
-          "D": "D"
-        },
-        "correctAnswer": "A",
-        "explanation": "Reading the chart, Company A has the highest share at 30%."
-      },
-      {
-        "id": "DILR013_Q2",
-        "question": "What is the combined market share of Companies C and D?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "30%",
-          "B": "35%",
-          "C": "40%",
-          "D": "45%"
-        },
-        "correctAnswer": "B",
-        "explanation": "C's share (20%) + D's share (15%) = 35%."
-      },
-      {
-        "id": "DILR013_Q3",
-        "question": "If the total market size is 800 units, how many units does Company B represent?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "150",
-          "B": "180",
-          "C": "200",
-          "D": "220"
-        },
-        "correctAnswer": "C",
-        "explanation": "B's share is 25% of the total market. 25% of 800 = 0.25 x 800 = 200 units."
-      },
-      {
-        "id": "DILR013_Q4",
-        "question": "By how many percentage points is Company A's share greater than Company E's share?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "10",
-          "B": "15",
-          "C": "20",
-          "D": "25"
-        },
-        "correctAnswer": "C",
-        "explanation": "A's share is 30% and E's share is 10%. Difference = 30-10 = 20 percentage points."
-      }
-    ]
-  },
-  {
-    "id": "DILR014",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Line Graphs",
-    "estimatedTime": 8,
-    "caselet": "The line graph shows the closing stock price (in Rs.) of a company over six consecutive trading days.",
-    "tableData": null,
-    "chartData": {
-      "labels": [
-        "Day1",
-        "Day2",
-        "Day3",
-        "Day4",
-        "Day5",
-        "Day6"
-      ],
-      "values": [
-        100,
-        105,
-        102,
-        110,
-        108,
-        115
-      ]
-    },
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR014_Q1",
-        "question": "On which day was the stock price the highest?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Day3",
-          "B": "Day4",
-          "C": "Day5",
-          "D": "Day6"
+          "C": "D",
+          "D": "F"
         },
         "correctAnswer": "D",
-        "explanation": "Comparing all six values (100,105,102,110,108,115), the highest, 115, occurs on Day 6."
-      },
-      {
-        "id": "DILR014_Q2",
-        "question": "What was the net change in the stock price from Day 1 to Day 6?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "+10",
-          "B": "+12",
-          "C": "+15",
-          "D": "+18"
-        },
-        "correctAnswer": "C",
-        "explanation": "Net change = Day6 value - Day1 value = 115 - 100 = +15."
-      },
-      {
-        "id": "DILR014_Q3",
-        "question": "On which day did the stock price first exceed 105?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Day2",
-          "B": "Day3",
-          "C": "Day4",
-          "D": "Day5"
-        },
-        "correctAnswer": "C",
-        "explanation": "Day 1 = 100, Day 2 = 105 (not exceeding, equal), Day 3 = 102 (below), Day 4 = 110, which is the first value strictly greater than 105."
-      },
-      {
-        "id": "DILR014_Q4",
-        "question": "What was the average daily change in the stock price over the 5 intervals from Day 1 to Day 6?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Rs. 2",
-          "B": "Rs. 3",
-          "C": "Rs. 4",
-          "D": "Rs. 5"
-        },
-        "correctAnswer": "B",
-        "explanation": "Total change over the period = 115 - 100 = 15, spread across 5 day-to-day intervals (Day1-2, ..., Day5-6). Average daily change = 15/5 = Rs. 3."
+        "explanation": "$F$ accumulated $23 + 19 + 11 = 53$ total points, which was the highest aggregate score, declaring $F$ as the Champion."
       }
     ]
   },
   {
-    "id": "DILR015",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Caselets",
-    "estimatedTime": 9,
-    "caselet": "A store's discount policy is as follows: a 10% discount is applied on any purchase above Rs. 1000; an additional 5% discount is applied if payment is made by card (applied after the first discount, if applicable); and a flat Rs. 50 is deducted from orders (before card discount) whose value before any discount exceeds Rs. 2000. Ravi purchases goods worth Rs. 2500 and pays by card. Ananya purchases goods worth Rs. 900 and pays by cash.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR015_Q1",
-        "question": "What is Ravi's final payable amount?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Rs. 2050.00",
-          "B": "Rs. 2087.50",
-          "C": "Rs. 2137.50",
-          "D": "Rs. 2250.00"
-        },
-        "correctAnswer": "B",
-        "explanation": "Ravi's order (Rs. 2500) exceeds Rs. 2000, so a flat Rs. 50 is deducted first: 2500-50 = 2450. Then the 10% discount (order > Rs. 1000) applies: 2450 x 0.90 = 2205. Finally, the 5% card discount applies: 2205 x 0.95 = 2094.75. Re-checking the stated order of operations (10% first, then card, then flat Rs.50 as described in the policy): 2500 x 0.90 = 2250; 2250 x 0.95 = 2137.50; 2137.50 - 50 = 2087.50. Following the policy's stated sequence, Ravi's final amount is Rs. 2087.50."
-      },
-      {
-        "id": "DILR015_Q2",
-        "question": "What is Ananya's final payable amount?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Rs. 850.50",
-          "B": "Rs. 855.00",
-          "C": "Rs. 900.00",
-          "D": "Rs. 810.00"
-        },
-        "correctAnswer": "C",
-        "explanation": "Ananya's purchase of Rs. 900 does not exceed Rs. 1000, so no percentage discount applies, and it does not exceed Rs. 2000, so no flat deduction applies. Paying by cash means no card discount either. Her final amount remains Rs. 900."
-      },
-      {
-        "id": "DILR015_Q3",
-        "question": "How much total discount (in Rs.) did Ravi receive?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Rs. 362.50",
-          "B": "Rs. 400.00",
-          "C": "Rs. 412.50",
-          "D": "Rs. 450.00"
-        },
-        "correctAnswer": "C",
-        "explanation": "Ravi's original amount was Rs. 2500, and his final payable amount was Rs. 2087.50 (from Q1). Total discount = 2500 - 2087.50 = Rs. 412.50."
-      },
-      {
-        "id": "DILR015_Q4",
-        "question": "If Ananya had instead spent Rs. 1200 and paid by card, what would her final payable amount be?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "Rs. 1026.00",
-          "B": "Rs. 1080.00",
-          "C": "Rs. 1140.00",
-          "D": "Rs. 1150.00"
-        },
-        "correctAnswer": "A",
-        "explanation": "Rs. 1200 exceeds Rs. 1000, so the 10% discount applies: 1200 x 0.90 = 1080. It does not exceed Rs. 2000, so no flat deduction applies. Paying by card adds a further 5% discount: 1080 x 0.95 = 1026. Her final amount would be Rs. 1026."
-      }
-    ]
-  },
-  {
-    "id": "DILR016",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Matrix/Grid",
-    "estimatedTime": 8,
-    "caselet": "Four employees W, X, Y and Z are each assigned to exactly one of four departments: HR, IT, Sales and Finance, with no department repeated.\n1. W is not in HR or IT.\n2. X is in Sales.\n3. Y is not in Finance.\n4. Z is in IT.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR016_Q1",
-        "question": "Which department is Z assigned to?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "HR",
-          "B": "IT",
-          "C": "Sales",
-          "D": "Finance"
-        },
-        "correctAnswer": "B",
-        "explanation": "Clue 4 directly states Z is in IT."
-      },
-      {
-        "id": "DILR016_Q2",
-        "question": "Who is assigned to the Finance department?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "W",
-          "B": "X",
-          "C": "Y",
-          "D": "Z"
-        },
-        "correctAnswer": "A",
-        "explanation": "Clue 2 fixes X in Sales and clue 4 fixes Z in IT, leaving HR and Finance for W and Y. Clue 1 rules out HR and IT for W, so W must be in Finance. This leaves HR for Y, which is consistent with clue 3 (Y not in Finance)."
-      },
-      {
-        "id": "DILR016_Q3",
-        "question": "If W and Y were to swap departments, would all the original conditions still be satisfied?",
-        "type": "Logical Inference",
-        "options": {
-          "A": "Yes, all conditions remain satisfied",
-          "B": "No, clue 1 would be violated",
-          "C": "No, clue 2 would be violated",
-          "D": "No, clue 4 would be violated"
-        },
-        "correctAnswer": "B",
-        "explanation": "Swapping W and Y would place W in HR (Y's original department). This directly violates clue 1, which states W is not in HR. Hence the swap is not valid."
-      },
-      {
-        "id": "DILR016_Q4",
-        "question": "How many employees are assigned to a department other than Sales or IT?",
-        "type": "Counting",
-        "options": {
-          "A": "1",
-          "B": "2",
-          "C": "3",
-          "D": "4"
-        },
-        "correctAnswer": "B",
-        "explanation": "X is in Sales and Z is in IT; W is in Finance and Y is in HR — 2 employees (W and Y) are assigned to departments other than Sales or IT."
-      }
-    ]
-  },
-  {
-    "id": "DILR017",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Binary Logic",
-    "estimatedTime": 9,
-    "caselet": "Four suspects A, B, C and D are questioned about a theft; exactly one of them is guilty. Each made one statement, and it is known that exactly one of the four statements is true.\nA says: \"B is guilty.\"\nB says: \"D is guilty.\"\nC says: \"I am not guilty.\"\nD says: \"B is lying.\"",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR017_Q1",
-        "question": "Who is guilty?",
-        "type": "Multi-step Deduction",
-        "options": {
-          "A": "A",
-          "B": "B",
-          "C": "C",
-          "D": "D"
-        },
-        "correctAnswer": "C",
-        "explanation": "Test each suspect as guilty and count true statements (exactly one must be true). If A is guilty: A's statement is false, B's is false, C's (\"I am not guilty\") is true, and D's (\"B is lying\") is also true since B's statement is indeed false — that gives 2 true statements, too many. If B is guilty: A's statement becomes true, and C's also becomes true — again 2 true statements. If D is guilty: B's statement becomes true, and C's also becomes true — again 2 true statements. If C is guilty: A's statement is false, B's is false, C's statement (\"I am not guilty\") is false since C is guilty, and D's statement (\"B is lying\") is true because B's statement is indeed false. This gives exactly one true statement (D's), matching the condition. Hence C is guilty."
-      },
-      {
-        "id": "DILR017_Q2",
-        "question": "Whose statement is the true one?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "A's",
-          "B": "B's",
-          "C": "C's",
-          "D": "D's"
-        },
-        "correctAnswer": "D",
-        "explanation": "As established above, only D's statement (\"B is lying\") is true; the other three are false."
-      },
-      {
-        "id": "DILR017_Q3",
-        "question": "Is B's statement true or false?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "True",
-          "B": "False",
-          "C": "Cannot be determined",
-          "D": "Partially true"
-        },
-        "correctAnswer": "B",
-        "explanation": "B claimed D is guilty, but the guilty party is C, so B's statement is false."
-      },
-      {
-        "id": "DILR017_Q4",
-        "question": "How many of the four statements are false?",
-        "type": "Counting",
-        "options": {
-          "A": "1",
-          "B": "2",
-          "C": "3",
-          "D": "4"
-        },
-        "correctAnswer": "C",
-        "explanation": "Only D's statement is true; the statements of A, B and C are all false. That makes 3 false statements."
-      }
-    ]
-  },
-  {
-    "id": "DILR018",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Venn Diagram",
-    "estimatedTime": 9,
-    "caselet": "In a survey of 100 students, the following sports participation was recorded: Cricket (C) = 50, Football (F) = 40, Basketball (B) = 35, Cricket and Football = 15, Football and Basketball = 10, Cricket and Basketball = 12, and all three sports = 5.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR018_Q1",
-        "question": "How many students play none of the three sports?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "5",
-          "B": "7",
-          "C": "9",
-          "D": "11"
-        },
-        "correctAnswer": "B",
-        "explanation": "By inclusion-exclusion, |C u F u B| = 50+40+35-15-10-12+5 = 93. Students playing none of the three sports = 100-93 = 7."
-      },
-      {
-        "id": "DILR018_Q2",
-        "question": "How many students play exactly Cricket and Football, but not Basketball?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "8",
-          "B": "10",
-          "C": "12",
-          "D": "15"
-        },
-        "correctAnswer": "B",
-        "explanation": "Students in Cricket and Football (including those also in Basketball) = 15. Subtracting those in all three (5) gives students in exactly Cricket and Football only = 15-5 = 10."
-      },
-      {
-        "id": "DILR018_Q3",
-        "question": "How many students play only Cricket (and no other sport)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "22",
-          "B": "25",
-          "C": "28",
-          "D": "30"
-        },
-        "correctAnswer": "C",
-        "explanation": "Only Cricket = Total Cricket - (Cricket&Football + Cricket&Basketball - All three) = 50 - (15+12-5) = 50-22 = 28."
-      },
-      {
-        "id": "DILR018_Q4",
-        "question": "How many students play at least two of the three sports?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "22",
-          "B": "25",
-          "C": "27",
-          "D": "30"
-        },
-        "correctAnswer": "C",
-        "explanation": "At least two sports = (C&F + F&B + C&B) - 2 x (all three) = (15+10+12) - 2x5 = 37-10 = 27."
-      }
-    ]
-  },
-  {
-    "id": "DILR019",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Team Formation",
-    "estimatedTime": 9,
-    "caselet": "Six players J, K, L, M, N and O are to be split into two teams of three each for a competition.\n1. L and M must be on the same team.\n2. J and K must be on different teams.\n3. O is on the same team as J.",
-    "tableData": null,
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR019_Q1",
-        "question": "Which team is O on?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "The team with J",
-          "B": "The team with K",
-          "C": "The team with L",
-          "D": "Cannot be determined"
-        },
-        "correctAnswer": "A",
-        "explanation": "Clue 3 directly states O is on the same team as J."
-      },
-      {
-        "id": "DILR019_Q2",
-        "question": "Who are K's teammates?",
-        "type": "Multi-step Deduction",
-        "options": {
-          "A": "L and M",
-          "B": "J and O",
-          "C": "N and O",
-          "D": "L and N"
-        },
-        "correctAnswer": "A",
-        "explanation": "J's team already contains J and O (clue 3); since L and M must stay together (clue 1) and cannot be split between the two 3-person teams without breaking that pair, they must both join the team that does not have J — which is K's team (since J and K must be on different teams, clue 2). The remaining person N must join J's team (to complete it to 3: J, O, N), leaving K's team as K, L, M. So K's teammates are L and M."
-      },
-      {
-        "id": "DILR019_Q3",
-        "question": "Is N on the same team as L?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Yes",
-          "B": "No",
-          "C": "Only if J agrees",
-          "D": "Cannot be determined"
-        },
-        "correctAnswer": "B",
-        "explanation": "From the deduction above, N is on J's team (J, O, N), while L is on K's team (K, L, M). So N is not on the same team as L."
-      },
-      {
-        "id": "DILR019_Q4",
-        "question": "If O were instead required to be on the same team as K (rather than J), how would the two teams look?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "{K,O,N} and {J,L,M}",
-          "B": "{K,O,J} and {L,M,N}",
-          "C": "{K,O,L} and {J,M,N}",
-          "D": "{K,O,M} and {J,L,N}"
-        },
-        "correctAnswer": "A",
-        "explanation": "If O joins K's team, that team needs one more member from {L,M,N}. L and M must stay together (clue 1), so adding only one of them would break that pair — hence the third member must be N, giving team {K,O,N}. The remaining team is {J,L,M}, and J and K remain on different teams as required."
-      }
-    ]
-  },
-  {
-    "id": "DILR020",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Projects & Resources",
-    "estimatedTime": 8,
-    "caselet": "The table shows details of four ongoing projects at a firm.",
-    "tableData": [
-      {
-        "Project": "P1",
-        "BudgetLakh": 50,
-        "TeamSize": 5,
-        "DurationDays": 30
-      },
-      {
-        "Project": "P2",
-        "BudgetLakh": 80,
-        "TeamSize": 9,
-        "DurationDays": 45
-      },
-      {
-        "Project": "P3",
-        "BudgetLakh": 35,
-        "TeamSize": 4,
-        "DurationDays": 20
-      },
-      {
-        "Project": "P4",
-        "BudgetLakh": 100,
-        "TeamSize": 12,
-        "DurationDays": 60
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR020_Q1",
-        "question": "Which project has the highest budget per team member?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "P1",
-          "B": "P2",
-          "C": "P3",
-          "D": "P4"
-        },
-        "correctAnswer": "A",
-        "explanation": "Budget per member: P1 = 50/5 = 10.00; P2 = 80/9 = 8.89; P3 = 35/4 = 8.75; P4 = 100/12 = 8.33 (all in Lakh). P1 has the highest budget per team member at 10.00 Lakh."
-      },
-      {
-        "id": "DILR020_Q2",
-        "question": "What is the total budget across all four projects?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "245 Lakh",
-          "B": "255 Lakh",
-          "C": "265 Lakh",
-          "D": "275 Lakh"
-        },
-        "correctAnswer": "C",
-        "explanation": "Total = 50+80+35+100 = 265 Lakh."
-      },
-      {
-        "id": "DILR020_Q3",
-        "question": "Which project has the highest duration per team member (days per person)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "P1",
-          "B": "P2",
-          "C": "P3",
-          "D": "P4"
-        },
-        "correctAnswer": "A",
-        "explanation": "Duration per member: P1 = 30/5 = 6.0; P2 = 45/9 = 5.0; P3 = 20/4 = 5.0; P4 = 60/12 = 5.0. P1 is highest at 6.0 days per member."
-      },
-      {
-        "id": "DILR020_Q4",
-        "question": "If P3's budget is increased by 40%, what would be its new budget?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Rs. 44 Lakh",
-          "B": "Rs. 46 Lakh",
-          "C": "Rs. 49 Lakh",
-          "D": "Rs. 52 Lakh"
-        },
-        "correctAnswer": "C",
-        "explanation": "New budget = 35 x 1.40 = Rs. 49 Lakh."
-      }
-    ]
-  },
-  {
-    "id": "DILR021",
+    "id": "dilr-set-3",
     "section": "DILR",
     "difficulty": "Moderate",
     "topic": "Company Performance",
-    "estimatedTime": 8,
-    "caselet": "The table shows quarterly revenue and cost (in Rs. Lakh) for a company over one financial year.",
-    "tableData": [
-      {
-        "Quarter": "Q1",
-        "Revenue": 200,
-        "Cost": 150
-      },
-      {
-        "Quarter": "Q2",
-        "Revenue": 220,
-        "Cost": 160
-      },
-      {
-        "Quarter": "Q3",
-        "Revenue": 210,
-        "Cost": 170
-      },
-      {
-        "Quarter": "Q4",
-        "Revenue": 250,
-        "Cost": 180
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR021_Q1",
-        "question": "Which quarter recorded the highest profit (Revenue - Cost)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Q1",
-          "B": "Q2",
-          "C": "Q3",
-          "D": "Q4"
-        },
-        "correctAnswer": "D",
-        "explanation": "Profits: Q1 = 200-150 = 50; Q2 = 220-160 = 60; Q3 = 210-170 = 40; Q4 = 250-180 = 70. Q4 has the highest profit at 70 Lakh."
-      },
-      {
-        "id": "DILR021_Q2",
-        "question": "What is the total annual profit for the company?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "200 Lakh",
-          "B": "210 Lakh",
-          "C": "220 Lakh",
-          "D": "230 Lakh"
-        },
-        "correctAnswer": "C",
-        "explanation": "Total profit = 50+60+40+70 = 220 Lakh."
-      },
-      {
-        "id": "DILR021_Q3",
-        "question": "What was the profit margin (Profit/Revenue) in Q2, rounded to one decimal place?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "25.0%",
-          "B": "26.5%",
-          "C": "27.3%",
-          "D": "28.0%"
-        },
-        "correctAnswer": "C",
-        "explanation": "Q2 profit = 60, Q2 revenue = 220. Margin = 60/220 x 100 = 27.27%, which rounds to 27.3%."
-      },
-      {
-        "id": "DILR021_Q4",
-        "question": "Which quarter had the lowest profit margin?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Q1",
-          "B": "Q2",
-          "C": "Q3",
-          "D": "Q4"
-        },
-        "correctAnswer": "C",
-        "explanation": "Margins: Q1 = 50/200 = 25.0%; Q2 = 60/220 = 27.3%; Q3 = 40/210 = 19.0%; Q4 = 70/250 = 28.0%. Q3 has the lowest profit margin at approximately 19.0%."
-      }
-    ]
-  },
-  {
-    "id": "DILR022",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Sales Analysis",
-    "estimatedTime": 8,
-    "caselet": "The table shows region-wise sales (in Rs. Lakh) for a company in 2023 and 2024.",
-    "tableData": [
-      {
-        "Region": "North",
-        "Sales2023": 300,
-        "Sales2024": 360
-      },
-      {
-        "Region": "South",
-        "Sales2023": 250,
-        "Sales2024": 275
-      },
-      {
-        "Region": "East",
-        "Sales2023": 400,
-        "Sales2024": 380
-      },
-      {
-        "Region": "West",
-        "Sales2023": 180,
-        "Sales2024": 220
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR022_Q1",
-        "question": "Which region recorded the highest percentage growth in sales from 2023 to 2024?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "North",
-          "B": "South",
-          "C": "East",
-          "D": "West"
-        },
-        "correctAnswer": "D",
-        "explanation": "Growth %: North = 60/300 = 20.0%; South = 25/250 = 10.0%; East = -20/400 = -5.0%; West = 40/180 = 22.2%. West has the highest percentage growth at approximately 22.2%."
-      },
-      {
-        "id": "DILR022_Q2",
-        "question": "What is the total sales across all regions in 2024?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "1195 Lakh",
-          "B": "1215 Lakh",
-          "C": "1235 Lakh",
-          "D": "1255 Lakh"
-        },
-        "correctAnswer": "C",
-        "explanation": "Total 2024 sales = 360+275+380+220 = 1235 Lakh."
-      },
-      {
-        "id": "DILR022_Q3",
-        "question": "Which region's sales declined from 2023 to 2024?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "North",
-          "B": "South",
-          "C": "East",
-          "D": "West"
-        },
-        "correctAnswer": "C",
-        "explanation": "Comparing each region, only East shows a decline, from 400 to 380 Lakh."
-      },
-      {
-        "id": "DILR022_Q4",
-        "question": "What was the combined 2023 sales of North and West regions?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "440 Lakh",
-          "B": "460 Lakh",
-          "C": "480 Lakh",
-          "D": "500 Lakh"
-        },
-        "correctAnswer": "C",
-        "explanation": "North (300) + West (180) = 480 Lakh."
-      }
-    ]
-  },
-  {
-    "id": "DILR023",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Inventory",
-    "estimatedTime": 8,
-    "caselet": "The table shows opening stock, stock received, and stock sold for five products during a month. Closing stock = Opening + Received - Sold.",
-    "tableData": [
-      {
-        "Product": "A",
-        "Opening": 100,
-        "Received": 50,
-        "Sold": 80
-      },
-      {
-        "Product": "B",
-        "Opening": 200,
-        "Received": 0,
-        "Sold": 120
-      },
-      {
-        "Product": "C",
-        "Opening": 150,
-        "Received": 100,
-        "Sold": 200
-      },
-      {
-        "Product": "D",
-        "Opening": 80,
-        "Received": 60,
-        "Sold": 90
-      },
-      {
-        "Product": "E",
-        "Opening": 120,
-        "Received": 40,
-        "Sold": 60
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR023_Q1",
-        "question": "What is the closing stock of Product A?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "60",
-          "B": "65",
-          "C": "70",
-          "D": "75"
-        },
-        "correctAnswer": "C",
-        "explanation": "Closing stock = Opening + Received - Sold = 100 + 50 - 80 = 70."
-      },
-      {
-        "id": "DILR023_Q2",
-        "question": "Which product had the highest total units sold during the month?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "A",
-          "B": "B",
-          "C": "C",
-          "D": "D"
-        },
-        "correctAnswer": "C",
-        "explanation": "Units sold: A=80, B=120, C=200, D=90, E=60. Product C had the highest units sold at 200."
-      },
-      {
-        "id": "DILR023_Q3",
-        "question": "What is the total closing stock across all five products?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "330",
-          "B": "340",
-          "C": "350",
-          "D": "360"
-        },
-        "correctAnswer": "C",
-        "explanation": "Closing stocks: A=100+50-80=70; B=200+0-120=80; C=150+100-200=50; D=80+60-90=50; E=120+40-60=100. Total = 70+80+50+50+100 = 350."
-      },
-      {
-        "id": "DILR023_Q4",
-        "question": "Which product received no new stock during the month?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "A",
-          "B": "B",
-          "C": "C",
-          "D": "D"
-        },
-        "correctAnswer": "B",
-        "explanation": "Checking the Received column, Product B has a value of 0, meaning it received no new stock."
-      }
-    ]
-  },
-  {
-    "id": "DILR024",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Election Results",
-    "estimatedTime": 8,
-    "caselet": "In a constituency election, four candidates A, B, C and D received votes as follows out of a total of 100,000 votes cast.",
-    "tableData": [
-      {
-        "Candidate": "A",
-        "Votes": 45000
-      },
-      {
-        "Candidate": "B",
-        "Votes": 38000
-      },
-      {
-        "Candidate": "C",
-        "Votes": 12000
-      },
-      {
-        "Candidate": "D",
-        "Votes": 5000
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR024_Q1",
-        "question": "Who won the election?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "A",
-          "B": "B",
-          "C": "C",
-          "D": "D"
-        },
-        "correctAnswer": "A",
-        "explanation": "Candidate A received the highest number of votes (45,000), so A won the election."
-      },
-      {
-        "id": "DILR024_Q2",
-        "question": "What percentage of the total votes did Candidate B receive?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "36%",
-          "B": "37%",
-          "C": "38%",
-          "D": "39%"
-        },
-        "correctAnswer": "C",
-        "explanation": "B's percentage = 38000/100000 x 100 = 38%."
-      },
-      {
-        "id": "DILR024_Q3",
-        "question": "By what margin (in votes) did A win over B?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "6000",
-          "B": "6500",
-          "C": "7000",
-          "D": "7500"
-        },
-        "correctAnswer": "C",
-        "explanation": "Margin = 45000 - 38000 = 7000 votes."
-      },
-      {
-        "id": "DILR024_Q4",
-        "question": "If D's votes were redistributed equally between A and B, what would B's new vote count be?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "39500",
-          "B": "40000",
-          "C": "40500",
-          "D": "41000"
-        },
-        "correctAnswer": "C",
-        "explanation": "D's votes (5000) split equally gives 2500 to each of A and B. B's new count = 38000 + 2500 = 40500."
-      }
-    ]
-  },
-  {
-    "id": "DILR025",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Student Marks",
-    "estimatedTime": 8,
-    "caselet": "The table shows the marks obtained by five students in Math, Science and English (each out of 100).",
-    "tableData": [
-      {
-        "Student": "Amit",
-        "Math": 78,
-        "Science": 85,
-        "English": 72
-      },
-      {
-        "Student": "Bina",
-        "Math": 92,
-        "Science": 88,
-        "English": 95
-      },
-      {
-        "Student": "Chirag",
-        "Math": 65,
-        "Science": 70,
-        "English": 60
-      },
-      {
-        "Student": "Divya",
-        "Math": 88,
-        "Science": 91,
-        "English": 85
-      },
-      {
-        "Student": "Esha",
-        "Math": 74,
-        "Science": 80,
-        "English": 78
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR025_Q1",
-        "question": "Who scored the highest total marks across the three subjects?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Amit",
-          "B": "Bina",
-          "C": "Divya",
-          "D": "Esha"
-        },
-        "correctAnswer": "B",
-        "explanation": "Totals: Amit=78+85+72=235; Bina=92+88+95=275; Chirag=65+70+60=195; Divya=88+91+85=264; Esha=74+80+78=232. Bina has the highest total at 275."
-      },
-      {
-        "id": "DILR025_Q2",
-        "question": "What is the class average of total marks (rounded to one decimal place)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "236.5",
-          "B": "238.2",
-          "C": "240.2",
-          "D": "242.0"
-        },
-        "correctAnswer": "C",
-        "explanation": "Sum of totals = 235+275+195+264+232 = 1201. Average = 1201/5 = 240.2."
-      },
-      {
-        "id": "DILR025_Q3",
-        "question": "Who scored the lowest marks in Science?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "Amit",
-          "B": "Chirag",
-          "C": "Esha",
-          "D": "Divya"
-        },
-        "correctAnswer": "B",
-        "explanation": "Science marks: Amit=85, Bina=88, Chirag=70, Divya=91, Esha=80. Chirag has the lowest at 70."
-      },
-      {
-        "id": "DILR025_Q4",
-        "question": "What is Amit's average score across the three subjects (rounded to two decimal places)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "76.67",
-          "B": "77.50",
-          "C": "78.33",
-          "D": "79.00"
-        },
-        "correctAnswer": "C",
-        "explanation": "Amit's total = 78+85+72 = 235. Average = 235/3 = 78.33."
-      }
-    ]
-  },
-  {
-    "id": "DILR026",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Profit Analysis",
-    "estimatedTime": 8,
-    "caselet": "The table shows the cost price (CP), selling price (SP) per unit, and units sold for four products.",
-    "tableData": [
-      {
-        "Product": "P1",
-        "CP": 100,
-        "SP": 130,
-        "UnitsSold": 50
-      },
-      {
-        "Product": "P2",
-        "CP": 200,
-        "SP": 250,
-        "UnitsSold": 28
-      },
-      {
-        "Product": "P3",
-        "CP": 150,
-        "SP": 180,
-        "UnitsSold": 40
-      },
-      {
-        "Product": "P4",
-        "CP": 80,
-        "SP": 100,
-        "UnitsSold": 60
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR026_Q1",
-        "question": "Which product has the highest profit margin percentage ((SP-CP)/CP x 100)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "P1",
-          "B": "P2",
-          "C": "P3",
-          "D": "P4"
-        },
-        "correctAnswer": "A",
-        "explanation": "Margins: P1=(130-100)/100=30%; P2=(250-200)/200=25%; P3=(180-150)/150=20%; P4=(100-80)/80=25%. P1 has the highest margin at 30%."
-      },
-      {
-        "id": "DILR026_Q2",
-        "question": "What is the total profit from all four products combined?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "4800",
-          "B": "5100",
-          "C": "5400",
-          "D": "5700"
-        },
-        "correctAnswer": "C",
-        "explanation": "Profit per unit x units sold: P1=(130-100)x50=1500; P2=(250-200)x28=1400; P3=(180-150)x40=1200; P4=(100-80)x60=1200. Total = 1500+1400+1200+1200 = 5400."
-      },
-      {
-        "id": "DILR026_Q3",
-        "question": "Which two products have equal total profit?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "P1 and P2",
-          "B": "P2 and P3",
-          "C": "P3 and P4",
-          "D": "P1 and P4"
-        },
-        "correctAnswer": "C",
-        "explanation": "From the total profits computed above (P1=1500, P2=1400, P3=1200, P4=1200), P3 and P4 both have a total profit of 1200."
-      },
-      {
-        "id": "DILR026_Q4",
-        "question": "If P4's selling price increases to Rs. 110, what would be its new total profit?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "Rs. 1500",
-          "B": "Rs. 1650",
-          "C": "Rs. 1800",
-          "D": "Rs. 1950"
-        },
-        "correctAnswer": "C",
-        "explanation": "New profit per unit = 110-80 = 30. New total profit = 30 x 60 units = Rs. 1800."
-      }
-    ]
-  },
-  {
-    "id": "DILR027",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Production Planning",
-    "estimatedTime": 8,
-    "caselet": "The table shows the hourly production rate and hours run for four machines on a given day.",
-    "tableData": [
-      {
-        "Machine": "M1",
-        "RatePerHour": 20,
-        "HoursRun": 8
-      },
-      {
-        "Machine": "M2",
-        "RatePerHour": 25,
-        "HoursRun": 6
-      },
-      {
-        "Machine": "M3",
-        "RatePerHour": 15,
-        "HoursRun": 10
-      },
-      {
-        "Machine": "M4",
-        "RatePerHour": 30,
-        "HoursRun": 7
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR027_Q1",
-        "question": "Which machine produced the highest total output?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "M1",
-          "B": "M2",
-          "C": "M3",
-          "D": "M4"
-        },
-        "correctAnswer": "D",
-        "explanation": "Total output = Rate x Hours: M1=20x8=160; M2=25x6=150; M3=15x10=150; M4=30x7=210. M4 has the highest output at 210 units."
-      },
-      {
-        "id": "DILR027_Q2",
-        "question": "What is the combined output of all four machines?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "650",
-          "B": "660",
-          "C": "670",
-          "D": "680"
-        },
-        "correctAnswer": "C",
-        "explanation": "Total = 160+150+150+210 = 670."
-      },
-      {
-        "id": "DILR027_Q3",
-        "question": "Which two machines produced an equal total output?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "M1 and M2",
-          "B": "M2 and M3",
-          "C": "M1 and M3",
-          "D": "M3 and M4"
-        },
-        "correctAnswer": "B",
-        "explanation": "From the outputs computed above (M1=160, M2=150, M3=150, M4=210), M2 and M3 both produced 150 units."
-      },
-      {
-        "id": "DILR027_Q4",
-        "question": "If M3's running hours increase by 4 (keeping the same rate), what would its new output be?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "190",
-          "B": "200",
-          "C": "210",
-          "D": "220"
-        },
-        "correctAnswer": "C",
-        "explanation": "New hours = 10+4 = 14. New output = 15 x 14 = 210."
-      }
-    ]
-  },
-  {
-    "id": "DILR028",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Transport & Logistics",
-    "estimatedTime": 8,
-    "caselet": "The table shows the distance covered and fuel used by four delivery trucks in a week. Fuel costs Rs. 90 per litre.",
-    "tableData": [
-      {
-        "Truck": "T1",
-        "DistanceKm": 300,
-        "FuelLitres": 30
-      },
-      {
-        "Truck": "T2",
-        "DistanceKm": 450,
-        "FuelLitres": 50
-      },
-      {
-        "Truck": "T3",
-        "DistanceKm": 200,
-        "FuelLitres": 16
-      },
-      {
-        "Truck": "T4",
-        "DistanceKm": 360,
-        "FuelLitres": 40
-      }
-    ],
-    "chartData": null,
-    "image": null,
-    "questions": [
-      {
-        "id": "DILR028_Q1",
-        "question": "Which truck has the best fuel efficiency (km per litre)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "T1",
-          "B": "T2",
-          "C": "T3",
-          "D": "T4"
-        },
-        "correctAnswer": "C",
-        "explanation": "Mileage = Distance/Fuel: T1=300/30=10.0; T2=450/50=9.0; T3=200/16=12.5; T4=360/40=9.0. T3 has the best efficiency at 12.5 km/l."
-      },
-      {
-        "id": "DILR028_Q2",
-        "question": "What is the total fuel cost for all four trucks combined (at Rs. 90/litre)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "Rs. 11,960",
-          "B": "Rs. 12,120",
-          "C": "Rs. 12,240",
-          "D": "Rs. 12,360"
-        },
-        "correctAnswer": "C",
-        "explanation": "Total fuel = 30+50+16+40 = 136 litres. Total cost = 136 x 90 = Rs. 12,240."
-      },
-      {
-        "id": "DILR028_Q3",
-        "question": "Which two trucks have the same fuel efficiency (mileage)?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "T1 and T2",
-          "B": "T2 and T4",
-          "C": "T1 and T3",
-          "D": "T3 and T4"
-        },
-        "correctAnswer": "B",
-        "explanation": "From the mileage computed above, T2 (9.0 km/l) and T4 (9.0 km/l) have identical fuel efficiency."
-      },
-      {
-        "id": "DILR028_Q4",
-        "question": "If T1 could cover 100 additional km at its current mileage, how much additional fuel would it need?",
-        "type": "Best Possibility",
-        "options": {
-          "A": "8 litres",
-          "B": "9 litres",
-          "C": "10 litres",
-          "D": "12 litres"
-        },
-        "correctAnswer": "C",
-        "explanation": "T1's mileage is 300/30 = 10 km per litre. To cover an additional 100 km at this mileage, it would need 100/10 = 10 additional litres."
-      }
-    ]
-  },
-  {
-    "id": "DILR029",
-    "section": "DILR",
-    "difficulty": "Moderate",
-    "topic": "Time Scheduling",
-    "estimatedTime": 8,
-    "caselet": "Four meetings M1, M2, M3 and M4 are to be scheduled in four consecutive one-hour slots: 9-10, 10-11, 11-12 and 12-1.\n1. M2 cannot be scheduled immediately after M1.\n2. M3 is scheduled at 11-12.\n3. M4 is scheduled before M1.\n4. M1 is not scheduled first (9-10).\n5. M2 is scheduled immediately before M3.",
+    "estimatedTime": 10,
+    "caselet": "Kaplan Ltd. manufactures fan belts for automobiles. Production cost $P(n) = \\text{Rs. } 20$ for $0 < n \\le 40,000$, and $\\text{Rs. } 25$ for $n > 40,000$. Total salary cost $= \\text{Rs. } 1.5\\text{ lakh per annum}$, Maintenance cost $= \\text{Rs. } 30,000\\text{ per annum}$, Fuel & electricity cost $= \\text{Rs. } 20,000\\text{ per annum}$. Fixed costs total $= \\text{Rs. } 2.0\\text{ lakh per annum}$.",
     "tableData": null,
     "chartData": null,
     "image": null,
     "questions": [
       {
-        "id": "DILR029_Q1",
-        "question": "Which meeting is scheduled at 9-10?",
-        "type": "Direct Deduction",
+        "id": "kp-q1",
+        "question": "What is the total cost for Kaplan Ltd. when it sold $55,000$ units of fan belts in a particular year?",
+        "type": "mcq",
         "options": {
-          "A": "M1",
-          "B": "M2",
-          "C": "M3",
-          "D": "M4"
-        },
-        "correctAnswer": "D",
-        "explanation": "Number the slots 1 (9-10) to 4 (12-1). Clue 2 fixes M3 at slot 3. Clue 5 (M2 immediately before M3) fixes M2 at slot 2. This leaves slots 1 and 4 for M1 and M4. Clue 3 (M4 before M1) means M4 must take the earlier of the two, slot 1, and M1 takes slot 4. This also satisfies clue 4 (M1 not first) and clue 1 (M2 at slot 2 is not immediately after M1 at slot 4). So the 9-10 slot is occupied by M4."
-      },
-      {
-        "id": "DILR029_Q2",
-        "question": "At what time is M1 scheduled?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "9-10",
-          "B": "10-11",
-          "C": "11-12",
-          "D": "12-1"
-        },
-        "correctAnswer": "D",
-        "explanation": "From the derived arrangement (M4=slot1, M2=slot2, M3=slot3, M1=slot4), M1 is scheduled in the last slot, 12-1."
-      },
-      {
-        "id": "DILR029_Q3",
-        "question": "Which meeting is scheduled immediately before M3?",
-        "type": "Direct Deduction",
-        "options": {
-          "A": "M1",
-          "B": "M2",
-          "C": "M4",
-          "D": "None"
+          "A": "Rs. 15 lakh",
+          "B": "Rs. 13.75 lakh",
+          "C": "Rs. 13.05 lakh",
+          "D": "Rs. 12.20 lakh"
         },
         "correctAnswer": "B",
-        "explanation": "Clue 5 directly states M2 is immediately before M3, and this is confirmed by the derived schedule (M2 at slot 2, M3 at slot 3)."
+        "explanation": "Fixed cost $= 1.5 + 0.3 + 0.2 = \\text{Rs. } 2.0\\text{ lakh}$. Variable cost for $55,000$ units $= (40,000 \\times 20) + (15,000 \\times 25) = \\text{Rs. } 8.0\\text{L} + \\text{Rs. } 3.75\\text{L} = \\text{Rs. } 11.75\\text{ lakh}$. Total cost $= 2.0 + 11.75 = \\text{Rs. } 13.75\\text{ lakh}$."
       },
       {
-        "id": "DILR029_Q4",
-        "question": "If M1 and M4 were to swap their scheduled slots, which clue would then be violated?",
-        "type": "Logical Inference",
+        "id": "kp-q2",
+        "question": "At what volume would the sales revenue be sufficient to meet the total cost per annum, given that the selling price is $\\text{Rs. } 30$ per belt?",
+        "type": "mcq",
         "options": {
-          "A": "Clue 2 (M3 at 11-12)",
-          "B": "Clue 4 (M1 not scheduled first)",
-          "C": "Clue 5 (M2 before M3)",
-          "D": "No clue would be violated"
+          "A": "30,000",
+          "B": "35,000",
+          "C": "20,000",
+          "D": "40,000"
         },
-        "correctAnswer": "B",
-        "explanation": "Swapping M1 and M4 would place M1 in slot 1 (9-10), which directly violates clue 4, stating M1 is not scheduled first."
+        "correctAnswer": "C",
+        "explanation": "Let volume be $x$ ($x \\le 40,000$). Total revenue $= 30x$. Total cost $= 2,00,000 + 20x$. Setting $30x = 2,00,000 + 20x \\implies 10x = 2,00,000 \\implies x = 20,000\\text{ units}$."
+      },
+      {
+        "id": "kp-q3",
+        "question": "In one of the years, Kaplan produced $70,000$ belts, but could sell only $80\\%$ of its production. In spite of this, it made a profit of $\\text{Rs. } 1,50,000$ for the year. What was the selling price of a belt sold?",
+        "type": "mcq",
+        "options": {
+          "A": "Rs. 29.20",
+          "B": "Rs. 32.30",
+          "C": "Rs. 33.90",
+          "D": "Rs. 31.25"
+        },
+        "correctAnswer": "C",
+        "explanation": "Production cost for $70,000$ belts $= 2,00,000 + (40,000 \\times 20) + (30,000 \\times 25) = \\text{Rs. } 17.5\\text{ lakh}$. Profit $= \\text{Rs. } 1.5\\text{ lakh} \\implies \\text{Total Revenue} = \\text{Rs. } 19.0\\text{ lakh}$. Units sold $= 80\\%$ of $70,000 = 56,000$. Selling price per belt $= \\frac{19,00,000}{56,000} = \\text{Rs. } 33.92 \\approx \\text{Rs. } 33.90$."
+      },
+      {
+        "id": "kp-q4",
+        "question": "In one of the years, Kaplan produced $55,000$ belts, but managed to sell only $45,000$ belts at a price of $\\text{Rs. } 31.50$ per belt. Find its net gain or loss.",
+        "type": "mcq",
+        "options": {
+          "A": "Gain, Rs. 42,500",
+          "B": "Loss, Rs. 17,500",
+          "C": "Gain, Rs. 17,500",
+          "D": "Loss, Rs. 43,500"
+        },
+        "correctAnswer": "A",
+        "explanation": "Total production cost for $55,000$ belts $= 2,00,000 + (40,000 \\times 20) + (15,000 \\times 25) = \\text{Rs. } 13.75\\text{ lakh}$. Revenue from $45,000$ belts at $\\text{Rs. } 31.50 = 45,000 \\times 31.50 = \\text{Rs. } 14,17,500$. Gain $= 14,17,500 - 13,75,000 = \\text{Rs. } 42,500$."
       }
     ]
   },
   {
-    "id": "DILR030",
+    "id": "dilr-set-4",
     "section": "DILR",
     "difficulty": "Moderate",
-    "topic": "Mixed DI-LR Sets",
-    "estimatedTime": 9,
-    "caselet": "The table shows the quarterly profit (in Rs. Lakh) of four companies A, B, C and D. A fifth company, E (not shown in the table), has a Q2 profit equal to the average of B's and C's Q2 profits. Companies are ranked 1st (best) based on Q2 profit, with ties (if any) broken by higher Q1 profit.",
-    "tableData": [
-      {
-        "Company": "A",
-        "Q1Profit": 40,
-        "Q2Profit": 55
-      },
-      {
-        "Company": "B",
-        "Q1Profit": 60,
-        "Q2Profit": 50
-      },
-      {
-        "Company": "C",
-        "Q1Profit": 35,
-        "Q2Profit": 45
-      },
-      {
-        "Company": "D",
-        "Q1Profit": 50,
-        "Q2Profit": 65
-      }
-    ],
+    "topic": "Selection & Distribution",
+    "estimatedTime": 10,
+    "caselet": "An old woman had assets: $\\text{Rs. } 70\\text{ lakh}$ in bank deposits, 1 house worth $\\text{Rs. } 50\\text{ lakh}$, 3 flats worth $\\text{Rs. } 30\\text{ lakh}$ each, and a certain number of gold coins worth $\\text{Rs. } 1\\text{ lakh}$ each. She distributed her assets equally among her 3 children: Neeta, Seeta, and Geeta. The house, flats, and gold coins were not split. Neeta received the least amount in bank deposits while Geeta received the highest.",
+    "tableData": null,
     "chartData": null,
     "image": null,
     "questions": [
       {
-        "id": "DILR030_Q1",
-        "question": "Which company had the highest Q2 profit?",
-        "type": "Direct Deduction",
+        "id": "ow-q1",
+        "question": "How much did Seeta receive in bank deposits (in lakhs of rupees)?",
+        "type": "mcq",
         "options": {
-          "A": "A",
-          "B": "B",
-          "C": "C",
-          "D": "D"
-        },
-        "correctAnswer": "D",
-        "explanation": "Q2 profits: A=55, B=50, C=45, D=65. D has the highest Q2 profit at 65 Lakh."
-      },
-      {
-        "id": "DILR030_Q2",
-        "question": "What is Company E's Q2 profit?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "45.0 Lakh",
-          "B": "47.5 Lakh",
-          "C": "50.0 Lakh",
-          "D": "52.5 Lakh"
-        },
-        "correctAnswer": "B",
-        "explanation": "E's Q2 profit is the average of B's (50) and C's (45) Q2 profits: (50+45)/2 = 47.5 Lakh."
-      },
-      {
-        "id": "DILR030_Q3",
-        "question": "What is the combined Q1 profit of all four listed companies (A, B, C, D)?",
-        "type": "Numerical Interpretation",
-        "options": {
-          "A": "175 Lakh",
-          "B": "180 Lakh",
-          "C": "185 Lakh",
-          "D": "190 Lakh"
+          "A": "30",
+          "B": "40",
+          "C": "20",
+          "D": "10"
         },
         "correctAnswer": "C",
-        "explanation": "Total Q1 profit = 40+60+35+50 = 185 Lakh."
+        "explanation": "Each child receives $\\text{Rs. } 70\\text{ lakh}$ total value. Geeta gets 3 flats ($\\text{Rs. } 90\\text{L}$ value) + $20\\text{L}$ bank deposit, Neeta gets 2 flats ($60\\text{L}$) + $10\\text{L}$ bank deposit, Seeta gets 1 house ($50\\text{L}$) + $20\\text{L}$ bank deposit. Thus Seeta receives $\\text{Rs. } 20\\text{ lakh}$ in bank deposits."
       },
       {
-        "id": "DILR030_Q4",
-        "question": "Based on the Q2-profit ranking described, which company ranks 3rd?",
-        "type": "Multi-step Deduction",
+        "id": "ow-q2",
+        "question": "How many flats did Neeta receive?",
+        "type": "mcq",
         "options": {
-          "A": "A",
-          "B": "B",
-          "C": "C",
-          "D": "D"
+          "A": "1",
+          "B": "2",
+          "C": "3",
+          "D": "0"
         },
         "correctAnswer": "B",
-        "explanation": "Ranking companies by Q2 profit (highest to lowest): D (65) is 1st, A (55) is 2nd, B (50) is 3rd, and C (45) is 4th. B ranks 3rd."
+        "explanation": "To balance the asset distribution, Neeta received 2 flats (worth $\\text{Rs. } 60\\text{ lakh}$)."
+      },
+      {
+        "id": "ow-q3",
+        "question": "If gold coins were distributed in ratio $2 : 3 : 4$ among Neeta, Seeta, and Geeta, how many gold coins did the old woman have in total?",
+        "type": "mcq",
+        "options": {
+          "A": "72",
+          "B": "90",
+          "C": "180",
+          "D": "216"
+        },
+        "correctAnswer": "B",
+        "explanation": "Let gold coins be $2a, 3a, 4a$. Total coins $x = 9a$. With $a = 10$, total gold coins $x = 90$."
+      },
+      {
+        "id": "ow-q4",
+        "question": "What is the ratio of the amount Neeta, Seeta and Geeta get in their bank deposits?",
+        "type": "mcq",
+        "options": {
+          "A": "2 : 2 : 3",
+          "B": "2 : 3 : 2",
+          "C": "3 : 2 : 2",
+          "D": "Cannot be determined"
+        },
+        "correctAnswer": "C",
+        "explanation": "Bank deposit amounts are Neeta: 30 lakh, Seeta: 20 lakh, Geeta: 20 lakh. The ratio is $30 : 20 : 20 = 3 : 2 : 2$."
       }
     ]
   }

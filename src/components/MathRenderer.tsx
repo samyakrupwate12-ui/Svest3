@@ -12,16 +12,21 @@ interface MathRendererProps {
  * so they can be properly rendered by KaTeX. This allows data files to keep
  * their human-readable Unicode notation while still being rendered beautifully.
  */
-function unicodeToLatex(text: string): string {
-  // Superscripts: wrap standalone number/char + superscript in $...$
-  // Order matters: higher exponents first to avoid partial matches
+function convertNonLatexMath(text: string): string {
   let s = text;
 
-  // Fraction patterns (e.g. "36/11" preceded by nothing or space, followed by nothing or space)
-  // Only convert fractions that are "pure" fractions like a/b (digits only)
-  s = s.replace(/\b(\d+)\/(\d+)\b/g, (_, a, b) => `$\\frac{${a}}{${b}}$`);
+  // Degrees: 40° -> $40^\circ$
+  s = s.replace(/(\d+(?:\.\d+)?)\s*°/g, '$$1^\\circ$');
 
-  // Superscript Unicode characters → LaTeX exponent
+  // Fractions: standalone digit/digit, e.g. 3/7 or 338/473 -> $\frac{338}{473}$
+  // Avoid matching dates like 23/05/2005
+  s = s.replace(/(^|[\s(=+\-*])(\d+)\/(\d+)([\s)=+\-*.,]|$)/g, '$1$\\frac{$2}{$3}$$4');
+
+  // Mixed fractions: 5 5/9% -> $5\frac{5}{9}\%$
+  s = s.replace(/(\d+)\s+(\d+)\/(\d+)%/g, '$$1\\frac{$2}{$3}\\%$');
+  s = s.replace(/(\d+)\s+(\d+)\/(\d+)/g, '$$1\\frac{$2}{$3}$');
+
+  // Superscript Unicode characters
   s = s.replace(/(\S+)\u00B9/g, '$1^{1}');   // ¹
   s = s.replace(/(\S+)\u00B2/g, '$1^{2}');   // ²
   s = s.replace(/(\S+)\u00B3/g, '$1^{3}');   // ³
@@ -40,12 +45,11 @@ function unicodeToLatex(text: string): string {
   s = s.replace(/(\S+)\u2083/g, '$1_{3}');   // ₃
   s = s.replace(/(\S+)\u2084/g, '$1_{4}');   // ₄
 
-  // Square root  √x → $\sqrt{x}$
-  s = s.replace(/\u221A(\d+)/g, (_, n) => `$\\sqrt{${n}}$`);
-  s = s.replace(/\u221A([a-zA-Z])/g, (_, c) => `$\\sqrt{${c}}$`);
-  s = s.replace(/\u221A\(([^)]+)\)/g, (_, inner) => `$\\sqrt{${inner}}$`);
+  // Square root: √4096, √x, √(inner)
+  s = s.replace(/\u221A\(([^)]+)\)/g, '$\\sqrt{$1}$');
+  s = s.replace(/\u221A([a-zA-Z0-9.]+)/g, '$\\sqrt{$1}$');
 
-  // Operators
+  // Math operators
   s = s.replace(/\u00D7/g, '$\\times$');   // ×
   s = s.replace(/\u00F7/g, '$\\div$');     // ÷
   s = s.replace(/\u2265/g, '$\\ge$');      // ≥
@@ -57,13 +61,18 @@ function unicodeToLatex(text: string): string {
   s = s.replace(/\u221E/g, '$\\infty$');   // ∞
   s = s.replace(/\u2248/g, '$\\approx$');  // ≈
 
+  // Geometry symbols
+  s = s.replace(/[\u2220]\s*([A-Za-z0-9]+)/g, '$\\angle $1$'); // ∠A
+  s = s.replace(/[\u2220]/g, '$\\angle$');                      // ∠
+  s = s.replace(/[\u25B3\u0394]\s*([A-Za-z0-9]+)/g, '$\\Delta $1$'); // ∆PQR
+  s = s.replace(/[\u25B3\u0394]/g, '$\\Delta$');
+
   // Greek letters
   s = s.replace(/\u03B1/g, '$\\alpha$');   // α
   s = s.replace(/\u03B2/g, '$\\beta$');    // β
   s = s.replace(/\u03B3/g, '$\\gamma$');   // γ
   s = s.replace(/\u03B8/g, '$\\theta$');   // θ
   s = s.replace(/\u03C0/g, '$\\pi$');      // π
-  s = s.replace(/\u0394/g, '$\\Delta$');   // Δ
   s = s.replace(/\u03A3/g, '$\\Sigma$');   // Σ
 
   return s;
@@ -72,11 +81,22 @@ function unicodeToLatex(text: string): string {
 export default function MathRenderer({ text, className = '' }: MathRendererProps) {
   if (!text) return null;
 
-  // Pre-process Unicode math notation into LaTeX
-  const processed = unicodeToLatex(text);
+  // 1. Split by existing LaTeX math delimiters: $$...$$ (block) or $...$ (inline)
+  const initialTokens = text.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g);
 
-  // Split by LaTeX delimiters: $$...$$ (block) or $...$ (inline)
-  const parts = processed.split(/(\$\$[\s\S]*?\$\$|\$[^$]*?\$)/g);
+  // 2. Only process the non-LaTeX tokens for Unicode conversions so existing LaTeX is never corrupted
+  const processedSegments: string[] = [];
+  for (const token of initialTokens) {
+    if (token.startsWith('$') && token.endsWith('$')) {
+      processedSegments.push(token);
+    } else {
+      processedSegments.push(convertNonLatexMath(token));
+    }
+  }
+
+  // 3. Re-split any newly converted LaTeX tokens and render with KaTeX
+  const finalFullText = processedSegments.join('');
+  const parts = finalFullText.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g);
 
   return (
     <span className={className}>

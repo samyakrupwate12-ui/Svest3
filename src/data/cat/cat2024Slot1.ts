@@ -64,7 +64,17 @@ They have a new nickname-a flattering one, this time. "We call them ecosystem en
 
 Silly-looking or not, though, the zebra rat-the smallest bandicoot, more commonly known today as the western barred bandicoot-exhibited a genius for survival in the harsh outback, where its ancestors had persisted for some 26 million years. Its births were triggered by rainfall in the bone-dry desert. It carried its breath-mint-size babies in a backward-facing pouch so mothers could forage for food and dig shallow, camouflaged shelters.
 
-[Passage truncated...]`,
+Still, these adaptations did not prepare the western barred bandicoot for the colonial-era transformation of its ecosystem, particularly the onslaught of imported British animals, from cattle and rabbits that damaged delicate desert vegetation to ravenous house cats that soon developed a taste for bandicoots. Several of the dozen-odd bandicoot species went extinct, and by the 1940s the western barred bandicoot, whose original range stretched across much of the continent, persisted only on two predator-free islands in Shark Bay, off Australia's western coast.
+
+"Our isolated fauna had simply not been exposed to these predators," says Reece Pedler, an ecologist with the Wild Deserts conservation program.
+
+Now Wild Deserts is using descendants of those few thousand island survivors, called Shark Bay bandicoots, in a new effort to seed a mainland bandicoot revival. They've imported 20 bandicoots to a preserve on the edge of the Strzelecki Desert, in the remote interior of New South Wales. This sanctuary is a challenging place, desolate much of the year, with one of the world's most mercurial rainfall patterns-relentless droughts followed by sudden drenching floods.
+
+The imported bandicoots occupy two fenced "exclosures," cleared of invasive rabbits (courtesy of Pedler's sheepdog) and of feral cats (which slunk off once the rabbits disappeared). A third fenced area contains the program's Wild Training Zone, where two other rare marsupials (bilbies, a larger type of bandicoot, and mulgaras, a somewhat fearsome fuzzball known for sucking the brains out of prey) currently share terrain with controlled numbers of cats, learning to evade them. It's unclear whether the Shark Bay bandicoots, which are perhaps even more predator-naive than their now-extinct mainland bandicoot kin, will be able to make that kind of breakthrough.
+
+For now, though, a recent surge of rainfall has led to a bandicoot joey boom, raising the Wild Deserts population to about 100, with other sanctuaries adding to that number. There are also signs of rebirth in the landscape itself. With their constant digging, the bandicoots trap moisture and allow for seed germination so the cattle-damaged desert can restore itself.
+
+They have a new nickname-a flattering one, this time. "We call them ecosystem engineers," Pedler says.`,
         questionText: "The text uses the word 'exclosures' because Wild Deserts has adopted a measure of",
         options: [
           { id: 'a', text: 'restoring cattle damaged deserts to green landscapes.' },
@@ -81,7 +91,19 @@ Silly-looking or not, though, the zebra rat-the smallest bandicoot, more commonl
         type: 'mcq',
         passage: `Landing in Australia, the British colonists weren't much impressed with the small-bodied, slender-snooted marsupials called bandicoots. "Their muzzle, which is much too long, gives them an air exceedingly stupid," one naturalist noted in 1805. They nicknamed one type the "zebra rat" because of its black-striped rump.
 
-[Passage truncated...]`,
+Silly-looking or not, though, the zebra rat-the smallest bandicoot, more commonly known today as the western barred bandicoot-exhibited a genius for survival in the harsh outback, where its ancestors had persisted for some 26 million years. Its births were triggered by rainfall in the bone-dry desert. It carried its breath-mint-size babies in a backward-facing pouch so mothers could forage for food and dig shallow, camouflaged shelters.
+
+Still, these adaptations did not prepare the western barred bandicoot for the colonial-era transformation of its ecosystem, particularly the onslaught of imported British animals, from cattle and rabbits that damaged delicate desert vegetation to ravenous house cats that soon developed a taste for bandicoots. Several of the dozen-odd bandicoot species went extinct, and by the 1940s the western barred bandicoot, whose original range stretched across much of the continent, persisted only on two predator-free islands in Shark Bay, off Australia's western coast.
+
+"Our isolated fauna had simply not been exposed to these predators," says Reece Pedler, an ecologist with the Wild Deserts conservation program.
+
+Now Wild Deserts is using descendants of those few thousand island survivors, called Shark Bay bandicoots, in a new effort to seed a mainland bandicoot revival. They've imported 20 bandicoots to a preserve on the edge of the Strzelecki Desert, in the remote interior of New South Wales. This sanctuary is a challenging place, desolate much of the year, with one of the world's most mercurial rainfall patterns-relentless droughts followed by sudden drenching floods.
+
+The imported bandicoots occupy two fenced "exclosures," cleared of invasive rabbits (courtesy of Pedler's sheepdog) and of feral cats (which slunk off once the rabbits disappeared). A third fenced area contains the program's Wild Training Zone, where two other rare marsupials (bilbies, a larger type of bandicoot, and mulgaras, a somewhat fearsome fuzzball known for sucking the brains out of prey) currently share terrain with controlled numbers of cats, learning to evade them. It's unclear whether the Shark Bay bandicoots, which are perhaps even more predator-naive than their now-extinct mainland bandicoot kin, will be able to make that kind of breakthrough.
+
+For now, though, a recent surge of rainfall has led to a bandicoot joey boom, raising the Wild Deserts population to about 100, with other sanctuaries adding to that number. There are also signs of rebirth in the landscape itself. With their constant digging, the bandicoots trap moisture and allow for seed germination so the cattle-damaged desert can restore itself.
+
+They have a new nickname-a flattering one, this time. "We call them ecosystem engineers," Pedler says.`,
         questionText: 'Which one of the following options does NOT represent the characteristics of the western barred bandicoot?',
         options: [
           { id: 'a', text: 'Shallow diggers having an elongated muzzle' },
@@ -98,7 +120,19 @@ Silly-looking or not, though, the zebra rat-the smallest bandicoot, more commonl
         type: 'mcq',
         passage: `Landing in Australia, the British colonists weren't much impressed with the small-bodied, slender-snooted marsupials called bandicoots. "Their muzzle, which is much too long, gives them an air exceedingly stupid," one naturalist noted in 1805. They nicknamed one type the "zebra rat" because of its black-striped rump.
 
-[Passage truncated...]`,
+Silly-looking or not, though, the zebra rat-the smallest bandicoot, more commonly known today as the western barred bandicoot-exhibited a genius for survival in the harsh outback, where its ancestors had persisted for some 26 million years. Its births were triggered by rainfall in the bone-dry desert. It carried its breath-mint-size babies in a backward-facing pouch so mothers could forage for food and dig shallow, camouflaged shelters.
+
+Still, these adaptations did not prepare the western barred bandicoot for the colonial-era transformation of its ecosystem, particularly the onslaught of imported British animals, from cattle and rabbits that damaged delicate desert vegetation to ravenous house cats that soon developed a taste for bandicoots. Several of the dozen-odd bandicoot species went extinct, and by the 1940s the western barred bandicoot, whose original range stretched across much of the continent, persisted only on two predator-free islands in Shark Bay, off Australia's western coast.
+
+"Our isolated fauna had simply not been exposed to these predators," says Reece Pedler, an ecologist with the Wild Deserts conservation program.
+
+Now Wild Deserts is using descendants of those few thousand island survivors, called Shark Bay bandicoots, in a new effort to seed a mainland bandicoot revival. They've imported 20 bandicoots to a preserve on the edge of the Strzelecki Desert, in the remote interior of New South Wales. This sanctuary is a challenging place, desolate much of the year, with one of the world's most mercurial rainfall patterns-relentless droughts followed by sudden drenching floods.
+
+The imported bandicoots occupy two fenced "exclosures," cleared of invasive rabbits (courtesy of Pedler's sheepdog) and of feral cats (which slunk off once the rabbits disappeared). A third fenced area contains the program's Wild Training Zone, where two other rare marsupials (bilbies, a larger type of bandicoot, and mulgaras, a somewhat fearsome fuzzball known for sucking the brains out of prey) currently share terrain with controlled numbers of cats, learning to evade them. It's unclear whether the Shark Bay bandicoots, which are perhaps even more predator-naive than their now-extinct mainland bandicoot kin, will be able to make that kind of breakthrough.
+
+For now, though, a recent surge of rainfall has led to a bandicoot joey boom, raising the Wild Deserts population to about 100, with other sanctuaries adding to that number. There are also signs of rebirth in the landscape itself. With their constant digging, the bandicoots trap moisture and allow for seed germination so the cattle-damaged desert can restore itself.
+
+They have a new nickname-a flattering one, this time. "We call them ecosystem engineers," Pedler says.`,
         questionText: 'According to the text, the western barred bandicoots now have a flattering name because they have',
         options: [
           { id: 'a', text: 'aided in altering an arid environment.' },
@@ -156,7 +190,13 @@ Above all, we need politics and institutions. Shiller [the Nobel prize winning e
         type: 'mcq',
         passage: `Oftentimes, when economists cross borders, they are less interested in learning from others than in invading their garden plots. Gary Becker, for instance, pioneered the idea of human capital. To do so, he famously tackled topics like crime and domesticity, applying methods honed in the study of markets to domains of nonmarket life. He projected economics outward into new realms: for example, by revealing the extent to which humans calculate marginal utilities when choosing their spouses or stealing from neighbors. At the same time, he did not let other ways of thinking enter his own economic realm: for example, he did not borrow from anthropology or history or let observations of nonmarket economics inform his homo economicus. Becker was a picture of the imperial economist in the heyday of the discipline's bravura.
 
-[Passage truncated...]`,
+Times have changed for the once almighty discipline. Economics has been taken to task, within and beyond its ramparts. Some economists have reached out, imported, borrowed, and collaborated—been less imperial, more open. Consider Thomas Piketty and his outreach to historians. The booming field of behavioral economics-the fusion of economics and social psychology-is another case. Having spawned active subfields, like judgment, decisionmaking and a turn to experimentation, the field aims to go beyond the caricature of Rational Man to explain how humans make decisions....
+
+It is important to underscore how this flips the way we think about economics. For generations, economists have presumed that people have interests-"preferences," in the neoclassical argot-that get revealed in the course of peoples' choices. Interests come before actions and determine them. If you are hungry, you buy lunch; if you are cold, you get a sweater. If you only have so much money and can't afford to deal with both your growling stomach and your shivering, which need you choose to meet using your scarce savings reveals your preference.
+
+Psychologists take one look at this simple formulation and shake their heads. Increasingly, even some mainstream economists have to admit that homo economicus doesn't always behave like the textbook maximizer; irrational behavior can't simply be waved away as extraeconomic expressions of passions over interests, and thus the domain of other disciplines.... This is one place where the humanist can help the economist. If narrative economics is going to help us understand how rivals duke it out, who wins and who loses, we are going to need much more than lessons from epidemiological studies of viruses or intracranial stimuli.
+
+Above all, we need politics and institutions. Shiller [the Nobel prize winning economist] connects perceptions of narratives to changes in behavior and thence to social outcomes. He completes a circle that was key to behavioral economics and brings in storytelling to make sense of how perceptions get framed. This cycle (perception to behavior to society) was once mediated or dominated by institutions: the political parties, lobby groups, and media organizations that played a vital role in legitimating, representing, and excluding interests. Yet institutions have been stripped from Shiller's account, to reveal a bare dynamic of emotions and economics, without the intermediating place of politics.`,
         questionText: '"Times have changed for the once almighty discipline." We can infer from this statement and the associated paragraph that the author is being',
         options: [
           { id: 'a', text: 'disparaging of economists\' inability to precisely predict market behaviour, and are now borrowing from other disciplines to remedy this.' },
@@ -173,7 +213,13 @@ Above all, we need politics and institutions. Shiller [the Nobel prize winning e
         type: 'mcq',
         passage: `Oftentimes, when economists cross borders, they are less interested in learning from others than in invading their garden plots. Gary Becker, for instance, pioneered the idea of human capital. To do so, he famously tackled topics like crime and domesticity, applying methods honed in the study of markets to domains of nonmarket life. He projected economics outward into new realms: for example, by revealing the extent to which humans calculate marginal utilities when choosing their spouses or stealing from neighbors. At the same time, he did not let other ways of thinking enter his own economic realm: for example, he did not borrow from anthropology or history or let observations of nonmarket economics inform his homo economicus. Becker was a picture of the imperial economist in the heyday of the discipline's bravura.
 
-[Passage truncated...]`,
+Times have changed for the once almighty discipline. Economics has been taken to task, within and beyond its ramparts. Some economists have reached out, imported, borrowed, and collaborated—been less imperial, more open. Consider Thomas Piketty and his outreach to historians. The booming field of behavioral economics-the fusion of economics and social psychology-is another case. Having spawned active subfields, like judgment, decisionmaking and a turn to experimentation, the field aims to go beyond the caricature of Rational Man to explain how humans make decisions....
+
+It is important to underscore how this flips the way we think about economics. For generations, economists have presumed that people have interests-"preferences," in the neoclassical argot-that get revealed in the course of peoples' choices. Interests come before actions and determine them. If you are hungry, you buy lunch; if you are cold, you get a sweater. If you only have so much money and can't afford to deal with both your growling stomach and your shivering, which need you choose to meet using your scarce savings reveals your preference.
+
+Psychologists take one look at this simple formulation and shake their heads. Increasingly, even some mainstream economists have to admit that homo economicus doesn't always behave like the textbook maximizer; irrational behavior can'something simply be waved away as extraeconomic expressions of passions over interests, and thus the domain of other disciplines.... This is one place where the humanist can help the economist. If narrative economics is going to help us understand how rivals duke it out, who wins and who loses, we are going to need much more than lessons from epidemiological studies of viruses or intracranial stimuli.
+
+Above all, we need politics and institutions. Shiller [the Nobel prize winning economist] connects perceptions of narratives to changes in behavior and thence to social outcomes. He completes a circle that was key to behavioral economics and brings in storytelling to make sense of how perceptions get framed. This cycle (perception to behavior to society) was once mediated or dominated by institutions: the political parties, lobby groups, and media organizations that played a vital role in legitimating, representing, and excluding interests. Yet institutions have been stripped from Shiller's account, to reveal a bare dynamic of emotions and economics, without the intermediating place of politics.`,
         questionText: 'We can infer from the passage that the term "homo economicus" refers to someone who',
         options: [
           { id: 'a', text: 'maximises their opportunities based on nonmarket choices.' },
@@ -190,7 +236,13 @@ Above all, we need politics and institutions. Shiller [the Nobel prize winning e
         type: 'mcq',
         passage: `Oftentimes, when economists cross borders, they are less interested in learning from others than in invading their garden plots. Gary Becker, for instance, pioneered the idea of human capital. To do so, he famously tackled topics like crime and domesticity, applying methods honed in the study of markets to domains of nonmarket life. He projected economics outward into new realms: for example, by revealing the extent to which humans calculate marginal utilities when choosing their spouses or stealing from neighbors. At the same time, he did not let other ways of thinking enter his own economic realm: for example, he did not borrow from anthropology or history or let observations of nonmarket economics inform his homo economicus. Becker was a picture of the imperial economist in the heyday of the discipline's bravura.
 
-[Passage truncated...]`,
+Times have changed for the once almighty discipline. Economics has been taken to task, within and beyond its ramparts. Some economists have reached out, imported, borrowed, and collaborated—been less imperial, more open. Consider Thomas Piketty and his outreach to historians. The booming field of behavioral economics-the fusion of economics and social psychology-is another case. Having spawned active subfields, like judgment, decisionmaking and a turn to experimentation, the field aims to go beyond the caricature of Rational Man to explain how humans make decisions....
+
+It is important to underscore how this flips the way we think about economics. For generations, economists have presumed that people have interests-"preferences," in the neoclassical argot-that get revealed in the course of peoples' choices. Interests come before actions and determine them. If you are hungry, you buy lunch; if you are cold, you get a sweater. If you only have so much money and can't afford to deal with both your growling stomach and your shivering, which need you choose to meet using your scarce savings reveals your preference.
+
+Psychologists take one look at this simple formulation and shake their heads. Increasingly, even some mainstream economists have to admit that homo economicus doesn't always behave like the textbook maximizer; irrational behavior can't simply be waved away as extraeconomic expressions of passions over interests, and thus the domain of other disciplines.... This is one place where the humanist can help the economist. If narrative economics is going to help us understand how rivals duke it out, who wins and who loses, we are going to need much more than lessons from epidemiological studies of viruses or intracranial stimuli.
+
+Above all, we need politics and institutions. Shiller [the Nobel prize winning economist] connects perceptions of narratives to changes in behavior and thence to social outcomes. He completes a circle that was key to behavioral economics and brings in storytelling to make sense of how perceptions get framed. This cycle (perception to behavior to society) was once mediated or dominated by institutions: the political parties, lobby groups, and media organizations that played a vital role in legitimating, representing, and excluding interests. Yet institutions have been stripped from Shiller's account, to reveal a bare dynamic of emotions and economics, without the intermediating place of politics.`,
         questionText: 'In the first paragraph the author is making the point that economists like Becker',
         options: [
           { id: 'a', text: 'used economics to analyse non-market behaviour, without incorporating perspectives from other areas of inquiry.' },
@@ -293,7 +345,15 @@ Back then, at least, cinema was defined by its ephemerality: the sense that a fi
       {
         id: 'varc-q15',
         type: 'mcq',
-        passage: `In the summer of 2022, subscribers to the US streaming service HBO MAX were alarmed to discover that dozens of the platform's offerings - from the Covid-themed heist thriller Locked Down to the recent remake of The Witches - had been quietly removed from the service . . . [Truncated]`,
+        passage: `In the summer of 2022, subscribers to the US streaming service HBO MAX were alarmed to discover that dozens of the platform's offerings - from the Covid-themed heist thriller Locked Down to the recent remake of The Witches - had been quietly removed from the service . . . The news seemed like vindication to those who had long warned that streaming was more about controlling access to the cultural commons than expanding it, as did reports (since denied by the show's creators) that Netflix had begun editing old episodes of Stranger Things to retroactively improve their visual effects.
+
+What's less clear is whether the commonly prescribed cure for these cultural ills - a return to the material pleasures of physical media - is the right one. While the makers of Blu-ray discs claim they have a shelf life of 100 years, such statistics remain largely theoretical until they come to pass, and are dependent on storage conditions, not to mention the continued availability of playback equipment. The humble DVD has already proved far less resilient, with many early releases already beginning to deteriorate in quality Digital movie purchases provide even less security. Any film "bought" on iTunes could disappear if you move to another territory with a different rights agreement and try to redownload it. It's a bold new frontier in the commodification of art: the birth of the product recall. After a man took to Twitter to bemoan losing access to Cars 2 after moving from Canada to Australia, Apple clarified that users who downloaded films to their devices would retain permanent access to those downloads, even if they relocated to a hemisphere where the [content was] subject to a different set of rights agreements. Thanks to the company's ironclad digital rights management technology, however, such files cannot be moved or backed up, locking you into watching with your Apple account.
+
+Anyone who does manage to acquire Digital Rights Management free (DRM-free) copies of their favourite films must nonetheless grapple with ever-changing file format standards, not to mention data decay - the gradual process by which electronic information slowly but surely corrupts. Only the regular migration of files from hard drive to hard drive can delay the inevitable, in a sisyphean battle against the ravages of digital time.
+
+In a sense, none of this is new. Charlie Chaplin burned the negative of his 1926 film A Woman of the Sea as a tax write-off. Many more films have been lost through accident, negligence or plain indifference. During a heatwave in July 1937, a Fox film vault in New Jersey burned down, destroying a majority of the silent films produced by the studio.
+
+Back then, at least, cinema was defined by its ephemerality: the sense that a film was as good as gone once it left your local cinema. Today, with film studios keen to stress the breadth of their back catalogues (or to put in Hollywood terms, the value of their IPs), audiences may start to wonder why those same studios seem happy to set the vault alight themselves if it'll help next quarter's numbers.`,
         questionText: '"Netflix had begun editing old episodes of Stranger Things to retroactively improve their visual effects." What is the purpose of this example used in the passage?',
         options: [
           { id: 'a', text: 'To show that streaming services are controlling access to the cultural commons rather than expanding it.' },
@@ -308,7 +368,15 @@ Back then, at least, cinema was defined by its ephemerality: the sense that a fi
       {
         id: 'varc-q16',
         type: 'mcq',
-        passage: `In the summer of 2022, subscribers to the US streaming service HBO MAX were alarmed to discover that dozens of the platform's offerings - from the Covid-themed heist thriller Locked Down to the recent remake of The Witches - had been quietly removed from the service . . . [Truncated]`,
+        passage: `In the summer of 2022, subscribers to the US streaming service HBO MAX were alarmed to discover that dozens of the platform's offerings - from the Covid-themed heist thriller Locked Down to the recent remake of The Witches - had been quietly removed from the service . . . The news seemed like vindication to those who had long warned that streaming was more about controlling access to the cultural commons than expanding it, as did reports (since denied by the show's creators) that Netflix had begun editing old episodes of Stranger Things to retroactively improve their visual effects.
+
+What's less clear is whether the commonly prescribed cure for these cultural ills - a return to the material pleasures of physical media - is the right one. While the makers of Blu-ray discs claim they have a shelf life of 100 years, such statistics remain largely theoretical until they come to pass, and are dependent on storage conditions, not to mention the continued availability of playback equipment. The humble DVD has already proved far less resilient, with many early releases already beginning to deteriorate in quality Digital movie purchases provide even less security. Any film "bought" on iTunes could disappear if you move to another territory with a different rights agreement and try to redownload it. It's a bold new frontier in the commodification of art: the birth of the product recall. After a man took to Twitter to bemoan losing access to Cars 2 after moving from Canada to Australia, Apple clarified that users who downloaded films to their devices would retain permanent access to those downloads, even if they relocated to a hemisphere where the [content was] subject to a different set of rights agreements. Thanks to the company's ironclad digital rights management technology, however, such files cannot be moved or backed up, locking you into watching with your Apple account.
+
+Anyone who does manage to acquire Digital Rights Management free (DRM-free) copies of their favourite films must nonetheless grapple with ever-changing file format standards, not to mention data decay - the gradual process by which electronic information slowly but surely corrupts. Only the regular migration of files from hard drive to hard drive can delay the inevitable, in a sisyphean battle against the ravages of digital time.
+
+In a sense, none of this is new. Charlie Chaplin burned the negative of his 1926 film A Woman of the Sea as a tax write-off. Many more films have been lost through accident, negligence or plain indifference. During a heatwave in July 1937, a Fox film vault in New Jersey burned down, destroying a majority of the silent films produced by the studio.
+
+Back then, at least, cinema was defined by its ephemerality: the sense that a film was as good as gone once it left your local cinema. Today, with film studios keen to stress the breadth of their back catalogues (or to put in Hollywood terms, the value of their IPs), audiences may start to wonder why those same studios seem happy to set the vault alight themselves if it'll help next quarter's numbers.`,
         questionText: 'Which one of the following statements about art best captures the arguments made in the passage?',
         options: [
           { id: 'a', text: 'As art is increasingly created, stored and distributed digitally, access to it is counterintuitively likely to be made more difficult by the rapid churn in technology and the whims of host platforms.' },
@@ -323,7 +391,15 @@ Back then, at least, cinema was defined by its ephemerality: the sense that a fi
       {
         id: 'varc-q17',
         type: 'mcq',
-        passage: `In the summer of 2022, subscribers to the US streaming service HBO MAX were alarmed to discover that dozens of the platform's offerings - from the Covid-themed heist thriller Locked Down to the recent remake of The Witches - had been quietly removed from the service . . . [Truncated]`,
+        passage: `In the summer of 2022, subscribers to the US streaming service HBO MAX were alarmed to discover that dozens of the platform's offerings - from the Covid-themed heist thriller Locked Down to the recent remake of The Witches - had been quietly removed from the service . . . The news seemed like vindication to those who had long warned that streaming was more about controlling access to the cultural commons than expanding it, as did reports (since denied by the show's creators) that Netflix had begun editing old episodes of Stranger Things to retroactively improve their visual effects.
+
+What's less clear is whether the commonly prescribed cure for these cultural ills - a return to the material pleasures of physical media - is the right one. While the makers of Blu-ray discs claim they have a shelf life of 100 years, such statistics remain largely theoretical until they come to pass, and are dependent on storage conditions, not to mention the continued availability of playback equipment. The humble DVD has already proved far less resilient, with many early releases already beginning to deteriorate in quality Digital movie purchases provide even less security. Any film "bought" on iTunes could disappear if you move to another territory with a different rights agreement and try to redownload it. It's a bold new frontier in the commodification of art: the birth of the product recall. After a man took to Twitter to bemoan losing access to Cars 2 after moving from Canada to Australia, Apple clarified that users who downloaded films to their devices would retain permanent access to those downloads, even if they relocated to a hemisphere where the [content was] subject to a different set of rights agreements. Thanks to the company's ironclad digital rights management technology, however, such files cannot be moved or backed up, locking you into watching with your Apple account.
+
+Anyone who does manage to acquire Digital Rights Management free (DRM-free) copies of their favourite films must nonetheless grapple with ever-changing file format standards, not to mention data decay - the gradual process by which electronic information slowly but surely corrupts. Only the regular migration of files from hard drive to hard drive can delay the inevitable, in a sisyphean battle against the ravages of digital time.
+
+In a sense, none of this is new. Charlie Chaplin burned the negative of his 1926 film A Woman of the Sea as a tax write-off. Many more films have been lost through accident, negligence or plain indifference. During a heatwave in July 1937, a Fox film vault in New Jersey burned down, destroying a majority of the silent films produced by the studio.
+
+Back then, at least, cinema was defined by its ephemerality: the sense that a film was as good as gone once it left your local cinema. Today, with film studios keen to stress the breadth of their back catalogues (or to put in Hollywood terms, the value of their IPs), audiences may start to wonder why those same studios seem happy to set the vault alight themselves if it'll help next quarter's numbers.`,
         questionText: 'Which of the following statements is suggested by the sentence "Back then, at least, cinema was defined by its ephemerality: the sense that a film was as good as gone once it left your local cinema"?',
         options: [
           { id: 'a', text: 'Presently, there is no reason why film studios should remove access to films once they have left the local cinema.' },
@@ -338,13 +414,13 @@ Back then, at least, cinema was defined by its ephemerality: the sense that a fi
       {
         id: 'varc-q18',
         type: 'mcq',
-        passage: `... [T]he idea of craftsmanship is not simply nostalgic. . . . Crafts require distinct skills, an allround approach to work that involves the whole product, rather than individual parts, and an attitude that necessitates devotion to the job and a focus on the communal interest. The concept of craft emphasises the human touch and individual judgment.
+        passage: `The idea of craftsmanship is not simply nostalgic. Crafts require distinct skills, an allround approach to work that involves the whole product, rather than individual parts, and an attitude that necessitates devotion to the job and a focus on the communal interest. The concept of craft emphasises the human touch and individual judgment.
 
-Essentially, the crafts concept seems to run against the preponderant ethos of management studies which, as the academics note, have long prioritised efficiency and consistency. . . . Craft skills were portrayed as being primitive and traditionalist.
+Essentially, the crafts concept seems to run against the preponderant ethos of management studies which, as the academics note, have long prioritised efficiency and consistency. Craft skills were portrayed as being primitive and traditionalist.
 
-The contrast between artisanship and efficiency first came to the fore in the 19th century when British manufacturers suddenly faced competition from across the Atlantic as firms developed the "American system" using standardised parts. . . the worldwide success of the Singer sewing machine showed the potential of a mass-produced device. This process created its own reaction, first in the form of the Arts and Crafts movement of the late 19 th century, and then again in the "small is beautiful" movement of the 1970s. A third crafts movement is emerging as people become aware of the environmental impact of conventional industry.
+The contrast between artisanship and efficiency first came to the fore in the 19th century when British manufacturers suddenly faced competition from across the Atlantic as firms developed the "American system" using standardised parts. The worldwide success of the Singer sewing machine showed the potential of a mass-produced device. This process created its own reaction, first in the form of the Arts and Crafts movement of the late 19th century, and then again in the "small is beautiful" movement of the 1970s. A third crafts movement is emerging as people become aware of the environmental impact of conventional industry.
 
-There are two potential markets for those who practise crafts. The first stems from the existence of consumers who are willing to pay a premium price for goods that are deemed to be of extra quality. . . . The second market lies in those consumers who wish to use their purchases to support local workers, or to reduce their environmental impact by taking goods to craftspeople to be mended, or recycled.
+There are two potential markets for those who practise crafts. The first stems from the existence of consumers who are willing to pay a premium price for goods that are deemed to be of extra quality. The second market lies in those consumers who wish to use their purchases to support local workers, or to reduce their environmental impact by taking goods to craftspeople to be mended, or recycled.
 
 For workers, the appeal of craftsmanship is that it allows them the autonomy to make creative choices, and thus makes a job far more satisfying. In that sense, it could offer hope for the overall labour market. Let the machines automate dull and repetitive tasks and let workers focus purely on their skills, judgment and imagination. As a current example, the academics cite the "agile" manifesto in the software sector, an industry at the heart of technological change. The pioneers behind the original agile manifesto promised to prioritise "individuals and interactions over processes and tools". By bringing together experts from different teams, agile working is designed to improve creativity.
 
@@ -365,7 +441,19 @@ History also suggests that the link between crafts and creativity is not automat
       {
         id: 'varc-q19',
         type: 'mcq',
-        passage: `... [T]he idea of craftsmanship is not simply nostalgic. [Truncated]`,
+        passage: `The idea of craftsmanship is not simply nostalgic. Crafts require distinct skills, an allround approach to work that involves the whole product, rather than individual parts, and an attitude that necessitates devotion to the job and a focus on the communal interest. The concept of craft emphasises the human touch and individual judgment.
+
+Essentially, the crafts concept seems to run against the preponderant ethos of management studies which, as the academics note, have long prioritised efficiency and consistency. Craft skills were portrayed as being primitive and traditionalist.
+
+The contrast between artisanship and efficiency first came to the fore in the 19th century when British manufacturers suddenly faced competition from across the Atlantic as firms developed the "American system" using standardised parts. The worldwide success of the Singer sewing machine showed the potential of a mass-produced device. This process created its own reaction, first in the form of the Arts and Crafts movement of the late 19th century, and then again in the "small is beautiful" movement of the 1970s. A third crafts movement is emerging as people become aware of the environmental impact of conventional industry.
+
+There are two potential markets for those who practise crafts. The first stems from the existence of consumers who are willing to pay a premium price for goods that are deemed to be of extra quality. The second market lies in those consumers who wish to use their purchases to support local workers, or to reduce their environmental impact by taking goods to craftspeople to be mended, or recycled.
+
+For workers, the appeal of craftsmanship is that it allows them the autonomy to make creative choices, and thus makes a job far more satisfying. In that sense, it could offer hope for the overall labour market. Let the machines automate dull and repetitive tasks and let workers focus purely on their skills, judgment and imagination. As a current example, the academics cite the "agile" manifesto in the software sector, an industry at the heart of technological change. The pioneers behind the original agile manifesto promised to prioritise "individuals and interactions over processes and tools". By bringing together experts from different teams, agile working is designed to improve creativity.
+
+But the broader question is whether crafts can create a lot more jobs than they do today. Demand for crafted products may rise but will it be easy to retrain workers in sectors that might get automated (such as truck drivers) to take advantage? In a world where products and services often have to pass through regulatory hoops, large companies will usually have the advantage.
+
+History also suggests that the link between crafts and creativity is not automatic. Medieval craft guilds were monopolies which resisted new entrants. They were also highly hierarchical with young men required to spend long periods as apprentices and journeymen before they could set up on their own; by that time the innovative spirit may have been knocked out of them. Craft workers can thrive in the modern era, but only if they don't get too organised.`,
         questionText: 'Which one of the following statements is NOT inconsistent with the views stated in the passage?',
         options: [
           { id: 'a', text: 'We need to support the crafts; only then can we retain the creativity intrinsic to their production.' },
@@ -380,7 +468,19 @@ History also suggests that the link between crafts and creativity is not automat
       {
         id: 'varc-q20',
         type: 'mcq',
-        passage: `... [T]he idea of craftsmanship is not simply nostalgic. [Truncated]`,
+        passage: `The idea of craftsmanship is not simply nostalgic. Crafts require distinct skills, an allround approach to work that involves the whole product, rather than individual parts, and an attitude that necessitates devotion to the job and a focus on the communal interest. The concept of craft emphasises the human touch and individual judgment.
+
+Essentially, the crafts concept seems to run against the preponderant ethos of management studies which, as the academics note, have long prioritised efficiency and consistency. Craft skills were portrayed as being primitive and traditionalist.
+
+The contrast between artisanship and efficiency first came to the fore in the 19th century when British manufacturers suddenly faced competition from across the Atlantic as firms developed the "American system" using standardised parts. The worldwide success of the Singer sewing machine showed the potential of a mass-produced device. This process created its own reaction, first in the form of the Arts and Crafts movement of the late 19th century, and then again in the "small is beautiful" movement of the 1970s. A third crafts movement is emerging as people become aware of the environmental impact of conventional industry.
+
+There are two potential markets for those who practise crafts. The first stems from the existence of consumers who are willing to pay a premium price for goods that are deemed to be of extra quality. The second market lies in those consumers who wish to use their purchases to support local workers, or to reduce their environmental impact by taking goods to craftspeople to be mended, or recycled.
+
+For workers, the appeal of craftsmanship is that it allows them the autonomy to make creative choices, and thus makes a job far more satisfying. In that sense, it could offer hope for the overall labour market. Let the machines automate dull and repetitive tasks and let workers focus purely on their skills, judgment and imagination. As a current example, the academics cite the "agile" manifesto in the software sector, an industry at the heart of technological change. The pioneers behind the original agile manifesto promised to prioritise "individuals and interactions over processes and tools". By bringing together experts from different teams, agile working is designed to improve creativity.
+
+But the broader question is whether crafts can create a lot more jobs than they do today. Demand for crafted products may rise but will it be easy to retrain workers in sectors that might get automated (such as truck drivers) to take advantage? In a world where products and services often have to pass through regulatory hoops, large companies will usually have the advantage.
+
+History also suggests that the link between crafts and creativity is not automatic. Medieval craft guilds were monopolies which resisted new entrants. They were also highly hierarchical with young men required to spend long periods as apprentices and journeymen before they could set up on their own; by that time the innovative spirit may have been knocked out of them. Craft workers can thrive in the modern era, but only if they don't get too organised.`,
         questionText: 'The author questions the ability of crafts to create substantial employment opportunities presently because',
         options: [
           { id: 'a', text: 'the low scale of crafts production will not be able to absorb the mass of redundant labour.' },
@@ -395,7 +495,19 @@ History also suggests that the link between crafts and creativity is not automat
       {
         id: 'varc-q21',
         type: 'mcq',
-        passage: `... [T]he idea of craftsmanship is not simply nostalgic. [Truncated]`,
+        passage: `The idea of craftsmanship is not simply nostalgic. Crafts require distinct skills, an allround approach to work that involves the whole product, rather than individual parts, and an attitude that necessitates devotion to the job and a focus on the communal interest. The concept of craft emphasises the human touch and individual judgment.
+
+Essentially, the crafts concept seems to run against the preponderant ethos of management studies which, as the academics note, have long prioritised efficiency and consistency. Craft skills were portrayed as being primitive and traditionalist.
+
+The contrast between artisanship and efficiency first came to the fore in the 19th century when British manufacturers suddenly faced competition from across the Atlantic as firms developed the "American system" using standardised parts. The worldwide success of the Singer sewing machine showed the potential of a mass-produced device. This process created its own reaction, first in the form of the Arts and Crafts movement of the late 19th century, and then again in the "small is beautiful" movement of the 1970s. A third crafts movement is emerging as people become aware of the environmental impact of conventional industry.
+
+There are two potential markets for those who practise crafts. The first stems from the existence of consumers who are willing to pay a premium price for goods that are deemed to be of extra quality. The second market lies in those consumers who wish to use their purchases to support local workers, or to reduce their environmental impact by taking goods to craftspeople to be mended, or recycled.
+
+For workers, the appeal of craftsmanship is that it allows them the autonomy to make creative choices, and thus makes a job far more satisfying. In that sense, it could offer hope for the overall labour market. Let the machines automate dull and repetitive tasks and let workers focus purely on their skills, judgment and imagination. As a current example, the academics cite the "agile" manifesto in the software sector, an industry at the heart of technological change. The pioneers behind the original agile manifesto promised to prioritise "individuals and interactions over processes and tools". By bringing together experts from different teams, agile working is designed to improve creativity.
+
+But the broader question is whether crafts can create a lot more jobs than they do today. Demand for crafted products may rise but will it be easy to retrain workers in sectors that might get automated (such as truck drivers) to take advantage? In a world where products and services often have to pass through regulatory hoops, large companies will usually have the advantage.
+
+History also suggests that the link between crafts and creativity is not automatic. Medieval craft guilds were monopolies which resisted new entrants. They were also highly hierarchical with young men required to spend long periods as apprentices and journeymen before they could set up on their own; by that time the innovative spirit may have been knocked out of them. Craft workers can thrive in the modern era, but only if they don't get too organised.`,
         questionText: 'The most recent revival in interest in the crafts is a result of the emergence of all of the following EXCEPT:',
         options: [
           { id: 'a', text: 'concerns about the environmental impact of mass production.' },
@@ -407,6 +519,7 @@ History also suggests that the link between crafts and creativity is not automat
         explanation: 'While environmental awareness, niche quality markets, and supporting local workers are mentioned, explicit "support for individual creations as opposed to mass-produced objects" as a general trend is not listed as a distinct market driver in the passage.',
         topic: 'Reading Comprehension'
       },
+
       {
         id: 'varc-q22',
         type: 'mcq',

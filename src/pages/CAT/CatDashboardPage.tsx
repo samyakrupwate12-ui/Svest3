@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import DayGrid from '../../components/CAT/DayGrid';
+import CatNavHeader from '../../components/CAT/CatNavHeader';
 import { useCatProgress } from '../../hooks/useCatProgress';
 import { Flame, Target, BookOpen, Archive } from 'lucide-react';
 import type { DayMeta } from '../../types/cat';
@@ -127,6 +128,7 @@ export default function CatDashboardPage() {
       <title>CAT Dashboard | SVEST</title>
       <link rel="canonical" href="https://www.svest.in/cat" />
       <Navbar title="CAT" />
+      <CatNavHeader />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         {/* Hero */}
@@ -182,23 +184,6 @@ export default function CatDashboardPage() {
               </button>
             </div>
           )}
-        </div>
-
-        {/* PYQ Mock Papers Card */}
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-sm dark:shadow-none hover:border-blue-300 dark:hover:border-blue-700 transition-all">
-          <div>
-            <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wide">Practice Real Exams</span>
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mt-1">Previous Year Question Papers (PYQs)</h2>
-            <p className="text-gray-500 dark:text-gray-400 text-sm mt-1 max-w-xl">
-              Solve official papers from CAT 2024 Slot 1 in Svest's accurate CAT test player. Use the floating calculator and TITA numerical keyboard.
-            </p>
-          </div>
-          <button
-            onClick={() => navigate('/cat/pyqs')}
-            className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-5 py-3 rounded-lg shadow-sm transition-colors whitespace-nowrap self-start sm:self-auto"
-          >
-            Launch PYQ Portal
-          </button>
         </div>
 
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{schedule.month}</h2>
