@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import CatNavHeader from '../../components/CAT/CatNavHeader';
-import { allPyqPapers } from '../../data/cat/pyqRegistry';
+import allPyqPapers from '../../data/catalogs/pyq.json';
 import {
   FileText,
   Clock,
@@ -144,9 +144,9 @@ export default function CatPyqDashboardPage() {
 
             <div className="grid sm:grid-cols-2 gap-3">
               {allPyqPapers.map((paper) => {
-                const varcCount = paper.sections.VARC?.length || 0;
-                const dilrCount = paper.sections.DILR?.length || 0;
-                const qaCount = paper.sections.QA?.length || 0;
+                const varcCount = paper.sectionCounts.VARC || 0;
+                const dilrCount = paper.sectionCounts.DILR || 0;
+                const qaCount = paper.sectionCounts.QA || 0;
                 const totalQuestions = varcCount + dilrCount + qaCount;
 
                 const attemptCount = attempts.filter((a) => a.paperId === paper.id).length;

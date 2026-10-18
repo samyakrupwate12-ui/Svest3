@@ -32,17 +32,27 @@ export default function SprintPage() {
   // synchronous mock lookup it always was.
   const [rcData, setRcData] = useState<{ set: RcSet; questions: CatQuestion[] } | null>(null);
   const [rcLoading, setRcLoading] = useState(true);
+  const [rcError, setRcError] = useState(false);
+  const [rcLoadVersion, setRcLoadVersion] = useState(0);
   const [rcSubmitted, setRcSubmitted] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setRcLoading(true);
+    setRcError(false);
     setRcData(null);
     setRcSubmitted(false);
     if (daySprint) {
       getRcSet(daySprint.rcSetId).then((data) => {
         if (!cancelled) {
           setRcData(data);
+          setRcError(!data);
+          setRcLoading(false);
+        }
+      }).catch((error) => {
+        if (!cancelled) {
+          console.error('Could not load passage:', error);
+          setRcError(true);
           setRcLoading(false);
         }
       });
@@ -50,7 +60,7 @@ export default function SprintPage() {
     return () => {
       cancelled = true;
     };
-  }, [daySprint?.rcSetId]);
+  }, [daySprint?.rcSetId, rcLoadVersion]);
 
   // Build the full ordered 16-question sequence for the day: RC passage's
   // questions, then any standalone VA, then the DILR set's questions, then
@@ -112,8 +122,15 @@ export default function SprintPage() {
     return (
       <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white flex flex-col">
         <Navbar backTo="/cat" title="Daily Sprint" />
-        <div className="flex-1 flex items-center justify-center">
-          <p className="text-gray-500 dark:text-gray-500 text-sm">Loading today's passage...</p>
+        <div className="flex-1 flex flex-col gap-4 items-center justify-center">
+          <p className="text-gray-500 dark:text-gray-500 text-sm">
+            {rcError ? 'Could not load the passage. Check your connection and retry.' : "Loading today's passage..."}
+          </p>
+          {rcError && (
+            <button onClick={() => setRcLoadVersion((version) => version + 1)} className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">
+              Retry download
+            </button>
+          )}
         </div>
       </div>
     );

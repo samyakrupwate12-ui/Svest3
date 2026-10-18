@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState, useEffect } from 'react';
-import { getMonthlySchedule } from '../services/catService';
+import { getMonthlySchedule } from '../services/catSchedule';
 import type { MonthSchedule, SprintAttempt, DayMeta, DayStatus } from '../types/cat';
 import { useAuth } from '../contexts/AuthContext';
 import { getMockAttempts, saveMockAttempt, upsertSprintProgress } from '../services/progressService';

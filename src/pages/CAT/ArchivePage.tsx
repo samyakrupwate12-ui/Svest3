@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import DayGrid from '../../components/CAT/DayGrid';
 import { useCatProgress } from '../../hooks/useCatProgress';
-import { getArchive } from '../../services/catService';
+import { getArchive } from '../../services/catSchedule';
 import { Layers, ChevronRight } from 'lucide-react';
 import type { DayMeta } from '../../types/cat';
 

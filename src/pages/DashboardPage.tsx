@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { testSeries } from '../data/questions';
-import { mocks } from '../data/mockList';
+import catalog from '../data/catalogs/nism.json';
+const { testSeries, mocks } = catalog;
 import { LogOut, Clock, BookOpen, Award, ChevronRight, ChevronDown, ChartBar as BarChart2, CircleCheck as CheckCircle, Circle as XCircle, Target, User } from 'lucide-react';
 
 interface Attempt {

@@ -1,25 +1,25 @@
-// Every CAT screen goes through this file for data instead of importing
+// Exam screens go through this file for question data instead of importing
 // mock files directly. That's the seam: swap the bodies below for Supabase
 // queries against `profiles`, `questions` (or dedicated `rc_sets` /
 // `dilr_sets` tables), `monthly_sprints`, and `user_progress`, and no
 // component needs to change.
 
-import { getDynamicMonthSchedule, mockDaySprints } from '../data/cat/mockSprint';
-import { getPastISTMonthLabels } from '../utils/dateUtils';
-import { mockQuestions, mockDilrSets } from '../data/cat/mockQuestions';
+import { mockDaySprints } from '../data/cat/mockSprint';
+import { realQaQuestions } from '../data/cat/qaBank';
+import { realDilrQuestions, realDilrSets } from '../data/cat/dilrBank';
+
 import type { DilrSetWithChart } from '../data/cat/dilrBank';
 import type {
-  MonthSchedule,
   DaySprint,
   CatQuestion,
   RcSet,
   SprintAttempt,
-  ArchiveMonth,
 } from '../types/cat';
 
-export function getMonthlySchedule(): MonthSchedule {
-  return getDynamicMonthSchedule();
-}
+const questionsById = new Map(
+  [...realQaQuestions, ...realDilrQuestions].map((question) => [question.id, question])
+);
+export { getMonthlySchedule, getArchive } from './catSchedule';
 
 export function getDaySprint(day: number): DaySprint | null {
   // TODO: Load this day's set/question-id assignment from `monthly_sprints`.
@@ -30,8 +30,7 @@ export function getQuestionsByIds(ids: string[]): CatQuestion[] {
   // TODO: Load full question content (text/options/explanation) from
   // `questions`, keyed by id. Keep IDs and content separate server-side too
   // — the schedule should reference IDs, not embed question text.
-  const byId = new Map(mockQuestions.map((q) => [q.id, q]));
-  return ids.map((id) => byId.get(id)).filter((q): q is CatQuestion => Boolean(q));
+  return ids.map((id) => questionsById.get(id)).filter((q): q is CatQuestion => Boolean(q));
 }
 
 // --- RC: real 26-passage bank, lazy-loaded ---
@@ -63,7 +62,7 @@ export async function getRcSet(setId: string): Promise<{ set: RcSet; questions: 
 export function getDilrSet(setId: string): DilrSetWithChart | null {
   // TODO: Load the DILR caselet/table/chart + question ids from `questions`
   // (or a dedicated `dilr_sets` table).
-  return mockDilrSets.find((s) => s.id === setId) ?? null;
+  return realDilrSets.find((s) => s.id === setId) ?? null;
 }
 
 export function submitSprintAttempt(attempt: SprintAttempt): void {
@@ -72,14 +71,4 @@ export function submitSprintAttempt(attempt: SprintAttempt): void {
   // id + day. Also unlock the next day's cell server-side rather than
   // trusting the client.
   console.log('[catService] TODO: persist sprint attempt', attempt);
-}
-
-export function getArchive(): ArchiveMonth[] {
-  const pastMonths = getPastISTMonthLabels(2);
-  return pastMonths.map((p) => ({
-    label: p.label,
-    totalDays: p.totalDays,
-    completedDays: p.totalDays,
-    current: false,
-  }));
 }

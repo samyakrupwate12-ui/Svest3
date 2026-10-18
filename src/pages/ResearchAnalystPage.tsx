@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { testSeries } from "../data/questions";
+import catalog from "../data/catalogs/nism.json";
+const { testSeries } = catalog;
 import { Clock, BookOpen, Target, ChevronRight } from "lucide-react";
 
 export default function ResearchAnalystPage() {

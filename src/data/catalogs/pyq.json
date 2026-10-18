@@ -1,0 +1,156 @@
+[
+  {
+    "id": "cat-2024-slot-1",
+    "title": "CAT 2024 Slot 1",
+    "year": 2024,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 22,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2024-slot-2",
+    "title": "CAT 2024 Slot 2",
+    "year": 2024,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 22,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2023-slot-1",
+    "title": "CAT 2023 Slot 1",
+    "year": 2023,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2023-slot-2",
+    "title": "CAT 2023 Slot 2",
+    "year": 2023,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2023-slot-3",
+    "title": "CAT 2023 Slot 3",
+    "year": 2023,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2022-slot-1",
+    "title": "CAT 2022 Slot 1",
+    "year": 2022,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2022-slot-2",
+    "title": "CAT 2022 Slot 2",
+    "year": 2022,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2022-slot-3",
+    "title": "CAT 2022 Slot 3",
+    "year": 2022,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2021-slot-1",
+    "title": "CAT 2021 Slot 1",
+    "year": 2021,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2021-slot-2",
+    "title": "CAT 2021 Slot 2",
+    "year": 2021,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2021-slot-3",
+    "title": "CAT 2021 Slot 3",
+    "year": 2021,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 24,
+      "DILR": 20,
+      "QA": 22
+    }
+  },
+  {
+    "id": "cat-2020-slot-1",
+    "title": "CAT 2020 Slot 1",
+    "year": 2020,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 26,
+      "DILR": 24,
+      "QA": 26
+    }
+  },
+  {
+    "id": "cat-2020-slot-2",
+    "title": "CAT 2020 Slot 2",
+    "year": 2020,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 26,
+      "DILR": 24,
+      "QA": 26
+    }
+  },
+  {
+    "id": "cat-2020-slot-3",
+    "title": "CAT 2020 Slot 3",
+    "year": 2020,
+    "durationMinutes": 120,
+    "sectionCounts": {
+      "VARC": 26,
+      "DILR": 24,
+      "QA": 26
+    }
+  }
+]
