@@ -1,0 +1,146 @@
+{
+  "testSeries": [
+    {
+      "id": "nism-ra",
+      "name": "NISM Series XV: Research Analyst",
+      "description": "Covers fundamental analysis, technical analysis, valuation, research report preparation, and SEBI regulations for research analysts.",
+      "totalQuestions": 100,
+      "duration": 120,
+      "passingPercentage": 60,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    },
+    {
+      "id": "nism-ra-mock2",
+      "name": "NISM RA: Mock Test 2",
+      "description": "NISM Series XV Research Analyst practice set covering regulations, valuation, financial analysis and more.",
+      "totalQuestions": 61,
+      "duration": 120,
+      "passingPercentage": 60,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    },
+    {
+      "id": "nism-ra-mock3",
+      "name": "NISM RA: Mock Test 3",
+      "description": "NISM Series XV Research Analyst practice set covering all exam topics.",
+      "totalQuestions": 92,
+      "duration": 120,
+      "passingPercentage": 60,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    },
+    {
+      "id": "nism-ra-mock4",
+      "name": "NISM RA: Mock Test 4",
+      "description": "NISM Series XV Research Analyst practice set covering all exam topics.",
+      "totalQuestions": 86,
+      "duration": 120,
+      "passingPercentage": 60,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    },
+    {
+      "id": "nism-ra-mock5",
+      "name": "NISM RA: Mock Test 5",
+      "description": "NISM Series XV Research Analyst practice set covering all exam topics.",
+      "totalQuestions": 88,
+      "duration": 120,
+      "passingPercentage": 60,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    },
+    {
+      "id": "nism-ra-mock6",
+      "name": "NISM RA: Mock Test 6",
+      "description": "NISM Series XV Research Analyst practice set covering all exam topics.",
+      "totalQuestions": 91,
+      "duration": 120,
+      "passingPercentage": 60,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    },
+    {
+      "id": "nism-mfd",
+      "name": "NISM Series V-A: Mutual Fund Distributor",
+      "description": "Covers mutual fund basics, NAV, scheme types, regulations, investor services, and tax aspects of mutual fund investments.",
+      "totalQuestions": 100,
+      "duration": 120,
+      "passingPercentage": 50,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    },
+    {
+      "id": "nism-ed",
+      "name": "NISM Series VIII: Equity Derivatives",
+      "description": "Covers futures, options, risk management, hedging strategies, and derivatives market regulations.",
+      "totalQuestions": 100,
+      "duration": 120,
+      "passingPercentage": 60,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    },
+    {
+      "id": "nism-ia",
+      "name": "NISM Series X-A: Investment Adviser",
+      "description": "Covers investment advisory, financial planning, securities analysis, and SEBI Investment Adviser regulations.",
+      "totalQuestions": 100,
+      "duration": 120,
+      "passingPercentage": 60,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0.25
+    }
+  ],
+  "mocks": [
+    {
+      "id": "mf-mock-1",
+      "name": "NISM Mutual Fund Mock Test 1",
+      "description": "Practice test for NISM Mutual Fund Certification",
+      "duration": 120,
+      "totalQuestions": 100,
+      "passingPercentage": 50,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0
+    },
+    {
+      "id": "mf-mock-2",
+      "name": "NISM Mutual Fund Mock Test 2",
+      "description": "Practice test for NISM Mutual Fund Certification",
+      "duration": 120,
+      "totalQuestions": 100,
+      "passingPercentage": 50,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0
+    },
+    {
+      "id": "mf-mock-3",
+      "name": "NISM Mutual Fund Mock Test 3",
+      "description": "Practice test for NISM Mutual Fund Certification",
+      "duration": 120,
+      "totalQuestions": 100,
+      "passingPercentage": 50,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0
+    },
+    {
+      "id": "mf-mock-4",
+      "name": "NISM Mutual Fund Mock Test 4",
+      "description": "Practice test for NISM Mutual Fund Certification",
+      "duration": 120,
+      "totalQuestions": 100,
+      "passingPercentage": 50,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0
+    },
+    {
+      "id": "mf-mock-5",
+      "name": "NISM Mutual Fund Mock Test 5",
+      "description": "Practice test for NISM Mutual Fund Certification",
+      "duration": 120,
+      "totalQuestions": 100,
+      "passingPercentage": 50,
+      "marksPerQuestion": 1,
+      "negativeMarking": 0
+    }
+  ]
+}

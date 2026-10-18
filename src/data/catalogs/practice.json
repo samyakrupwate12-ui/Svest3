@@ -1,0 +1,294 @@
+{
+  "VARC": [
+    {
+      "id": "grammar-and-usage",
+      "name": "Grammar and Usage",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Sentence correction, error spotting, and grammatical structure from VA-08.",
+      "totalQuestions": 15,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 2,
+        "Hard": 13
+      }
+    },
+    {
+      "id": "articles",
+      "name": "Articles",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Indefinite and definite articles (a, an, the) usage and rules from VA-08.",
+      "totalQuestions": 10,
+      "difficultyCounts": {
+        "Easy": 5,
+        "Medium": 5,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "parts-of-speech",
+      "name": "Parts of Speech",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Identification of nouns, verbs, adjectives, adverbs, pronouns from VA-08.",
+      "totalQuestions": 5,
+      "difficultyCounts": {
+        "Easy": 4,
+        "Medium": 1,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "prepositions",
+      "name": "Prepositions",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Prepositions of time, place, direction and movement from VA-08.",
+      "totalQuestions": 5,
+      "difficultyCounts": {
+        "Easy": 4,
+        "Medium": 1,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "sentence-correction",
+      "name": "Sentence Correction",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Sentence correction, error spotting, and grammatical structure from VA-08.",
+      "totalQuestions": 5,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 4,
+        "Hard": 1
+      }
+    },
+    {
+      "id": "idioms-phrases",
+      "name": "Idioms & Phrases",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Idiomatic expressions, phrases and phrasal verbs from VA-08.",
+      "totalQuestions": 2,
+      "difficultyCounts": {
+        "Easy": 1,
+        "Medium": 1,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "vocabulary-usage",
+      "name": "Vocabulary & Usage",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Sentence correction, error spotting, and grammatical structure from VA-08.",
+      "totalQuestions": 1,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 1,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "sentence-completion",
+      "name": "Sentence Completion",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Sentence correction, error spotting, and grammatical structure from VA-08.",
+      "totalQuestions": 1,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 1,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "phrasal-verbs",
+      "name": "Phrasal Verbs",
+      "section": "VARC",
+      "category": "Verbal Ability",
+      "description": "Sentence correction, error spotting, and grammatical structure from VA-08.",
+      "totalQuestions": 1,
+      "difficultyCounts": {
+        "Easy": 1,
+        "Medium": 0,
+        "Hard": 0
+      }
+    }
+  ],
+  "DILR": [
+    {
+      "id": "data-sufficiency",
+      "name": "Data Sufficiency",
+      "section": "DILR",
+      "category": "Data Interpretation",
+      "description": "Data sufficiency with geometry, algebra, arithmetic, line graphs, and logic from LRDI-04.",
+      "totalQuestions": 30,
+      "difficultyCounts": {
+        "Easy": 7,
+        "Medium": 13,
+        "Hard": 10
+      }
+    }
+  ],
+  "QA": [
+    {
+      "id": "percentages",
+      "name": "Percentages",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Percentage increases, successive changes, mixtures, alloys, exam marks and word problems from QA-01 and QA-02.",
+      "totalQuestions": 17,
+      "difficultyCounts": {
+        "Easy": 8,
+        "Medium": 9,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "simple-compound-interest",
+      "name": "Simple & Compound Interest",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Annual & half-yearly compounding, difference between CI & SI, and multi-year investments from QA-02.",
+      "totalQuestions": 12,
+      "difficultyCounts": {
+        "Easy": 3,
+        "Medium": 8,
+        "Hard": 1
+      }
+    },
+    {
+      "id": "multiplication-calculations",
+      "name": "Multiplication Calculations",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Mental math, fast multiplication tricks, Vedic math and calculation drills directly from QA-01.",
+      "totalQuestions": 10,
+      "difficultyCounts": {
+        "Easy": 8,
+        "Medium": 2,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "squares-cubes",
+      "name": "Squares & Cubes",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Square and cube base-methods (base 100, 1000) and powers directly from QA-01.",
+      "totalQuestions": 10,
+      "difficultyCounts": {
+        "Easy": 2,
+        "Medium": 4,
+        "Hard": 4
+      }
+    },
+    {
+      "id": "fractions-percentages",
+      "name": "Fractions & Percentages",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Percentage-fraction equivalence, approximations and decimal conversions from QA-01.",
+      "totalQuestions": 7,
+      "difficultyCounts": {
+        "Easy": 3,
+        "Medium": 4,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "percentages-ratios",
+      "name": "Percentages & Ratios",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Percentage increases, successive changes, mixtures, alloys, exam marks and word problems from QA-01 and QA-02.",
+      "totalQuestions": 2,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 2,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "percentages-mixtures",
+      "name": "Percentages & Mixtures",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Percentage increases, successive changes, mixtures, alloys, exam marks and word problems from QA-01 and QA-02.",
+      "totalQuestions": 2,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 0,
+        "Hard": 2
+      }
+    },
+    {
+      "id": "roots-decimals",
+      "name": "Roots & Decimals",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Percentage increases, successive changes, mixtures, alloys, exam marks and word problems from QA-01 and QA-02.",
+      "totalQuestions": 1,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 1,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "algebraic-equations",
+      "name": "Algebraic Equations",
+      "section": "QA",
+      "category": "Algebra",
+      "description": "Percentage increases, successive changes, mixtures, alloys, exam marks and word problems from QA-01 and QA-02.",
+      "totalQuestions": 1,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 1,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "percentages-speed",
+      "name": "Percentages & Speed",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Percentage increases, successive changes, mixtures, alloys, exam marks and word problems from QA-01 and QA-02.",
+      "totalQuestions": 1,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 0,
+        "Hard": 1
+      }
+    },
+    {
+      "id": "percentages-linear-equations",
+      "name": "Percentages & Linear Equations",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Percentage increases, successive changes, mixtures, alloys, exam marks and word problems from QA-01 and QA-02.",
+      "totalQuestions": 1,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 1,
+        "Hard": 0
+      }
+    },
+    {
+      "id": "percentages-averages",
+      "name": "Percentages & Averages",
+      "section": "QA",
+      "category": "Arithmetic",
+      "description": "Percentage increases, successive changes, mixtures, alloys, exam marks and word problems from QA-01 and QA-02.",
+      "totalQuestions": 1,
+      "difficultyCounts": {
+        "Easy": 0,
+        "Medium": 1,
+        "Hard": 0
+      }
+    }
+  ]
+}

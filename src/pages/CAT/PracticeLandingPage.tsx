@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import CatNavHeader from '../../components/CAT/CatNavHeader';
-import { getTopicsBySection, buildPracticeBank } from '../../data/cat/practiceBank';
+import topics from '../../data/catalogs/practice.json';
 import { useCatPractice } from '../../hooks/useCatPractice';
 import { BookOpen, PieChart, Calculator, ChevronRight } from 'lucide-react';
 
@@ -9,14 +9,13 @@ export default function PracticeLandingPage() {
   const navigate = useNavigate();
   const { history } = useCatPractice();
 
-  const allBank = buildPracticeBank();
-  const varcTopics = getTopicsBySection('VARC');
-  const dilrTopics = getTopicsBySection('DILR');
-  const qaTopics = getTopicsBySection('QA');
+  const varcTopics = topics.VARC;
+  const dilrTopics = topics.DILR;
+  const qaTopics = topics.QA;
 
-  const varcTotal = allBank.filter((q) => q.section === 'VARC').length;
-  const dilrTotal = allBank.filter((q) => q.section === 'DILR').length;
-  const qaTotal = allBank.filter((q) => q.section === 'QA').length;
+  const varcTotal = varcTopics.reduce((total, topic) => total + topic.totalQuestions, 0);
+  const dilrTotal = dilrTopics.reduce((total, topic) => total + topic.totalQuestions, 0);
+  const qaTotal = qaTopics.reduce((total, topic) => total + topic.totalQuestions, 0);
 
   const safeHistory = Array.isArray(history) ? history : [];
   const totalAttempted = safeHistory.reduce((acc, h) => acc + (h?.totalQuestions || 0), 0);
@@ -86,7 +85,7 @@ export default function PracticeLandingPage() {
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
               <div>
-                <div className="text-2xl font-bold text-white">{allBank.length.toLocaleString()}</div>
+                <div className="text-2xl font-bold text-white">{(varcTotal + dilrTotal + qaTotal).toLocaleString()}</div>
                 <div className="text-xs text-slate-400">Total Questions</div>
               </div>
               <div>

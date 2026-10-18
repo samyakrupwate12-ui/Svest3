@@ -114,6 +114,8 @@ export default function CatPyqExamPage() {
   // Load paper
   const [paper, setPaper] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [paperLoadError, setPaperLoadError] = useState(false);
+  const [loadVersion, setLoadVersion] = useState(0);
 
   // Layout states
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -140,55 +142,71 @@ export default function CatPyqExamPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [scoreReport, setScoreReport] = useState<any>(null);
 
-  // Load paper from registry or custom localStorage
+  // Fetch only the selected paper; ignore stale downloads after navigation.
   useEffect(() => {
+    let active = true;
     setLoading(true);
-    let selectedPaper = getPyqPaperById(paperId || '');
-
-    if (!selectedPaper) {
-      const savedCustom = localStorage.getItem('svest_custom_pyq_papers');
-      if (savedCustom) {
-        try {
-          const list = JSON.parse(savedCustom);
-          selectedPaper = list.find((p: any) => p.id === paperId);
-        } catch (e) {
-          console.error(e);
+    setPaper(null);
+    setPaperLoadError(false);
+    const loadPaper = async () => {
+      try {
+        let selectedPaper = await getPyqPaperById(paperId || '');
+        if (!selectedPaper) {
+          const savedCustom = localStorage.getItem('svest_custom_pyq_papers');
+          if (savedCustom) {
+            try {
+              const list = JSON.parse(savedCustom);
+              selectedPaper = list.find((p: any) => p.id === paperId);
+            } catch (e) {
+              console.error(e);
+            }
+          }
         }
-      }
-    }
 
-    if (selectedPaper) {
-      setPaper(selectedPaper);
-      
-      // Initialize question statuses
-      const initialStatuses: Record<string, PyqQuestionStatus> = {};
-      const allQs = [
-        ...(selectedPaper.sections.VARC || []),
-        ...(selectedPaper.sections.DILR || []),
-        ...(selectedPaper.sections.QA || []),
-      ];
-      
-      allQs.forEach((q) => {
-        initialStatuses[q.id] = 'not-visited';
-      });
+        if (!active) return;
+        if (selectedPaper) {
+          setPaper(selectedPaper);
+          examStartTimestamp.current = Date.now();
 
-      // Mark the very first question as not-answered (visited)
-      if (selectedPaper.sections.VARC?.[0]) {
-        initialStatuses[selectedPaper.sections.VARC[0].id] = 'not-answered';
-      }
+          // Initialize question statuses
+          const initialStatuses: Record<string, PyqQuestionStatus> = {};
+          const allQs = [
+            ...(selectedPaper.sections.VARC || []),
+            ...(selectedPaper.sections.DILR || []),
+            ...(selectedPaper.sections.QA || []),
+          ];
 
-      setStatuses(initialStatuses);
-      
-      // Setup timing
-      const duration = selectedPaper.durationMinutes || 120;
-      if (isSectionalLock) {
-        setTimeLeft(Math.floor((duration / 3) * 60));
-      } else {
-        setOverallTimeLeft(duration * 60);
+          allQs.forEach((q) => {
+            initialStatuses[q.id] = 'not-visited';
+          });
+
+          // Mark the very first question as not-answered (visited)
+          if (selectedPaper.sections.VARC?.[0]) {
+            initialStatuses[selectedPaper.sections.VARC[0].id] = 'not-answered';
+          }
+
+          setStatuses(initialStatuses);
+
+          // Setup timing
+          const duration = selectedPaper.durationMinutes || 120;
+          if (isSectionalLock) {
+            setTimeLeft(Math.floor((duration / 3) * 60));
+          } else {
+            setOverallTimeLeft(duration * 60);
+          }
+        }
+      } catch (error) {
+        if (active) {
+          console.error('Could not load question paper:', error);
+          setPaperLoadError(true);
+        }
+      } finally {
+        if (active) setLoading(false);
       }
-    }
-    setLoading(false);
-  }, [paperId, isSectionalLock]);
+    };
+    void loadPaper();
+    return () => { active = false; };
+  }, [paperId, isSectionalLock, loadVersion]);
 
   // Load review attempt if URL flags are present
   useEffect(() => {
@@ -807,7 +825,12 @@ export default function CatPyqExamPage() {
     return (
       <div className="min-h-screen bg-gray-55 dark:bg-gray-950 flex flex-col items-center justify-center p-4">
         <AlertCircle className="text-red-500 mb-2" size={32} />
-        <span className="text-sm font-semibold text-gray-500">Question paper not found.</span>
+        <span className="text-sm font-semibold text-gray-500">{paperLoadError ? 'Could not download this paper. Check your connection and retry.' : 'Question paper not found.'}</span>
+        {paperLoadError && (
+          <button onClick={() => setLoadVersion((version) => version + 1)} className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold">
+            Retry download
+          </button>
+        )}
         <button onClick={() => navigate('/cat/pyqs')} className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold">
           Return to Dashboard
         </button>

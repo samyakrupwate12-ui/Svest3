@@ -3,9 +3,9 @@ import { lazy, Suspense } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import HomePage from './pages/HomePage';
-import LoginPage from './pages/LoginPage';
-import AboutPage from './pages/AboutPage';
-import NismCertifications from './pages/NismCertifications';
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const NismCertifications = lazy(() => import('./pages/NismCertifications'));
 
 // Lazy loaded protected components
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
