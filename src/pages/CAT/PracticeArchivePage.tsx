@@ -1,3 +1,4 @@
+import PracticeSyncNotice from '../../components/CAT/PracticeSyncNotice';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
@@ -9,7 +10,7 @@ import { Bookmark, Clock, CheckCircle, Trophy, BookOpen, Trash2, ArrowRight } fr
 
 export default function PracticeArchivePage() {
   const navigate = useNavigate();
-  const { history, bookmarks, toggleBookmark } = useCatPractice();
+  const { history, bookmarks, toggleBookmark, loading: progressLoading, syncError, retrySync } = useCatPractice();
 
   const [activeTab, setActiveTab] = useState<'history' | 'bookmarks'>('history');
 
@@ -30,6 +31,7 @@ export default function PracticeArchivePage() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white transition-colors pb-24">
       <title>Saved Questions & Practice Archive | CAT Practice Bank | SVEST</title>
       <Navbar title="Practice Archive & Bookmarks" />
+      <PracticeSyncNotice loading={progressLoading} error={syncError} onRetry={retrySync} />
       <CatNavHeader />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
@@ -197,3 +199,4 @@ export default function PracticeArchivePage() {
     </div>
   );
 }
+

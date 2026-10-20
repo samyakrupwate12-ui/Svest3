@@ -85,7 +85,7 @@ function FormattedText({ text, className = '' }: { text?: string; className?: st
                 </thead>
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-800 bg-white dark:bg-gray-900">
                   {block.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white dark:bg-gray-900' : 'bg-gray-55 dark:bg-gray-850'}>
+                    <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white dark:bg-gray-900' : 'bg-gray-55 dark:bg-gray-800'}>
                       {row.map((cell, cIdx) => (
                         <td key={cIdx} className="px-3.5 py-2 font-medium text-gray-800 dark:text-gray-200 border-r border-gray-200 dark:border-gray-800 last:border-r-0 text-center">
                           {cell}
@@ -118,6 +118,7 @@ export default function CatPyqExamPage() {
   // Layout states
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showCalculator, setShowCalculator] = useState(false);
+  const [showMobilePalette, setShowMobilePalette] = useState(false);
 
   // Exam state
   const [currentSection, setCurrentSection] = useState<'VARC' | 'DILR' | 'QA'>('VARC');
@@ -816,18 +817,18 @@ export default function CatPyqExamPage() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-white select-none overflow-hidden transition-colors">
+    <div className="min-h-dvh md:h-dvh min-w-0 flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-white select-none md:overflow-hidden transition-colors">
       <title>{paper?.title ? `${paper.title} | SVEST` : 'CAT PYQ Practice | SVEST'}</title>
       <meta name="robots" content="noindex, nofollow" />
       <link rel="canonical" href={`https://www.svest.in/cat/pyq/${paperId}`} />
       
       {/* Top Header Panel */}
-      <header className="bg-[#222] text-white px-4 py-2.5 flex items-center justify-between z-10">
-        <h1 className="text-sm md:text-base font-bold tracking-tight">
+      <header className="bg-[#222] text-white px-4 py-2.5 flex flex-wrap gap-2 shrink-0 items-center justify-between z-10">
+        <h1 className="w-full md:w-auto text-sm md:text-base font-bold tracking-tight">
           {paper.title} {isSubmitted ? '· Results' : `- ${currentSection}`}
         </h1>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           {!isSubmitted && (
             <div className="flex items-center gap-1.5 font-mono text-sm md:text-base bg-black/40 px-3 py-1 rounded border border-gray-700">
               <span className="text-xs text-gray-400 font-semibold uppercase">Time Left:</span>
@@ -1264,17 +1265,17 @@ export default function CatPyqExamPage() {
         </div>
       ) : (
         /* Active Test Interface */
-        <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative min-h-0">
+        <div className="md:flex-1 flex flex-col md:flex-row md:overflow-hidden relative min-h-0 min-w-0">
           
           {/* Main Grid Area */}
-          <div className="flex-1 flex flex-col justify-between overflow-hidden min-h-0">
+          <div className="md:flex-1 flex flex-col justify-between md:overflow-hidden min-h-0 min-w-0">
             
             {/* Split Pane: Passages on Left, Questions/Options on Right */}
-            <div className="flex-1 flex flex-col sm:flex-row overflow-hidden min-h-0">
+            <div className="md:flex-1 flex flex-col md:flex-row md:overflow-hidden min-h-0 min-w-0">
               
               {/* Left Pane - Passage */}
               {activePassage ? (
-                <div className="w-full sm:w-[50%] h-[50%] sm:h-full border-r border-[#c6cbd9] dark:border-gray-800 overflow-y-auto p-5 text-sm leading-relaxed text-gray-800 bg-[#f9fafc] dark:bg-gray-900 border-b sm:border-b-0">
+                <div className="w-full md:w-1/2 shrink-0 max-h-[45dvh] md:max-h-none md:h-full border-r border-[#c6cbd9] dark:border-gray-800 overflow-y-auto p-5 text-sm leading-relaxed text-gray-800 bg-[#f9fafc] dark:bg-gray-900 border-b md:border-b-0">
                   <div className="border-b border-gray-200 dark:border-gray-800 pb-2.5 mb-4">
                     <span className="font-extrabold text-xs text-blue-600 dark:text-blue-400 uppercase tracking-wider">Passage / Caselet Info</span>
                   </div>
@@ -1283,8 +1284,8 @@ export default function CatPyqExamPage() {
               ) : null}
 
               {/* Right Pane - Question Text & Answer Inputs */}
-              <div className={`flex-1 h-full overflow-y-auto p-5 bg-white dark:bg-gray-950 ${!activePassage ? 'max-w-3xl mx-auto w-full' : ''}`}>
-                <div className="border-b border-gray-150 dark:border-gray-800 pb-2 mb-4 flex justify-between items-center">
+              <div className={`min-w-0 md:flex-1 md:h-full md:overflow-y-auto p-4 sm:p-5 bg-white dark:bg-gray-950 ${!activePassage ? 'max-w-3xl mx-auto w-full' : ''}`}>
+                <div className="border-b border-gray-150 dark:border-gray-800 pb-2 mb-4 flex flex-wrap gap-2 justify-between items-center">
                   <span className="font-black text-sm text-[#0f2d59] dark:text-blue-400">
                     Question No. {currentIndex + 1}
                   </span>
@@ -1317,7 +1318,7 @@ export default function CatPyqExamPage() {
                             <span className={`w-5 h-5 rounded-full flex items-center justify-center border text-[11px] font-black uppercase shrink-0 ${
                               isSelected 
                                 ? 'bg-blue-600 border-blue-600 text-white' 
-                                : 'border-gray-300 text-gray-500 bg-white dark:bg-gray-850'
+                                : 'border-gray-300 text-gray-500 bg-white dark:bg-gray-800'
                             }`}>
                               {opt.id}
                             </span>
@@ -1337,7 +1338,7 @@ export default function CatPyqExamPage() {
                           value={titaInput}
                           readOnly
                           placeholder="Your answer"
-                          className="flex-1 border-2 border-gray-300 dark:border-gray-700 focus:border-blue-500 rounded-xl px-4 py-3 font-mono text-base font-bold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900 shadow-inner outline-none text-center"
+                          className="min-w-0 w-full flex-1 border-2 border-gray-300 dark:border-gray-700 focus:border-blue-500 rounded-xl px-4 py-3 font-mono text-base font-bold text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-900 shadow-inner outline-none text-center"
                         />
                         <button
                           onClick={clearResponse}
@@ -1399,32 +1400,32 @@ export default function CatPyqExamPage() {
             </div>
 
             {/* Bottom Exam Footer Controls */}
-            <div className="bg-[#f0f4f8] dark:bg-gray-900 border-t border-[#c6cbd9] dark:border-gray-800 px-4 py-3 flex items-center justify-between z-10 select-none">
-              <div className="flex items-center gap-3">
+            <div className="min-h-11 min-w-0 bg-[#f0f4f8] dark:bg-gray-900 border-t border-[#c6cbd9] dark:border-gray-800 px-4 py-3 grid grid-cols-2 sm:flex gap-2 items-stretch sm:items-center justify-between z-10 select-none">
+              <div className="contents sm:flex items-center gap-3">
                 <button
                   onClick={markForReview}
-                  className="bg-white dark:bg-gray-850 hover:bg-gray-50 dark:hover:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:border-gray-400 text-gray-700 dark:text-gray-300 font-bold text-xs px-4 py-2.5 rounded-md shadow-sm transition-all"
+                  className="min-h-11 min-w-0 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:border-gray-400 text-gray-700 dark:text-gray-300 font-bold text-xs px-4 py-2.5 rounded-md shadow-sm transition-all"
                 >
                   Mark for Review & Next
                 </button>
                 <button
                   onClick={clearResponse}
-                  className="bg-white dark:bg-gray-850 hover:bg-gray-50 dark:hover:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:border-gray-400 text-gray-700 dark:text-gray-300 font-bold text-xs px-4 py-2.5 rounded-md shadow-sm transition-all"
+                  className="min-h-11 min-w-0 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:border-gray-400 text-gray-700 dark:text-gray-300 font-bold text-xs px-4 py-2.5 rounded-md shadow-sm transition-all"
                 >
                   Clear Response
                 </button>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="contents sm:flex items-center gap-3">
                 <button
                   onClick={saveAndNext}
-                  className="bg-[#1c3c6b] hover:bg-[#163056] text-white font-bold text-xs px-5 py-2.5 rounded-md shadow transition-all border-none"
+                  className="min-h-11 min-w-0 bg-[#1c3c6b] hover:bg-[#163056] text-white font-bold text-xs px-5 py-2.5 rounded-md shadow transition-all border-none"
                 >
                   Save & Next
                 </button>
                 <button
                   onClick={() => setShowConfirmSubmit(true)}
-                  className="bg-[#1c3c6b] hover:bg-[#163056] text-white font-bold text-xs px-5 py-2.5 rounded-md shadow transition-all border border-[#163056]"
+                  className="min-h-11 min-w-0 bg-[#1c3c6b] hover:bg-[#163056] text-white font-bold text-xs px-5 py-2.5 rounded-md shadow transition-all border border-[#163056]"
                 >
                   Submit
                 </button>
@@ -1434,8 +1435,13 @@ export default function CatPyqExamPage() {
           </div>
 
           {/* Right Sidebar - Status & Palette Panel */}
-          <aside className="w-full md:w-[260px] border-l border-[#c6cbd9] dark:border-gray-800 flex flex-col z-10 shrink-0 bg-white dark:bg-gray-950">
+          <aside className="order-first md:order-none min-h-0 w-full md:w-[260px] border-l border-[#c6cbd9] dark:border-gray-800 flex flex-col z-10 shrink-0 bg-white dark:bg-gray-950">
             
+            <button className="md:hidden min-h-12 px-4 py-3 flex justify-between items-center gap-2 text-sm font-bold border-b border-gray-200 dark:border-gray-800" aria-expanded={showMobilePalette} aria-controls="pyq-navigation-panel" onClick={() => setShowMobilePalette(!showMobilePalette)}>
+              <span>{currentSection} · Q{currentIndex + 1}/{activeSectionQuestions.length}</span>
+              <span>{showMobilePalette ? 'Hide questions' : 'Questions & sections'}</span>
+            </button>
+            <div id="pyq-navigation-panel" className={`${showMobilePalette ? 'flex' : 'hidden'} md:flex flex-col min-h-0 max-h-[65dvh] overflow-y-auto md:max-h-none md:overflow-hidden md:flex-1`}>
             {/* Section Lock Controller */}
             <div className="p-3 bg-gray-50 dark:bg-gray-900 border-b border-[#e6e6e6] dark:border-gray-800">
               <div className="flex justify-between items-center text-xs">
@@ -1450,7 +1456,7 @@ export default function CatPyqExamPage() {
                     setIsSectionalLock(!isSectionalLock);
                   }
                 }}
-                className="w-full mt-2 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-850 hover:bg-gray-50 dark:hover:bg-gray-800 text-[10px] font-bold py-1.5 rounded transition-all text-gray-600 dark:text-gray-300"
+                className="w-full mt-2 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 text-[10px] font-bold py-1.5 rounded transition-all text-gray-600 dark:text-gray-300"
               >
                 Switch to {!isSectionalLock ? 'Standard CAT' : 'Free Practice'}
               </button>
@@ -1463,7 +1469,7 @@ export default function CatPyqExamPage() {
                 return (
                   <button
                     key={sec}
-                    onClick={() => handleSectionSwitch(sec as any)}
+                    onClick={() => { handleSectionSwitch(sec as any); setShowMobilePalette(false); }}
                     className={`py-2 text-[11px] font-black tracking-wide rounded transition-all ${
                       isActive 
                         ? 'bg-[#1c3c6b] text-white shadow-sm border-none' 
@@ -1477,15 +1483,16 @@ export default function CatPyqExamPage() {
             </div>
 
             {/* Question palette */}
-            <div className="flex-1 overflow-hidden">
+            <div className="shrink-0 md:shrink md:flex-1 md:overflow-hidden">
               <CatPyqPalette
                 questionsCount={activeSectionQuestions.length}
                 currentIndex={currentIndex}
                 statuses={getPaletteStatuses()}
-                onSelect={(idx) => handleQuestionChange(idx)}
+                onSelect={(idx) => { handleQuestionChange(idx); setShowMobilePalette(false); }}
               />
             </div>
 
+            </div>
           </aside>
 
         </div>

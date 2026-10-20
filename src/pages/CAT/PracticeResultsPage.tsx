@@ -1,39 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useCatPractice } from '../../hooks/useCatPractice';
+
 import { useNavigate, useParams } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import CatNavHeader from '../../components/CAT/CatNavHeader';
-import type { PracticeAttemptRecord } from '../../hooks/useCatPractice';
 import { Trophy, BookOpen, RotateCcw, BarChart2 } from 'lucide-react';
 
 export default function PracticeResultsPage() {
   const navigate = useNavigate();
   const { sessionId } = useParams<{ sessionId: string }>();
-  const [record, setRecord] = useState<PracticeAttemptRecord | null>(null);
-
-  useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem('svest_cat_last_result');
-      if (raw) {
-        const parsed: PracticeAttemptRecord = JSON.parse(raw);
-        setRecord(parsed);
-      } else {
-        const savedHistory = localStorage.getItem('svest_cat_practice_history');
-        if (savedHistory) {
-          const list: PracticeAttemptRecord[] = JSON.parse(savedHistory);
-          const found = list.find((item) => item.sessionId === sessionId);
-          if (found) setRecord(found);
-        }
-      }
-    } catch {
-      // ignore error
-    }
-  }, [sessionId]);
-
+  const { history, loading, syncError, retrySync } = useCatPractice();
+  const record = history.find(item => item.sessionId === sessionId);
   if (!record) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex items-center justify-center p-4">
         <div className="text-center space-y-3">
-          <p className="text-slate-500">Practice result not found.</p>
+          <p className="text-slate-500">{loading ? 'Loading practice progress…' : syncError || 'Practice result not found.'}</p>
+          {syncError && <button onClick={retrySync} className="block mx-auto underline min-h-11">Retry loading</button>}
           <button
             onClick={() => navigate('/cat/practice')}
             className="bg-blue-600 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer"
@@ -158,3 +140,4 @@ export default function PracticeResultsPage() {
     </div>
   );
 }
+

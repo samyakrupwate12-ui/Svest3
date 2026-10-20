@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import {
   TrendingUp, Clock, BookOpen, ChevronRight,
-  Mail, ArrowRight, Zap, Flame, Sun, Moon, Award, BarChart2, RefreshCw
+  Mail, ArrowRight, Zap, Flame, Sun, Moon, Award, BarChart2, RefreshCw, Menu, X
 } from 'lucide-react';
 
 // CAT 2026 exam date — 29 November 2026, 09:00 IST (UTC+5:30)
@@ -81,9 +81,9 @@ function CatCountdown({ navigate, user }: CatCountdownProps) {
       </div>
 
       {/* Countdown tiles */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-1 sm:gap-3">
         {units.map((u, i) => (
-          <div key={u.label} className="flex items-center gap-2 sm:gap-3">
+          <div key={u.label} className="flex items-center gap-1 sm:gap-3">
             <div className="flex flex-col items-center">
               <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl w-14 sm:w-16 h-14 sm:h-16 flex items-center justify-center">
                 <span className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tabular-nums leading-none">
@@ -95,7 +95,7 @@ function CatCountdown({ navigate, user }: CatCountdownProps) {
               </span>
             </div>
             {i < units.length - 1 && (
-              <span className="text-gray-300 dark:text-gray-700 font-bold text-xl mb-5 select-none">:</span>
+              <span className="hidden sm:inline text-gray-300 dark:text-gray-700 font-bold text-xl mb-5 select-none">:</span>
             )}
           </div>
         ))}
@@ -121,9 +121,15 @@ export default function HomePage() {
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMobileNavOpen(false); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
+    <div className="min-h-screen min-w-0 bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors">
       <title>SVEST | CAT & NISM Preparation Platform</title>
       <meta name="description" content="SVEST is an exam preparation platform for CAT and NISM with daily practice, CAT PYQs, mock-style tests and preparation resources." />
       <link rel="canonical" href="https://www.svest.in/" />
@@ -133,12 +139,12 @@ export default function HomePage() {
 
       {/* Navbar */}
       <nav className="bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl border-b border-gray-200/70 dark:border-gray-800/50 sticky top-0 z-50 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <img src="/logo.png" alt="SVEST" className="w-9 h-9 rounded-xl object-cover" />
             <span className="font-bold text-gray-900 dark:text-white text-lg tracking-tight">SVEST</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3">
             <button
               onClick={() => navigate('/about')}
               className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
@@ -183,20 +189,35 @@ export default function HomePage() {
               </>
             )}
           </div>
+          <div className="flex sm:hidden items-center gap-2">
+            <button onClick={toggleTheme} aria-label="Toggle theme" className="h-11 w-11 flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-800">
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            <button onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileNavOpen} aria-controls="home-mobile-menu" className="h-11 w-11 flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-800">
+              {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
+        {mobileNavOpen && (
+          <div id="home-mobile-menu" className="sm:hidden grid grid-cols-2 gap-2 px-4 pb-4">
+            {[['About', '/about'], ['Learn', '/learn'], [user ? 'Dashboard' : 'Sign In', user ? '/select' : '/login'], ['Get Started', user ? '/select' : '/login']].map(([label, path]) => (
+              <button key={label} onClick={() => { setMobileNavOpen(false); navigate(path); }} className="min-h-11 rounded-lg bg-gray-100 dark:bg-gray-800 px-3 text-sm font-semibold">{label}</button>
+            ))}
+          </div>
+        )}
       </nav>
 
       {/* 1. HERO */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-blue-50 dark:from-blue-950/30 via-transparent to-transparent" />
         <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-3xl" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-24 sm:pt-28 sm:pb-32">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-28 sm:pb-32">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-full px-4 py-1.5 mb-8">
               <Zap size={14} className="text-blue-600 dark:text-blue-400" />
               <span className="text-blue-700 dark:text-blue-300 text-xs font-medium">🎯 CAT + NISM Preparation Platform</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-[1.1] mb-6 tracking-tight">
+            <h1 className="text-[2rem] sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-[1.1] mb-6 tracking-tight">
               Prepare Smarter for CAT & NISM
             </h1>
             <h2 className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-450 mb-4">
@@ -512,7 +533,7 @@ export default function HomePage() {
             <p className="text-gray-500 dark:text-gray-550 text-xs text-center md:text-left mt-1">Exam preparation for CAT &amp; NISM.</p>
           </div>
 
-          <div className="flex items-center gap-6 text-xs font-semibold text-gray-500 dark:text-gray-400">
+          <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-3 sm:gap-6 text-xs font-semibold text-gray-500 dark:text-gray-400">
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</button>
             <button onClick={() => navigate('/cat')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">CAT</button>
             <button onClick={() => navigate('/learn')} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Learn</button>

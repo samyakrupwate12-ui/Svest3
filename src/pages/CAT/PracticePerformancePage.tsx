@@ -1,3 +1,4 @@
+import PracticeSyncNotice from '../../components/CAT/PracticeSyncNotice';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import CatNavHeader from '../../components/CAT/CatNavHeader';
@@ -6,7 +7,7 @@ import { BarChart2, TrendingUp, AlertTriangle, CheckCircle, Clock, Zap, ArrowRig
 
 export default function PracticePerformancePage() {
   const navigate = useNavigate();
-  const { history, getTopicStats, clearHistory } = useCatPractice();
+  const { history, getTopicStats, clearHistory, loading: progressLoading, syncError, retrySync } = useCatPractice();
 
   const stats = getTopicStats();
 
@@ -23,6 +24,7 @@ export default function PracticePerformancePage() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white transition-colors pb-24">
       <title>Topic Performance Analytics | CAT Practice Bank | SVEST</title>
       <Navbar title="Topic Performance Analytics" />
+      <PracticeSyncNotice loading={progressLoading} error={syncError} onRetry={retrySync} />
       <CatNavHeader />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
@@ -197,3 +199,4 @@ export default function PracticePerformancePage() {
     </div>
   );
 }
+

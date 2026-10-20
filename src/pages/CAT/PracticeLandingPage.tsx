@@ -1,3 +1,4 @@
+import PracticeSyncNotice from '../../components/CAT/PracticeSyncNotice';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import CatNavHeader from '../../components/CAT/CatNavHeader';
@@ -7,7 +8,7 @@ import { BookOpen, PieChart, Calculator, ChevronRight } from 'lucide-react';
 
 export default function PracticeLandingPage() {
   const navigate = useNavigate();
-  const { history } = useCatPractice();
+  const { history, loading: progressLoading, syncError, retrySync } = useCatPractice();
 
   const allBank = buildPracticeBank();
   const varcTopics = getTopicsBySection('VARC');
@@ -69,6 +70,7 @@ export default function PracticeLandingPage() {
         content="Build your CAT preparation with focused VARC, DILR, and QA practice across key topics."
       />
       <Navbar title="CAT Practice Bank" />
+      <PracticeSyncNotice loading={progressLoading} error={syncError} onRetry={retrySync} />
       <CatNavHeader />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
@@ -198,3 +200,4 @@ export default function PracticeLandingPage() {
     </div>
   );
 }
+
