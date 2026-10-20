@@ -1,3 +1,4 @@
+import PracticeSyncNotice from '../../components/CAT/PracticeSyncNotice';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
@@ -20,8 +21,10 @@ import {
 
 export default function PracticeSessionPage() {
   const navigate = useNavigate();
-  const { toggleBookmark, isBookmarked, savePracticeSessionResult } = useCatPractice();
+  const { toggleBookmark, isBookmarked, savePracticeSessionResult, loading: progressLoading, syncError, retrySync } = useCatPractice();
 
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [config, setConfig] = useState<PracticeSessionConfig | null>(null);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
@@ -109,11 +112,17 @@ export default function PracticeSessionPage() {
     }));
   };
 
-  const handleFinalSubmit = () => {
-    const record = savePracticeSessionResult(config, userAnswers, secondsSpent);
-    sessionStorage.setItem('svest_cat_last_result', JSON.stringify(record));
-    sessionStorage.removeItem('svest_cat_active_session');
-    navigate(`/cat/practice/results/${record.sessionId}`);
+  const handleFinalSubmit = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const record = await savePracticeSessionResult(config, userAnswers, secondsSpent);
+      sessionStorage.removeItem('svest_cat_active_session');
+      navigate(`/cat/practice/results/${record.sessionId}`);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Could not save. Please try again.');
+    } finally { setSubmitting(false); }
   };
 
   const formatTimer = (totalSec: number) => {
@@ -132,6 +141,7 @@ export default function PracticeSessionPage() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white transition-colors flex flex-col font-sans">
       <title>{config.section} Practice ({currentIndex + 1}/{config.questions.length}) | SVEST</title>
       <Navbar title={`${config.section} Practice (${config.mode === 'instant' ? 'Instant Solution' : 'Test Mode'})`} />
+      <PracticeSyncNotice loading={progressLoading} error={syncError} onRetry={retrySync} />
 
       {/* Floating Scientific Calculator Modal */}
       <CatCalculator isOpen={isCalcOpen} onClose={() => setIsCalcOpen(false)} />
@@ -281,16 +291,19 @@ export default function PracticeSessionPage() {
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
               You answered <strong>{answeredCount}</strong> out of <strong>{config.questions.length}</strong> questions in <strong>{formatTimer(secondsSpent)}</strong>.
             </p>
+            {submitError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{submitError}</p>}
             <div className="flex flex-col gap-2 pt-2">
               <button
                 type="button"
                 onClick={handleFinalSubmit}
+                disabled={submitting || progressLoading}
                 className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition-colors shadow-xs text-sm cursor-pointer"
               >
-                Yes, Submit & View Score
+                {submitting ? 'Saving…' : 'Yes, Submit & View Score'}
               </button>
               <button
                 type="button"
+                disabled={submitting}
                 onClick={() => setIsSubmitModalOpen(false)}
                 className="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-semibold py-2.5 rounded-xl text-xs cursor-pointer"
               >
