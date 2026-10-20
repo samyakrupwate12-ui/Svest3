@@ -74,13 +74,7 @@ export default function PracticeQuestionHeader({
         </div>
       </div>
 
-      {/* Secondary Line: Source attribution if present */}
-      {source && (
-        <div className="text-[11px] text-slate-400 dark:text-slate-500 flex items-center gap-1.5 font-normal">
-          <span>Source:</span>
-          <span className="text-slate-600 dark:text-slate-400 font-medium">{source}</span>
-        </div>
-      )}
     </div>
   );
 }
+

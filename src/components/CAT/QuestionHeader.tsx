@@ -41,7 +41,6 @@ export default function QuestionHeader({
 
       <div className="flex items-center gap-3 text-xs text-slate-400 font-mono">
         <span>{type === 'tita' ? 'TITA (Non-MCQ)' : 'MCQ (+3 / -1)'}</span>
-        {source && <span className="text-[11px] text-slate-400 hidden sm:inline">· {source}</span>}
       </div>
     </div>
   );

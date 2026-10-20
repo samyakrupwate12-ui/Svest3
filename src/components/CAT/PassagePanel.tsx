@@ -18,11 +18,7 @@ export default function PassagePanel({ passage, title = 'Reading Comprehension P
         <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
           {title}
         </span>
-        {source && (
-          <span className="text-[11px] text-slate-400 font-medium">
-            Source: {source}
-          </span>
-        )}
+
       </div>
 
       {/* Independently Scrollable Passage Body */}

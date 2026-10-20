@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabaseClient';
 import type { PracticeSection, PracticeSessionConfig } from '../data/cat/practiceBank';
+import { isAnswerCorrect } from '../utils/answerChecker';
 
 export interface PracticeAttemptRecord {
   sessionId: string;
@@ -143,8 +144,7 @@ export function useCatPractice() {
       const correctAns = (q.correctAnswer || '').trim();
       correctAnswersMap[q.id] = correctAns;
 
-      const isCorrect =
-        Boolean(userAns && correctAns) && userAns.toLowerCase() === correctAns.toLowerCase();
+      const isCorrect = isAnswerCorrect(q, userAns);
 
       if (userAns) {
         if (isCorrect) {

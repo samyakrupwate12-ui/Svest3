@@ -32,7 +32,7 @@ export default function PracticeLandingPage() {
       title: 'Verbal Ability & Reading Comprehension',
       shortTitle: 'VARC',
       description:
-        'Grammar, vocabulary, parts of speech, articles, prepositions, and sentence completion.',
+        'Reading comprehension, speed reading, inference, tone analysis, analogies, para jumbles, and grammar mechanics.',
       totalQuestions: varcTotal,
       topicsCount: varcTopics.length,
       icon: BookOpen,
@@ -43,7 +43,7 @@ export default function PracticeLandingPage() {
       title: 'Data Interpretation & Logical Reasoning',
       shortTitle: 'DILR',
       description:
-        'Data sufficiency problems with geometry, algebra, arithmetic, and logical reasoning.',
+        'Linear & circular arrangements, number-based matrix puzzles, set theory (Venn diagrams), and data sufficiency.',
       totalQuestions: dilrTotal,
       topicsCount: dilrTopics.length,
       icon: PieChart,
@@ -54,12 +54,13 @@ export default function PracticeLandingPage() {
       title: 'Quantitative Ability',
       shortTitle: 'QA',
       description:
-        'Percentages, simple & compound interest, multiplication tricks, and mental math calculations.',
+        'Time, speed & distance, mixtures & alligation, averages, partnership, percentages, and interest compounding.',
       totalQuestions: qaTotal,
       topicsCount: qaTopics.length,
       icon: Calculator,
       sampleTopics: qaTopics.slice(0, 4).map((t) => t.name),
     },
+
   ];
 
   return (

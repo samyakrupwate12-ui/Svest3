@@ -54,11 +54,6 @@ export default function PracticePassagePanel({
               Question {setInfo.currentInSet} of {setInfo.totalInSet} in this set
             </span>
           )}
-          {source && (
-            <span className="font-medium">
-              Source: <strong className="text-slate-700 dark:text-slate-300">{source}</strong>
-            </span>
-          )}
         </div>
       </div>
 

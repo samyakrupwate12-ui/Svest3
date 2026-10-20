@@ -48,11 +48,11 @@ export default function PracticeMCQOptions({
         if (isRevealed && correctOptionId) {
           const isCorrect = correctOptionId.toLowerCase() === opt.id.toLowerCase();
           if (isCorrect) {
-            borderClass = 'border-blue-600 bg-blue-50/60 dark:bg-blue-950/30 ring-1 ring-blue-600';
-            badgeClass = 'bg-blue-600 text-white border-blue-600 font-bold';
+            borderClass = 'border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 ring-1 ring-emerald-600';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600 font-bold';
           } else if (isSelected && !isCorrect) {
-            borderClass = 'border-slate-400 bg-slate-100 dark:bg-slate-800/80';
-            badgeClass = 'bg-slate-400 text-white border-slate-400 line-through';
+            borderClass = 'border-rose-400 bg-rose-50/70 dark:bg-rose-950/40';
+            badgeClass = 'bg-rose-500 text-white border-rose-500 line-through';
           }
         }
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { isAnswerCorrect } from '../../../utils/answerChecker';
 
 interface PracticeTITAInputProps {
   value: string;
@@ -15,6 +16,8 @@ export default function PracticeTITAInput({
   isRevealed = false,
   className = '',
 }: PracticeTITAInputProps) {
+  const isCorrect = isRevealed && correctAnswer && value ? isAnswerCorrect({ type: 'tita', correctAnswer }, value) : false;
+
   return (
     <div className={`my-8 space-y-4 ${className}`}>
       {/* Required Label per Section 12 */}
@@ -41,8 +44,25 @@ export default function PracticeTITAInput({
 
       {/* Solution state feedback */}
       {isRevealed && correctAnswer && (
-        <div className="max-w-md p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl text-xs space-y-1">
-          <div className="text-slate-500 dark:text-slate-400 font-medium">Official Correct Answer:</div>
+        <div className={`max-w-md p-3.5 border rounded-xl text-xs space-y-1.5 ${
+          value && isCorrect
+            ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800'
+            : value
+              ? 'bg-rose-50/80 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800'
+              : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'
+        }`}>
+          <div className="flex items-center justify-between">
+            <span className="text-slate-500 dark:text-slate-400 font-medium">Official Correct Answer:</span>
+            {value && (
+              <span className={`font-bold ${
+                isCorrect
+                  ? 'text-emerald-700 dark:text-emerald-400'
+                  : 'text-rose-600 dark:text-rose-400'
+              }`}>
+                {isCorrect ? '✓ Correct' : '✗ Incorrect'}
+              </span>
+            )}
+          </div>
           <div className="text-base font-mono font-extrabold text-blue-600 dark:text-blue-400">
             {correctAnswer}
           </div>
@@ -51,3 +71,4 @@ export default function PracticeTITAInput({
     </div>
   );
 }
+
