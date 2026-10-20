@@ -1,6 +1,6 @@
 # Practice progress and mobile fixes
 
-Apply `supabase/migrations/20261020170616_cat_practice_progress.sql` to the **Svest** Supabase project before deploying this frontend. The connected project during implementation was Sai Furniture, so no remote database was modified.
+Applied `supabase/migrations/20261020170616_cat_practice_progress.sql` to the Svest Supabase project `bgahnmgrxpdrxjvdyykj` on 20 October 2026 after the user connected it. Both live tables, owner-only RLS policies, grants, primary keys and auth-user foreign keys were verified. Frontend deployment and live signed-in browser verification remain pending.
 
 The migration adds two tables:
 
@@ -14,7 +14,7 @@ The frontend waits for successful cloud submission before opening results. Faile
 ## Rollout
 
 1. Connect the Svest Supabase project and verify its project URL matches the frontend `VITE_SUPABASE_URL`.
-2. Review the migration and apply it through the project's migration workflow or Supabase SQL editor. Do not replay unrelated historical migrations blindly: the repository contains older eight-digit migration versions.
+2. The practice migration is already applied to Svest. Reconcile migration history before future CLI pushes; do not rerun the CREATE TABLE statements. Do not replay unrelated historical migrations blindly: the repository contains older eight-digit migration versions.
 3. With two test accounts, confirm practice submission, refresh, archive/results/review, bookmarks and history deletion. Each account must see only its own rows.
 4. Deploy the frontend after the migration succeeds. No service-role key belongs in the browser.
 
