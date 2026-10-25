@@ -1,4 +1,4 @@
-import { PLANS } from './lib/config.js';
+import { PLANS } from '../server/lib/config.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {

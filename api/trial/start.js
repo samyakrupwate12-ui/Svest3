@@ -1,4 +1,4 @@
-import { getAuthenticatedUser, authorizeSprintAccess, getUserAccessState } from '../lib/accessControl.js';
+import { getAuthenticatedUser, authorizeSprintAccess, getUserAccessState } from '../../server/lib/accessControl.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

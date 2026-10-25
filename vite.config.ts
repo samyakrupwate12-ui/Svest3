@@ -11,7 +11,7 @@ function apiServerPlugin() {
       server.middlewares.use(async (req: Connect.IncomingMessage, res: Connect.ServerResponse, next: Connect.NextFunction) => {
         if (req.url && req.url.startsWith('/api')) {
           try {
-            const { handleApiRequest } = await import('./api/router.js');
+            const { handleApiRequest } = await import('./server/router.js');
             await handleApiRequest(req, res);
           } catch (err) {
             console.error('[API middleware error]:', err);

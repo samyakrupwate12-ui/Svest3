@@ -1,6 +1,6 @@
-import { getAuthenticatedUser, getUserAccessState } from './lib/accessControl.js';
-import { verifyRazorpaySignature } from './lib/razorpay.js';
-import { memoryDb } from './lib/db.js';
+import { getAuthenticatedUser, getUserAccessState } from '../server/lib/accessControl.js';
+import { verifyRazorpaySignature } from '../server/lib/razorpay.js';
+import { memoryDb } from '../server/lib/db.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

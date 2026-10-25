@@ -1,5 +1,5 @@
-import { getAuthenticatedUser, authorizeCatPyqAccess, authorizeNismMockAccess } from '../lib/accessControl.js';
-import { getMockTestById, sanitizeQuestionsForExam } from '../lib/contentStore.js';
+import { getAuthenticatedUser, authorizeCatPyqAccess, authorizeNismMockAccess } from '../../server/lib/accessControl.js';
+import { getMockTestById, sanitizeQuestionsForExam } from '../../server/lib/contentStore.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
