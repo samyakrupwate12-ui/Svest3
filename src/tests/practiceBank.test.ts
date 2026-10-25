@@ -1,4 +1,4 @@
-import { buildPracticeBank, generatePracticeSession, getTopicsBySection, type PracticeQuestionItem } from '../data/cat/practiceBank';
+import { buildPracticeBank, generatePracticeSession, type PracticeQuestionItem } from '../data/cat/practiceBank';
 import { isAnswerCorrect } from '../utils/answerChecker';
 
 function assert(condition: boolean, message: string) {

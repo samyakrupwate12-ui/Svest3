@@ -11,9 +11,13 @@ import {
   ClipboardList,
   Play,
   CheckCircle2,
+  Lock,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { getMockAttempts } from '../../services/progressService';
+import { fetchUserAccess, type UserAccessResponse } from '../../services/billingService';
+import PricingModal from '../../components/billing/PricingModal';
 
 interface AttemptHistory {
   id?: string;
@@ -31,8 +35,11 @@ export default function CatPyqDashboardPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [attempts, setAttempts] = useState<AttemptHistory[]>([]);
+  const [access, setAccess] = useState<UserAccessResponse | null>(null);
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
 
   useEffect(() => {
+    fetchUserAccess().then(setAccess);
     const fetchAttempts = async () => {
       let localAttempts: AttemptHistory[] = [];
       const savedAttempts = localStorage.getItem('svest_cat_pyq_attempts');
@@ -201,13 +208,31 @@ export default function CatPyqDashboardPage() {
                       )}
                     </div>
 
-                    <button
-                      onClick={() => navigate(`/cat/pyq/${paper.id}`)}
-                      className="mt-4 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm"
-                    >
-                      <Play size={11} fill="white" />
-                      {attemptCount > 0 ? 'Retake Exam' : 'Start Practice Exam'}
-                    </button>
+                    {(() => {
+                      const isFree = paper.id === 'cat-2024-slot-1' || paper.id === 'cat-2024-slot-2';
+                      const isUnlocked = isFree || Boolean(access?.catPaid);
+
+                      if (isUnlocked) {
+                        return (
+                          <button
+                            onClick={() => navigate(`/cat/pyq/${paper.id}`)}
+                            className="mt-4 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-2.5 rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
+                          >
+                            <Play size={11} fill="white" />
+                            {isFree && !access?.catPaid ? 'Start Free Mock' : attemptCount > 0 ? 'Retake Exam' : 'Start Practice Exam'}
+                          </button>
+                        );
+                      }
+
+                      return (
+                        <button
+                          onClick={() => setIsPricingModalOpen(true)}
+                          className="mt-4 w-full bg-slate-900 dark:bg-slate-100 hover:bg-blue-600 dark:hover:bg-blue-600 text-white dark:text-slate-900 dark:hover:text-white font-bold text-xs py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                        >
+                          <Lock size={12} /> Unlock All PYQs (₹199)
+                        </button>
+                      );
+                    })()}
                   </div>
                 );
               })}
@@ -311,6 +336,14 @@ export default function CatPyqDashboardPage() {
         </div>
 
       </div>
+
+      <PricingModal
+        isOpen={isPricingModalOpen}
+        onClose={() => setIsPricingModalOpen(false)}
+        category="cat"
+        userAccess={access}
+        onSuccess={() => fetchUserAccess().then(setAccess)}
+      />
     </div>
   );
 }

@@ -8,7 +8,9 @@ import ResultModal from '../../components/CAT/ResultModal';
 import { useCatProgress } from '../../hooks/useCatProgress';
 import { getDaySprint, getQuestionsByIds, getRcSet, getDilrSet } from '../../services/catService';
 import type { CatQuestion, QuestionStatus, SprintAttempt, RcSet } from '../../types/cat';
-import { Flag, ChevronLeft, ChevronRight, Send } from 'lucide-react';
+import { Flag, ChevronLeft, ChevronRight, Send, Lock, Sparkles, Clock, Play } from 'lucide-react';
+import { fetchUserAccess, startDailySprintTrial, type UserAccessResponse } from '../../services/billingService';
+import PricingModal from '../../components/billing/PricingModal';
 
 // Display label for the outer section indicator — RC and VA are both part
 // of the VARC exam area, so they're shown as "VARC" here even though each
@@ -23,6 +25,18 @@ export default function SprintPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { schedule, getAttempt, saveProgress, submitAttempt } = useCatProgress();
+
+  const [access, setAccess] = useState<UserAccessResponse | null>(null);
+  const [accessLoading, setAccessLoading] = useState(true);
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
+  const [startingTrial, setStartingTrial] = useState(false);
+
+  useEffect(() => {
+    fetchUserAccess().then((data) => {
+      setAccess(data);
+      setAccessLoading(false);
+    });
+  }, []);
 
   const daySprint = useMemo(() => getDaySprint(dayNum), [dayNum]);
 
@@ -99,6 +113,92 @@ export default function SprintPage() {
       prev[current.id] ? prev : { ...prev, [current.id]: 'not-answered' }
     );
   }, [current, reviewMode]);
+
+  if (accessLoading) {
+    return (
+      <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  // 1. If not paid and trial not yet started, require explicit click to start trial
+  if (!access?.catPaid && !access?.sprintTrial?.started) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col">
+        <Navbar backTo="/cat" title="Daily Sprint" />
+        <div className="flex-1 flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-xl">
+            <div className="w-14 h-14 bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 rounded-2xl flex items-center justify-center mx-auto mb-4 text-blue-600 dark:text-blue-400">
+              <Clock size={28} />
+            </div>
+            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
+              Start Your 120-Hour Free Sprint Trial
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
+              Your 120-hour trial begins only when you explicitly start your first sprint. Enjoy full access to Daily Sprint with instant ranking and score analysis.
+            </p>
+            <button
+              onClick={async () => {
+                setStartingTrial(true);
+                await startDailySprintTrial();
+                const updated = await fetchUserAccess();
+                setAccess(updated);
+                setStartingTrial(false);
+              }}
+              disabled={startingTrial}
+              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md transition-colors"
+            >
+              <Play size={14} fill="white" /> {startingTrial ? 'Starting Trial...' : 'Start 120-Hour Free Trial'}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. If not paid and trial expired, require upgrade
+  if (!access?.catPaid && access?.sprintTrial?.expired) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col">
+        <Navbar backTo="/cat" title="Daily Sprint" />
+        <div className="flex-1 flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-xl">
+            <div className="w-14 h-14 bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 rounded-2xl flex items-center justify-center mx-auto mb-4 text-rose-600 dark:text-rose-400">
+              <Lock size={26} />
+            </div>
+            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
+              120-Hour Sprint Trial Expired
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
+              Your free sprint trial has completed. Upgrade to the CAT 30-Day Pass (₹199) or Annual Pass (₹799) to continue Daily Sprint and unlock full preparation access.
+            </p>
+            <div className="space-y-3">
+              <button
+                onClick={() => setIsPricingModalOpen(true)}
+                className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md transition-colors"
+              >
+                <Sparkles size={14} /> Unlock CAT Access (₹199)
+              </button>
+              <button
+                onClick={() => navigate('/cat')}
+                className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-semibold cursor-pointer transition-colors"
+              >
+                Back to CAT Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+        <PricingModal
+          isOpen={isPricingModalOpen}
+          onClose={() => setIsPricingModalOpen(false)}
+          category="cat"
+          userAccess={access}
+          onSuccess={() => fetchUserAccess().then(setAccess)}
+        />
+      </div>
+    );
+  }
 
   if (!daySprint) {
     return (

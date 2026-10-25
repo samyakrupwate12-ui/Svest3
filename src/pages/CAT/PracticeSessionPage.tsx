@@ -17,7 +17,11 @@ import {
   Clock,
   Send,
   ArrowLeft,
+  Lock,
+  Sparkles,
 } from 'lucide-react';
+import { checkPracticeQuestionAllowance, fetchUserAccess, type UserAccessResponse } from '../../services/billingService';
+import PricingModal from '../../components/billing/PricingModal';
 
 export default function PracticeSessionPage() {
   const navigate = useNavigate();
@@ -31,8 +35,15 @@ export default function PracticeSessionPage() {
   const [eliminatedOptions, setEliminatedOptions] = useState<Record<string, string[]>>({});
   const [showExplanation, setShowExplanation] = useState<Record<string, boolean>>({});
   const [isCalcOpen, setIsCalcOpen] = useState<boolean>(false);
-  const [secondsSpent, setSecondsSpent] = useState<number>(0);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState<boolean>(false);
+  const [secondsSpent, setSecondsSpent] = useState<number>(0);
+  const [access, setAccess] = useState<UserAccessResponse | null>(null);
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
+  const [limitExceeded, setLimitExceeded] = useState<{ section: string; usedCount: number } | null>(null);
+
+  useEffect(() => {
+    fetchUserAccess().then(setAccess);
+  }, []);
 
   useEffect(() => {
     try {
@@ -56,6 +67,30 @@ export default function PracticeSessionPage() {
     }, 1000);
     return () => clearInterval(interval);
   }, [config]);
+
+  const activeQuestionId = config?.questions[currentIndex]?.id;
+  const activeSection = config?.section;
+
+  useEffect(() => {
+    let active = true;
+    if (!activeQuestionId || !activeSection) return;
+    checkPracticeQuestionAllowance(activeSection, activeQuestionId).then((res) => {
+      if (!active) return;
+      if (!res.allowed) {
+        setLimitExceeded({
+          section: activeSection,
+          usedCount: res.usedCount || 10,
+        });
+      } else {
+        setLimitExceeded(null);
+      }
+    }).catch((err) => {
+      console.warn('Practice allowance check:', err);
+    });
+    return () => {
+      active = false;
+    };
+  }, [activeQuestionId, activeSection]);
 
   if (!config || config.questions.length === 0) {
     return (
@@ -313,6 +348,58 @@ export default function PracticeSessionPage() {
           </div>
         </div>
       )}
+
+      {/* Limit Exceeded Paywall Overlay */}
+      {limitExceeded && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-5">
+            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto border border-amber-500/20">
+              <Lock size={26} />
+            </div>
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                Free Practice Allowance Reached
+              </span>
+              <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-3">
+                10 Free {limitExceeded.section} Questions Used
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                You’ve completed your free allowance of 10 questions for <strong>{limitExceeded.section}</strong>. Upgrade to CAT Pro to unlock unlimited practice questions across VARC, DILR, and QA, plus Daily Sprint and all CAT PYQs!
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-2.5 pt-2">
+              <button
+                type="button"
+                onClick={() => setIsPricingModalOpen(true)}
+                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer text-sm"
+              >
+                <Sparkles size={16} />
+                <span>Unlock Unlimited Practice (from ₹199)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/cat/practice')}
+                className="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold py-2.5 rounded-xl text-xs cursor-pointer"
+              >
+                Return to Practice Bank
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Pricing Modal */}
+      <PricingModal
+        isOpen={isPricingModalOpen}
+        onClose={() => setIsPricingModalOpen(false)}
+        defaultTab="cat"
+        onPaymentSuccess={() => {
+          setIsPricingModalOpen(false);
+          setLimitExceeded(null);
+          fetchUserAccess().then(setAccess);
+        }}
+      />
     </div>
   );
 }

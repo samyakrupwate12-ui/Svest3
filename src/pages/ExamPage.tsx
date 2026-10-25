@@ -4,7 +4,9 @@ import { allMocks } from '../data/allMocks';
 import { useAuth } from '../contexts/AuthContext';
 import { saveMockAttemptAsync, getMockAttemptById } from '../services/progressService';
 import type { MockType, TestSnapshot } from '../types/progress';
-import { Flag, ChevronLeft, ChevronRight, Clock, Send, TriangleAlert as AlertTriangle, X, Menu } from 'lucide-react';
+import { Flag, ChevronLeft, ChevronRight, Clock, Send, TriangleAlert as AlertTriangle, X, Menu, Lock, Sparkles } from 'lucide-react';
+import { fetchUserAccess, type UserAccessResponse } from '../services/billingService';
+import PricingModal from '../components/billing/PricingModal';
 
 type QuestionStatus = 'not-visited' | 'not-answered' | 'answered' | 'marked-review' | 'answered-marked';
 
@@ -104,6 +106,26 @@ export default function ExamPage() {
     });
     return () => { cancelled = true; };
   }, [retakeAttemptId]);
+
+  const [access, setAccess] = useState<UserAccessResponse | null>(null);
+  const [accessLoading, setAccessLoading] = useState(true);
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
+
+  useEffect(() => {
+    fetchUserAccess().then((data) => {
+      setAccess(data);
+      setAccessLoading(false);
+    });
+  }, []);
+
+  const certScope = (() => {
+    if (testId?.startsWith('mf-') || testId === 'nism-mfd') return 'nism-series-va';
+    if (testId?.startsWith('nism-ia')) return 'nism-series-xa';
+    return 'nism-series-xv';
+  })();
+
+  const isFreeMock = testId === 'nism-ra' || testId === 'mf-mock-1' || testId === 'nism-ia';
+  const isUnlocked = isFreeMock || Boolean(access?.nismBundleActive) || Boolean(access?.nismGrants[certScope]?.active);
 
   // Normalize ID comparison so it works whether mock IDs are strings or numbers
   // (this was the root cause of the blank page: RA mocks used one ID type,
@@ -343,13 +365,53 @@ export default function ExamPage() {
   // Instead of silently returning null (which produced the blank/black screen),
   // show a visible, actionable error. This makes any future mock-data mismatch
   // immediately obvious instead of a mystery blank page.
-  if (snapshotLoading) {
+  if (snapshotLoading || accessLoading) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-          <span className="text-gray-400 text-sm">Loading retake data...</span>
+          <span className="text-gray-400 text-sm">Verifying test access...</span>
         </div>
+      </div>
+    );
+  }
+
+  if (!isUnlocked) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-xl">
+          <div className="w-14 h-14 bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 rounded-2xl flex items-center justify-center mx-auto mb-4 text-blue-600 dark:text-blue-400">
+            <Lock size={26} />
+          </div>
+          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
+            Mock Test Locked
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
+            "{series?.name || testId}" is a premium mock test. Unlock all 5 mocks for this certification (₹149 / 90 days) or the All-Certification Bundle (₹349 / 180 days). One-time payment.
+          </p>
+          <div className="space-y-3">
+            <button
+              onClick={() => setIsPricingModalOpen(true)}
+              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md transition-colors"
+            >
+              <Sparkles size={14} /> Unlock Access Now
+            </button>
+            <button
+              onClick={() => navigate('/dashboard')}
+              className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-semibold cursor-pointer transition-colors"
+            >
+              Back to Dashboard
+            </button>
+          </div>
+        </div>
+        <PricingModal
+          isOpen={isPricingModalOpen}
+          onClose={() => setIsPricingModalOpen(false)}
+          category="nism"
+          selectedCertification={certScope}
+          userAccess={access}
+          onSuccess={() => fetchUserAccess().then(setAccess)}
+        />
       </div>
     );
   }
