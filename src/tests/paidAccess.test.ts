@@ -2,21 +2,21 @@ import crypto from 'crypto';
 import {
   PLANS,
   FREE_ACCESS_CONFIG,
-} from '../../api/lib/config.js';
+} from '../../server/lib/config.js';
 import {
   verifyRazorpaySignature,
-} from '../../api/lib/razorpay.js';
+} from '../../server/lib/razorpay.js';
 import {
   memoryDb,
-} from '../../api/lib/db.js';
+} from '../../server/lib/db.js';
 import {
   authorizeSprintAccess,
   authorizePracticeQuestion,
   authorizeCatPyqAccess,
   authorizeNismMockAccess,
   getUserAccessState,
-} from '../../api/lib/accessControl.js';
-import { handleApiRequest } from '../../api/router.js';
+} from '../../server/lib/accessControl.js';
+import { handleApiRequest } from '../../server/router.js';
 
 function assert(condition: boolean, message: string) {
   if (!condition) {

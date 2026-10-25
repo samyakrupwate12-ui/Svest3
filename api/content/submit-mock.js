@@ -1,5 +1,5 @@
-import { getAuthenticatedUser } from '../lib/accessControl.js';
-import { getMockTestById } from '../lib/contentStore.js';
+import { getAuthenticatedUser } from '../../server/lib/accessControl.js';
+import { getMockTestById } from '../../server/lib/contentStore.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

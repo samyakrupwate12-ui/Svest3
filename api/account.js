@@ -1,6 +1,6 @@
-import { getAuthenticatedUser, getUserAccessState } from './lib/accessControl.js';
-import { memoryDb } from './lib/db.js';
-import { PLANS } from './lib/config.js';
+import { getAuthenticatedUser, getUserAccessState } from '../server/lib/accessControl.js';
+import { memoryDb } from '../server/lib/db.js';
+import { PLANS } from '../server/lib/config.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {

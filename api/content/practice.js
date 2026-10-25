@@ -1,4 +1,4 @@
-import { getAuthenticatedUser, authorizePracticeQuestion } from '../lib/accessControl.js';
+import { getAuthenticatedUser, authorizePracticeQuestion } from '../../server/lib/accessControl.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

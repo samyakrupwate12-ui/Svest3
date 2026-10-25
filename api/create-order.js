@@ -1,7 +1,7 @@
-import { PLANS } from './lib/config.js';
-import { getAuthenticatedUser } from './lib/accessControl.js';
-import { createRazorpayOrder } from './lib/razorpay.js';
-import { memoryDb } from './lib/db.js';
+import { PLANS } from '../server/lib/config.js';
+import { getAuthenticatedUser } from '../server/lib/accessControl.js';
+import { createRazorpayOrder } from '../server/lib/razorpay.js';
+import { memoryDb } from '../server/lib/db.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
