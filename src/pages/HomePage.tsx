@@ -1,9 +1,10 @@
+import BrandLogo from '../components/BrandLogo';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import {
-  TrendingUp, Clock, BookOpen, ChevronRight,
+  Clock, BookOpen, ChevronRight,
   Mail, ArrowRight, Zap, Flame, Sun, Moon, Award, BarChart2, RefreshCw, Menu, X
 } from 'lucide-react';
 
@@ -36,7 +37,7 @@ const organizationSchema = {
   "@type": "Organization",
   "name": "SVEST",
   "url": "https://www.svest.in",
-  "logo": "https://www.svest.in/logo.png",
+  "logo": "https://www.svest.in/svest-logo-2026.png",
   "sameAs": [
     "https://www.youtube.com/placeholder-svest",
     "https://x.com/placeholder-svest",
@@ -141,8 +142,7 @@ export default function HomePage() {
       <nav className="bg-white/80 dark:bg-gray-950/80 backdrop-blur-xl border-b border-gray-200/70 dark:border-gray-800/50 sticky top-0 z-50 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3">
           <div className="flex shrink-0 items-center gap-3">
-            <img src="/logo.png" alt="SVEST" className="w-9 h-9 rounded-xl object-cover" />
-            <span className="font-bold text-gray-900 dark:text-white text-lg tracking-tight">SVEST</span>
+            <BrandLogo />
           </div>
           <div className="hidden sm:flex items-center gap-3">
             <button
@@ -525,10 +525,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
             <div className="flex items-center gap-3">
-              <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center">
-                <TrendingUp size={14} className="text-white" />
-              </div>
-              <span className="font-extrabold text-gray-900 dark:text-white text-base tracking-tight">SVEST</span>
+              <BrandLogo />
             </div>
             <p className="text-gray-500 dark:text-gray-550 text-xs text-center md:text-left mt-1">Exam preparation for CAT &amp; NISM.</p>
           </div>
@@ -571,3 +568,4 @@ export default function HomePage() {
     </div>
   );
 }
+

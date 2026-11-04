@@ -1,3 +1,4 @@
+import BrandLogo from '../components/BrandLogo';
 import { useNavigate } from "react-router-dom";
 import { testSeries } from "../data/questions";
 import { Clock, BookOpen, Target, ChevronRight } from "lucide-react";
@@ -16,6 +17,8 @@ export default function ResearchAnalystPage() {
       <link rel="canonical" href="https://www.svest.in/research-analyst" />
 
       <div className="max-w-5xl mx-auto px-4 py-8">
+
+        <div className="mb-6"><BrandLogo /></div>
 
         {/* Header */}
         <div className="mb-8">

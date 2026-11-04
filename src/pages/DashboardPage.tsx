@@ -1,3 +1,4 @@
+import BrandLogo from '../components/BrandLogo';
 import { useState, useEffect } from 'react';
 
 import { useNavigate } from 'react-router-dom';
@@ -158,8 +159,7 @@ export default function DashboardPage() {
       <nav className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="SVEST" className="w-9 h-9 rounded-xl object-cover" />
-            <span className="font-bold text-gray-900 dark:text-white text-lg">SVEST</span>
+            <BrandLogo />
           </div>
 
           <div className="flex items-center gap-3">

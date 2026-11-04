@@ -1,3 +1,4 @@
+import BrandLogo from '../components/BrandLogo';
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -80,8 +81,7 @@ export default function LoginPage() {
       {/* Left Panel — intentionally kept on a fixed gradient in both themes */}
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 flex-col justify-between p-12">
         <div className="flex items-center gap-3">
-          <img src="/logo.png" alt="SVEST" className="w-10 h-10 rounded-xl object-cover" />
-          <span className="text-white font-bold text-xl tracking-tight">SVEST</span>
+          <BrandLogo />
         </div>
 
         <div>
@@ -120,8 +120,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="lg:hidden flex items-center gap-3 mb-8 justify-center">
-            <img src="/logo.png" alt="SVEST" className="w-10 h-10 rounded-xl object-cover" />
-            <span className="text-gray-900 dark:text-white font-bold text-xl">SVEST</span>
+            <BrandLogo />
           </div>
 
           <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-8 shadow-sm dark:shadow-none">
@@ -260,3 +259,4 @@ export default function LoginPage() {
     </div>
   );
 }
+
