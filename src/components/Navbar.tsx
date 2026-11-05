@@ -1,3 +1,4 @@
+import BrandLogo from './BrandLogo';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -34,9 +35,8 @@ export default function Navbar({ backTo, title }: NavbarProps) {
               <ChevronLeft size={16} />
             </button>
           )}
-          <img src="/logo.png" alt="SVEST" className="w-9 h-9 rounded-xl object-cover" />
+          <BrandLogo />
           <div className="flex flex-col leading-tight">
-            <span className="font-bold text-gray-900 dark:text-white text-lg">SVEST</span>
             {title && <span className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">{title}</span>}
           </div>
         </div>
@@ -76,3 +76,4 @@ export default function Navbar({ backTo, title }: NavbarProps) {
     </nav>
   );
 }
+

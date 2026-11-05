@@ -1,3 +1,4 @@
+import BrandLogo from '../components/BrandLogo';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { allMocks } from '../data/allMocks';
@@ -150,8 +151,7 @@ export default function ResultsPage() {
       <header className="bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="SVEST" className="w-8 h-8 rounded-lg object-cover" />
-            <span className="font-bold text-gray-900 dark:text-white">SVEST</span>
+            <BrandLogo />
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -431,3 +431,4 @@ export default function ResultsPage() {
     </div>
   );
 }
+

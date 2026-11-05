@@ -1,3 +1,4 @@
+import BrandLogo from '../components/BrandLogo';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
@@ -103,6 +104,7 @@ export default function AuthCallbackPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center p-6 transition-colors">
       <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-8 max-w-sm w-full text-center shadow-sm dark:shadow-none">
+        <div className="flex justify-center mb-6"><BrandLogo /></div>
         {errorMessage ? (
           <div className="space-y-4">
             <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto">
@@ -125,3 +127,4 @@ export default function AuthCallbackPage() {
     </div>
   );
 }
+

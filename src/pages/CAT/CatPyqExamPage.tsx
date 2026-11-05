@@ -1,3 +1,4 @@
+import BrandLogo from '../../components/BrandLogo';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { getPyqPaperById } from '../../data/cat/pyqRegistry';
@@ -824,6 +825,7 @@ export default function CatPyqExamPage() {
       
       {/* Top Header Panel */}
       <header className="bg-[#222] text-white px-4 py-2.5 flex flex-wrap gap-2 shrink-0 items-center justify-between z-10">
+        <BrandLogo compact />
         <h1 className="w-full md:w-auto text-sm md:text-base font-bold tracking-tight">
           {paper.title} {isSubmitted ? '· Results' : `- ${currentSection}`}
         </h1>
@@ -1532,3 +1534,4 @@ export default function CatPyqExamPage() {
     </div>
   );
 }
+

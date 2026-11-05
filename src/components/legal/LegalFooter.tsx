@@ -1,5 +1,6 @@
+import BrandLogo from '../BrandLogo';
 import { Link } from 'react-router-dom';
-import { TrendingUp, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 export default function LegalFooter() {
   const handleContactClick = () => {
@@ -19,10 +20,7 @@ export default function LegalFooter() {
           {/* SVEST Brand */}
           <div className="flex flex-col items-center md:items-start gap-2">
             <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center group-hover:bg-blue-500 transition-colors">
-                <TrendingUp size={16} className="text-white" />
-              </div>
-              <span className="font-extrabold text-gray-900 dark:text-white text-lg tracking-tight">SVEST</span>
+              <BrandLogo />
             </Link>
             <p className="text-gray-500 dark:text-gray-400 text-xs text-center md:text-left">
               Independent examination-preparation &amp; learning resources.
@@ -99,3 +97,4 @@ export default function LegalFooter() {
     </footer>
   );
 }
+
