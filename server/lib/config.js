@@ -1,3 +1,27 @@
+import { readFileSync } from 'fs';
+import { resolve, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+// Load .env.local so non-VITE_ vars (e.g. RAZORPAY_KEY_SECRET) are available
+// server-side during Vite dev (Vite only exposes VITE_-prefixed vars).
+const __dirname = dirname(fileURLToPath(import.meta.url));
+function loadEnvFile(filename) {
+  try {
+    const content = readFileSync(resolve(__dirname, '../../' + filename), 'utf8');
+    for (const line of content.split('\n')) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eqIdx = trimmed.indexOf('=');
+      if (eqIdx === -1) continue;
+      const key = trimmed.slice(0, eqIdx).trim();
+      const val = trimmed.slice(eqIdx + 1).trim();
+      if (!process.env[key]) process.env[key] = val;
+    }
+  } catch { /* file not found — skip */ }
+}
+loadEnvFile('.env.local');
+loadEnvFile('.env');
+
 // Server configuration and plan catalog
 // Secrets are read ONLY on the server side and never exposed to the client.
 
