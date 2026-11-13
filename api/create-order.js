@@ -1,4 +1,4 @@
-import { PLANS } from '../server/lib/config.js';
+import { PLANS, getServerEnv } from '../server/lib/config.js';
 import { getAuthenticatedUser } from '../server/lib/accessControl.js';
 import { createRazorpayOrder } from '../server/lib/razorpay.js';
 import { memoryDb } from '../server/lib/db.js';
@@ -21,6 +21,7 @@ export default async function handler(req, res) {
   }
 
   const plan = PLANS[planId];
+  const { razorpayKeyId } = getServerEnv();
 
   // 3. Reuse an existing pending order created in the last 15 minutes to prevent duplicate clicks
   const recentOrders = memoryDb.getUserOrders(user.id);
@@ -39,6 +40,7 @@ export default async function handler(req, res) {
       razorpayOrderId: existingPending.id,
       amount: existingPending.amount_paise,
       currency: existingPending.currency,
+      keyId: existingPending.key_id || razorpayKeyId,
       plan: {
         id: plan.id,
         name: plan.name,
@@ -68,7 +70,8 @@ export default async function handler(req, res) {
       plan_id: plan.id,
       plan_snapshot: plan,
       amount_paise: plan.pricePaise,
-      currency: 'INR'
+      currency: 'INR',
+      key_id: rzpOrder.keyId
     });
 
     memoryDb.addAuditLog(user.id, 'order_created', {
