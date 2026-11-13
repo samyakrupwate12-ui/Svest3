@@ -4273,13 +4273,57 @@ export const testSeries: TestSeries[] = [
   },
   {
     id: "nism-ia",
-    name: "NISM Series X-A: Investment Adviser",
+    name: "NISM Series X-A: Investment Adviser (Mock 1)",
     description: "Covers investment advisory, financial planning, securities analysis, and SEBI Investment Adviser regulations.",
     totalQuestions: questions.length,
     duration: 120,
     passingPercentage: 60,
     marksPerQuestion: 1,
     negativeMarking: 0.25,
-    questions: [...questions].sort(() => Math.random() - 0.5)
+    questions: questions
+  },
+  {
+    id: "nism-ia-mock2",
+    name: "NISM Series X-A: Investment Adviser (Mock 2)",
+    description: "Advanced practice set for financial planning, asset allocation, and client advisory framework.",
+    totalQuestions: mock2Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock2Questions
+  },
+  {
+    id: "nism-ia-mock3",
+    name: "NISM Series X-A: Investment Adviser (Mock 3)",
+    description: "Comprehensive mock test covering investment products, taxation, and regulatory requirements.",
+    totalQuestions: mock3Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock3Questions
+  },
+  {
+    id: "nism-ia-mock4",
+    name: "NISM Series X-A: Investment Adviser (Mock 4)",
+    description: "Practical scenarios in risk profiling, retirement planning, and code of conduct.",
+    totalQuestions: mock4Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock4Questions
+  },
+  {
+    id: "nism-ia-mock5",
+    name: "NISM Series X-A: Investment Adviser (Mock 5)",
+    description: "Full exam simulation covering portfolio construction, risk management, and ethical advisory.",
+    totalQuestions: mock5Questions.length,
+    duration: 120,
+    passingPercentage: 60,
+    marksPerQuestion: 1,
+    negativeMarking: 0.25,
+    questions: mock5Questions
   }
 ];

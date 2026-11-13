@@ -7,12 +7,14 @@ import CatPyqPalette from '../../components/CAT/CatPyqPalette';
 import type { PyqQuestionStatus } from '../../components/CAT/CatPyqPalette';
 import { 
   Maximize2, Minimize2, Calculator, AlertCircle, CheckCircle, Home, BarChart2,
-  Check, X, Info
+  Check, X, Info, Lock, Sparkles
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { getMockAttemptById, saveMockAttempt } from '../../services/progressService';
 import { percentileRegistry, interpolatePercentile } from '../../services/catPercentiles';
 import MathRenderer from '../../components/MathRenderer';
+import { fetchUserAccess, type UserAccessResponse } from '../../services/billingService';
+import PricingModal from '../../components/billing/PricingModal';
 
 function FormattedText({ text, className = '' }: { text?: string; className?: string }) {
   if (!text) return null;
@@ -115,6 +117,19 @@ export default function CatPyqExamPage() {
   // Load paper
   const [paper, setPaper] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [access, setAccess] = useState<UserAccessResponse | null>(null);
+  const [accessLoading, setAccessLoading] = useState(true);
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
+
+  useEffect(() => {
+    fetchUserAccess().then((data) => {
+      setAccess(data);
+      setAccessLoading(false);
+    });
+  }, []);
+
+  const isFreePaper = paperId === 'cat-2024-slot-1' || paperId === 'cat-2024-slot-2';
+  const isUnlocked = isFreePaper || Boolean(access?.catPaid);
 
   // Layout states
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -797,10 +812,49 @@ export default function CatPyqExamPage() {
     return { strong, average, needsWork };
   }, [paper, answers]);
 
-  if (loading) {
+  if (loading || accessLoading) {
     return (
       <div className="min-h-screen bg-gray-55 dark:bg-gray-950 flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!isUnlocked) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-xl">
+          <div className="w-14 h-14 bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 rounded-2xl flex items-center justify-center mx-auto mb-4 text-blue-600 dark:text-blue-400">
+            <Lock size={26} />
+          </div>
+          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mb-2">
+            CAT Paper Locked
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
+            "{paper?.title || paperId}" is a premium paper. Unlock all 14 official CAT PYQ papers with the CAT 30-Day Pass (₹199) or Annual Pass (₹799). One-time payment.
+          </p>
+          <div className="space-y-3">
+            <button
+              onClick={() => setIsPricingModalOpen(true)}
+              className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md transition-colors"
+            >
+              <Sparkles size={14} /> Unlock All CAT Papers
+            </button>
+            <button
+              onClick={() => navigate('/cat/pyqs')}
+              className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-semibold cursor-pointer transition-colors"
+            >
+              Back to PYQs
+            </button>
+          </div>
+        </div>
+        <PricingModal
+          isOpen={isPricingModalOpen}
+          onClose={() => setIsPricingModalOpen(false)}
+          category="cat"
+          userAccess={access}
+          onSuccess={() => fetchUserAccess().then(setAccess)}
+        />
       </div>
     );
   }

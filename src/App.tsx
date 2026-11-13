@@ -18,6 +18,7 @@ const SprintPage = lazy(() => import('./pages/CAT/SprintPage'));
 const ArchivePage = lazy(() => import('./pages/CAT/ArchivePage'));
 const CatPyqDashboardPage = lazy(() => import('./pages/CAT/CatPyqDashboardPage'));
 const CatPyqExamPage = lazy(() => import('./pages/CAT/CatPyqExamPage'));
+const AccountPage = lazy(() => import('./pages/AccountPage'));
 
 // Practice Questions Module
 const PracticeLandingPage = lazy(() => import('./pages/CAT/PracticeLandingPage'));
@@ -187,6 +188,15 @@ function AppRoutes() {
           element={
             <ProtectedRoute>
               <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/account"
+          element={
+            <ProtectedRoute>
+              <AccountPage />
             </ProtectedRoute>
           }
         />

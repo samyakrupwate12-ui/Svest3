@@ -1,14 +1,23 @@
+import { useState, useEffect } from 'react';
 import PracticeSyncNotice from '../../components/CAT/PracticeSyncNotice';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import CatNavHeader from '../../components/CAT/CatNavHeader';
 import { getTopicsBySection, buildPracticeBank } from '../../data/cat/practiceBank';
 import { useCatPractice } from '../../hooks/useCatPractice';
-import { BookOpen, PieChart, Calculator, ChevronRight } from 'lucide-react';
+import { BookOpen, PieChart, Calculator, ChevronRight, Sparkles, ShieldCheck } from 'lucide-react';
+import { fetchUserAccess, type UserAccessResponse } from '../../services/billingService';
+import PricingModal from '../../components/billing/PricingModal';
 
 export default function PracticeLandingPage() {
   const navigate = useNavigate();
   const { history, loading: progressLoading, syncError, retrySync } = useCatPractice();
+  const [access, setAccess] = useState<UserAccessResponse | null>(null);
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
+
+  useEffect(() => {
+    fetchUserAccess().then(setAccess);
+  }, []);
 
   const allBank = buildPracticeBank();
   const varcTopics = getTopicsBySection('VARC');
@@ -108,6 +117,56 @@ export default function PracticeLandingPage() {
           </div>
         </div>
 
+        {/* Paid / Free Access Status Banner */}
+        {access?.cat.paidActive ? (
+          <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 sm:p-5 mb-8 flex items-center justify-between flex-wrap gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold">
+                <ShieldCheck size={20} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">CAT Pro Active</h3>
+                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">Unlimited Access</span>
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  You have full unlimited access to all VARC, DILR, and QA questions, Daily Sprint, and CAT PYQs.
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => navigate('/account')}
+              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+            >
+              View Subscription →
+            </button>
+          </div>
+        ) : (
+          <div className="bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-transparent border border-blue-200 dark:border-blue-900/40 rounded-2xl p-4 sm:p-5 mb-8 flex items-center justify-between flex-wrap gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-xs">
+                <Sparkles size={20} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Free Practice Mode</h3>
+                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">10 Free Questions / Section</span>
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                  Upgrade to CAT Pro to practice all {allBank.length} questions across all topics with instant step-by-step solutions.
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => setIsPricingModalOpen(true)}
+              className="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+            >
+              <Sparkles size={14} />
+              <span>Unlock Unlimited Practice (₹199)</span>
+            </button>
+          </div>
+        )}
+
         {/* Choose Section Title */}
         <div className="mb-6">
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
@@ -198,6 +257,16 @@ export default function PracticeLandingPage() {
         </div>
 
       </div>
+
+      <PricingModal
+        isOpen={isPricingModalOpen}
+        onClose={() => setIsPricingModalOpen(false)}
+        defaultTab="cat"
+        onPaymentSuccess={() => {
+          setIsPricingModalOpen(false);
+          fetchUserAccess().then(setAccess);
+        }}
+      />
     </div>
   );
 }
