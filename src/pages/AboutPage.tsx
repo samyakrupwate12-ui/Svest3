@@ -39,7 +39,10 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
               <h3 className="text-xl font-bold">Samyak Rupwate</h3>
-              <p className="text-blue-600 dark:text-blue-400 mb-3">Founder & Product Lead</p>
+              <p className="text-blue-600 dark:text-blue-400 mb-2">Founder & Product Lead</p>
+              <a href="mailto:samyak@svest.in" className="text-xs text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium inline-block mb-3">
+                samyak@svest.in
+              </a>
               <p className="text-gray-600 dark:text-gray-300">
                 Samyak founded SVEST with a vision to transform certification exam preparation through technology-driven learning solutions.
               </p>
@@ -47,7 +50,10 @@ export default function AboutPage() {
 
             <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
               <h3 className="text-xl font-bold">Vedika Rupwate</h3>
-              <p className="text-blue-600 dark:text-blue-400 mb-3">Co-Founder, Marketing & Operations</p>
+              <p className="text-blue-600 dark:text-blue-400 mb-2">Co-Founder, Marketing & Operations</p>
+              <a href="mailto:vedika@svest.in" className="text-xs text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium inline-block mb-3">
+                vedika@svest.in
+              </a>
               <p className="text-gray-600 dark:text-gray-300">
                 Vedika manages marketing strategy, user engagement, partnerships, and operational activities to grow SVEST.
               </p>
@@ -55,7 +61,10 @@ export default function AboutPage() {
 
             <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border border-gray-200 dark:border-gray-800">
               <h3 className="text-xl font-bold">Pooja Sharma</h3>
-              <p className="text-blue-600 dark:text-blue-400 mb-3">Co-Founder, Content & Research</p>
+              <p className="text-blue-600 dark:text-blue-400 mb-2">Co-Founder, Content & Research</p>
+              <a href="mailto:pooja@svest.in" className="text-xs text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium inline-block mb-3">
+                pooja@svest.in
+              </a>
               <p className="text-gray-600 dark:text-gray-300">
                 Pooja focuses on content development, research, mock test quality, and exam-relevant study material.
               </p>

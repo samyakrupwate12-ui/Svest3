@@ -486,7 +486,7 @@ export default function HomePage() {
 
           <div className="grid sm:grid-cols-2 gap-4">
             <a
-              href="mailto:samyakrupwate12@gmail.com"
+              href="mailto:help@svest.in"
               className="flex items-center gap-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 hover:border-blue-300 dark:hover:border-blue-700/50 transition-all group shadow-sm"
             >
               <div className="w-12 h-12 bg-blue-50 dark:bg-blue-950 border border-blue-100 dark:border-blue-900 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
@@ -494,7 +494,7 @@ export default function HomePage() {
               </div>
               <div className="text-left min-w-0">
                 <div className="text-gray-900 dark:text-white font-bold text-sm">Email</div>
-                <div className="text-gray-500 dark:text-gray-400 text-xs truncate">samyakrupwate12@gmail.com</div>
+                <div className="text-gray-500 dark:text-gray-400 text-xs truncate">help@svest.in</div>
               </div>
             </a>
 
@@ -540,7 +540,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-4">
-            <a href="mailto:samyakrupwate12@gmail.com" title="Email" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
+            <a href="mailto:help@svest.in" title="Email" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">
               <Mail size={18} />
             </a>
             <a href="https://www.linkedin.com/company/svest/" target="_blank" rel="noopener noreferrer" title="LinkedIn" className="text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors">

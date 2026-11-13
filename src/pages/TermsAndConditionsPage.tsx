@@ -68,7 +68,7 @@ export default function TermsAndConditionsPage() {
 
   const handleContactClick = () => {
     // Uses SVEST existing contact mechanism
-    window.location.href = 'mailto:samyakrupwate12@gmail.com?subject=SVEST%20Terms%20Inquiry';
+    window.location.href = 'mailto:help@svest.in?subject=SVEST%20Terms%20Inquiry';
   };
 
   return (
@@ -609,7 +609,7 @@ export default function TermsAndConditionsPage() {
                 <div className="space-y-1">
                   <div className="text-base font-bold text-gray-900 dark:text-white">Have questions about these terms?</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">
-                    Reach our administrative desk at <span className="font-mono text-blue-600 dark:text-blue-400">samyakrupwate12@gmail.com</span>
+                    Reach our administrative desk at <span className="font-mono text-blue-600 dark:text-blue-400">help@svest.in</span>
                   </div>
                 </div>
                 <button

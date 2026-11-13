@@ -9,7 +9,7 @@ export default function LegalFooter() {
     if (contactElem) {
       contactElem.scrollIntoView({ behavior: 'smooth' });
     } else {
-      window.location.href = 'mailto:samyakrupwate12@gmail.com';
+      window.location.href = 'mailto:help@svest.in';
     }
   };
 
@@ -30,7 +30,7 @@ export default function LegalFooter() {
           {/* Contact / Social Links */}
           <div className="flex items-center gap-4">
             <a
-              href="mailto:samyakrupwate12@gmail.com"
+              href="mailto:help@svest.in"
               title="Email SVEST"
               className="text-gray-400 dark:text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
             >

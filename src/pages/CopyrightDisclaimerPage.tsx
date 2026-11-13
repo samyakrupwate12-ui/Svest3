@@ -34,8 +34,8 @@ export default function CopyrightDisclaimerPage() {
             <h3 className="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-1">Copyright Inquiries</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
               For licensing, rights inquiries, or intellectual property verification, contact our legal desk at{' '}
-              <a href="mailto:samyakrupwate12@gmail.com" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
-                samyakrupwate12@gmail.com
+              <a href="mailto:help@svest.in" className="text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                help@svest.in
               </a>.
             </p>
             <Link
@@ -49,7 +49,7 @@ export default function CopyrightDisclaimerPage() {
 
         <div>
           <a
-            href="mailto:samyakrupwate12@gmail.com?subject=SVEST%20Copyright%20Query"
+            href="mailto:help@svest.in?subject=SVEST%20Copyright%20Query"
             className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors shadow-xs"
           >
             <Mail size={16} /> Contact Legal Desk
