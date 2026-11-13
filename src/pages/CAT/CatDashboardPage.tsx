@@ -1,16 +1,25 @@
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/Navbar';
 import DayGrid from '../../components/CAT/DayGrid';
 import CatNavHeader from '../../components/CAT/CatNavHeader';
 import { useCatProgress } from '../../hooks/useCatProgress';
-import { Flame, Target, BookOpen, Archive } from 'lucide-react';
+import { Flame, Target, BookOpen, Archive, Sparkles, Zap, ShieldCheck } from 'lucide-react';
 import type { DayMeta } from '../../types/cat';
 import { useAuth } from '../../contexts/AuthContext';
+import { fetchUserAccess, type UserAccessResponse } from '../../services/billingService';
+import PricingModal from '../../components/billing/PricingModal';
 
 export default function CatDashboardPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { schedule, streak, totalSolved, overallAccuracy } = useCatProgress();
+  const [access, setAccess] = useState<UserAccessResponse | null>(null);
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
+
+  useEffect(() => {
+    fetchUserAccess().then(setAccess);
+  }, [user]);
 
   const completed = schedule.days.filter((d) => d.status === 'completed').length;
   const progressPct = Math.round((completed / schedule.totalDays) * 100);
@@ -131,6 +140,36 @@ export default function CatDashboardPage() {
       <CatNavHeader />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        {/* CAT Pro Plan Banner (Similar to NISM Dashboard) */}
+        <div className="mb-8 border-2 border-blue-500/60 dark:border-blue-600/70 bg-gradient-to-r from-blue-50/80 via-white to-indigo-50/60 dark:from-blue-950/40 dark:via-gray-900 dark:to-indigo-950/30 rounded-2xl p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-600 text-white mb-2.5">
+              <Zap size={13} /> Complete CAT Access
+            </div>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              {access?.catPaid ? 'You Have Active CAT Pro Access' : 'Upgrade to CAT Pro — All Sprints, PYQs & Practice'}
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 max-w-2xl leading-relaxed">
+              {access?.catPaid
+                ? 'Your access includes unlimited Daily Sprints, 3,000+ topic-wise practice questions with detailed solutions, and all 14 official CAT PYQ papers.'
+                : 'Unlock unlimited Daily Sprints, 3,000+ topic-wise questions with instant explanations, and all 14 official CAT Previous Year Question Papers (2020–2024).'}
+            </p>
+          </div>
+          <div className="flex sm:flex-col items-center sm:items-end justify-between shrink-0">
+            <div className="text-right">
+              <span className="text-3xl font-extrabold text-slate-900 dark:text-white">₹199</span>
+              <span className="text-xs text-slate-500 block">/ 30 days</span>
+            </div>
+            <button
+              onClick={() => setIsPricingModalOpen(true)}
+              className="mt-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer shadow-md transition-colors flex items-center gap-1.5"
+            >
+              <Sparkles size={14} />
+              {access?.catPaid ? 'Extend CAT Plan' : 'View CAT Plans'}
+            </button>
+          </div>
+        </div>
+
         {/* Hero */}
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-7 mb-8 relative overflow-hidden shadow-sm dark:shadow-none">
           <div className="flex items-start justify-between flex-wrap gap-4 relative">
@@ -189,6 +228,14 @@ export default function CatDashboardPage() {
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{schedule.month}</h2>
         <DayGrid days={schedule.days} onDayClick={handleDayClick} />
       </div>
+
+      <PricingModal
+        isOpen={isPricingModalOpen}
+        onClose={() => setIsPricingModalOpen(false)}
+        category="cat"
+        userAccess={access}
+        onSuccess={() => fetchUserAccess().then(setAccess)}
+      />
     </div>
   );
 }
