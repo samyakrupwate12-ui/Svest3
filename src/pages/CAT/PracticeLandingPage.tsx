@@ -8,16 +8,18 @@ import { useCatPractice } from '../../hooks/useCatPractice';
 import { BookOpen, PieChart, Calculator, ChevronRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { fetchUserAccess, type UserAccessResponse } from '../../services/billingService';
 import PricingModal from '../../components/billing/PricingModal';
+import { useAuth } from '../../contexts/AuthContext';
 
 export default function PracticeLandingPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { history, loading: progressLoading, syncError, retrySync } = useCatPractice();
   const [access, setAccess] = useState<UserAccessResponse | null>(null);
   const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
 
   useEffect(() => {
     fetchUserAccess().then(setAccess);
-  }, []);
+  }, [user]);
 
   const allBank = buildPracticeBank();
   const varcTopics = getTopicsBySection('VARC');

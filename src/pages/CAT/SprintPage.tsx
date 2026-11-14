@@ -11,6 +11,7 @@ import type { CatQuestion, QuestionStatus, SprintAttempt, RcSet } from '../../ty
 import { Flag, ChevronLeft, ChevronRight, Send, Lock, Sparkles, Clock, Play } from 'lucide-react';
 import { fetchUserAccess, startDailySprintTrial, type UserAccessResponse } from '../../services/billingService';
 import PricingModal from '../../components/billing/PricingModal';
+import { useAuth } from '../../contexts/AuthContext';
 
 // Display label for the outer section indicator — RC and VA are both part
 // of the VARC exam area, so they're shown as "VARC" here even though each
@@ -20,6 +21,7 @@ function displaySection(section: CatQuestion['section']) {
 }
 
 export default function SprintPage() {
+  const { user } = useAuth();
   const { day } = useParams<{ day: string }>();
   const dayNum = Number(day);
   const [searchParams] = useSearchParams();
@@ -36,7 +38,7 @@ export default function SprintPage() {
       setAccess(data);
       setAccessLoading(false);
     });
-  }, []);
+  }, [user]);
 
   const daySprint = useMemo(() => getDaySprint(dayNum), [dayNum]);
 

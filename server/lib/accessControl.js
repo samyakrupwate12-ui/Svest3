@@ -59,25 +59,104 @@ export async function getAuthenticatedUser(req) {
  * Shared backend access-checking function:
  * Retrieves user's active entitlements, trial state, practice usage, and free access.
  */
-export async function getUserAccessState(userId) {
+export async function getUserAccessState(userId, userToken = null) {
   if (!userId) {
     return {
       authenticated: false,
       catPaid: false,
       catExpiry: null,
-      sprintTrial: { started: false, active: false, remainingSeconds: 0, expired: false },
+      sprintTrial: { started: false, active: false, remainingSeconds: 0, expired: false, startedAt: null },
       practiceUsage: { VARC: 0, DILR: 0, QA: 0, allowance: FREE_ACCESS_CONFIG.catPracticeFreeAllowancePerSection },
-      nismGrants: {},
-      nismBundleActive: false
+      nismGrants: {
+        'nism-series-xv': { active: false, expiresAt: null },
+        'nism-series-va': { active: false, expiresAt: null },
+        'nism-series-xa': { active: false, expiresAt: null }
+      },
+      nismBundleActive: false,
+      nismBundleExpiry: null,
+      freeMockIds: {
+        catPyqs: FREE_ACCESS_CONFIG.catFreePyqIds,
+        nism: FREE_ACCESS_CONFIG.nismFreeMockIds
+      }
     };
   }
 
   const now = new Date();
+  const nowMs = now.getTime();
 
-  // Active grants
-  const grants = memoryDb.getActiveGrants(userId);
-  const catGrant = grants.find((g) => g.scope === 'cat');
-  const bundleGrant = grants.find((g) => g.scope === 'nism-all-bundle');
+  // 1. Fetch from Supabase public.access_grants if client available (skip for test/demo users)
+  let dbGrants = [];
+  const isTestUser = typeof userId === 'string' && (userId.startsWith('test_') || userId.startsWith('demo_'));
+  const supabase = !isTestUser ? getSupabaseServer(userToken) : null;
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from('access_grants')
+        .select('*')
+        .eq('user_id', userId)
+        .eq('is_revoked', false)
+        .abortSignal(AbortSignal.timeout(3000));
+
+      if (data && !error) {
+        dbGrants = data;
+      }
+    } catch {
+      // offline / testing fallback
+    }
+  }
+
+  // 2. Fetch from memoryDb (for tests or local development)
+  const memoryGrants = memoryDb.getActiveGrants(userId);
+
+  // Combine unique grants
+  const grantMap = new Map();
+  for (const g of memoryGrants) {
+    grantMap.set(g.id || `${g.user_id}:${g.scope}`, g);
+  }
+  for (const g of dbGrants) {
+    grantMap.set(g.id || `${g.user_id}:${g.scope}`, g);
+  }
+  const allGrants = Array.from(grantMap.values());
+
+  // Filter active, non-revoked grants according to the specification:
+  // - scope matches
+  // - starts_at <= now() (or null)
+  // - expires_at > now() (or null)
+  // - is_revoked = false
+  const activeGrants = allGrants.filter((g) => {
+    if (g.is_revoked) return false;
+    if (g.starts_at && new Date(g.starts_at).getTime() > nowMs) return false;
+    if (g.expires_at && new Date(g.expires_at).getTime() <= nowMs) return false;
+    return true;
+  });
+
+  const catGrants = activeGrants.filter((g) => g.scope === 'cat');
+  const catPaid = catGrants.length > 0;
+  let catExpiry = null;
+  if (catPaid) {
+    if (catGrants.some((g) => !g.expires_at)) {
+      catExpiry = null; // non-expiring grant
+    } else {
+      catExpiry = catGrants.reduce((latest, g) => {
+        if (!latest) return g.expires_at;
+        return new Date(g.expires_at).getTime() > new Date(latest).getTime() ? g.expires_at : latest;
+      }, null);
+    }
+  }
+
+  const bundleGrants = activeGrants.filter((g) => g.scope === 'nism-all-bundle');
+  const nismBundleActive = bundleGrants.length > 0;
+  let nismBundleExpiry = null;
+  if (nismBundleActive) {
+    if (bundleGrants.some((g) => !g.expires_at)) {
+      nismBundleExpiry = null;
+    } else {
+      nismBundleExpiry = bundleGrants.reduce((latest, g) => {
+        if (!latest) return g.expires_at;
+        return new Date(g.expires_at).getTime() > new Date(latest).getTime() ? g.expires_at : latest;
+      }, null);
+    }
+  }
 
   const nismGrants = {
     'nism-series-xv': { active: false, expiresAt: null },
@@ -86,18 +165,23 @@ export async function getUserAccessState(userId) {
   };
 
   for (const cert of Object.keys(nismGrants)) {
-    if (bundleGrant) {
-      nismGrants[cert] = { active: true, expiresAt: bundleGrant.expires_at, viaBundle: true };
+    if (nismBundleActive) {
+      nismGrants[cert] = { active: true, expiresAt: nismBundleExpiry, viaBundle: true };
     } else {
-      const directGrant = grants.find((g) => g.scope === cert);
-      if (directGrant) {
-        nismGrants[cert] = { active: true, expiresAt: directGrant.expires_at, viaBundle: false };
+      const directGrants = activeGrants.filter((g) => g.scope === cert);
+      if (directGrants.length > 0) {
+        const directExp = directGrants.some((g) => !g.expires_at)
+          ? null
+          : directGrants.reduce((latest, g) => {
+              if (!latest) return g.expires_at;
+              return new Date(g.expires_at).getTime() > new Date(latest).getTime() ? g.expires_at : latest;
+            }, null);
+        nismGrants[cert] = { active: true, expiresAt: directExp, viaBundle: false };
       }
     }
   }
 
-  // Daily Sprint Trial
-  const trial = memoryDb.getSprintTrial(userId);
+  // Daily Sprint Trial (Supabase first, memoryDb fallback)
   let sprintTrialState = {
     started: false,
     active: false,
@@ -106,9 +190,30 @@ export async function getUserAccessState(userId) {
     startedAt: null
   };
 
-  if (trial) {
-    const startedTime = new Date(trial.trial_started_at).getTime();
-    const elapsedMs = now.getTime() - startedTime;
+  let trialStartedAt = null;
+  if (supabase) {
+    try {
+      const { data: trialRow } = await supabase
+        .from('cat_trial_status')
+        .select('trial_started_at')
+        .eq('user_id', userId)
+        .abortSignal(AbortSignal.timeout(3000))
+        .maybeSingle();
+      if (trialRow?.trial_started_at) {
+        trialStartedAt = trialRow.trial_started_at;
+      }
+    } catch {
+      // ignore
+    }
+  }
+  if (!trialStartedAt) {
+    const memTrial = memoryDb.getSprintTrial(userId);
+    if (memTrial) trialStartedAt = memTrial.trial_started_at;
+  }
+
+  if (trialStartedAt) {
+    const startedTime = new Date(trialStartedAt).getTime();
+    const elapsedMs = nowMs - startedTime;
     const remainingMs = FREE_ACCESS_CONFIG.catSprintTrialDurationMs - elapsedMs;
 
     if (remainingMs > 0) {
@@ -117,7 +222,7 @@ export async function getUserAccessState(userId) {
         active: true,
         remainingSeconds: Math.floor(remainingMs / 1000),
         expired: false,
-        startedAt: trial.trial_started_at
+        startedAt: trialStartedAt
       };
     } else {
       sprintTrialState = {
@@ -125,21 +230,38 @@ export async function getUserAccessState(userId) {
         active: false,
         remainingSeconds: 0,
         expired: true,
-        startedAt: trial.trial_started_at
+        startedAt: trialStartedAt
       };
     }
   }
 
   // Practice question usage
-  const varcUsed = memoryDb.getPracticeUsage(userId, 'VARC').length;
-  const dilrUsed = memoryDb.getPracticeUsage(userId, 'DILR').length;
-  const qaUsed = memoryDb.getPracticeUsage(userId, 'QA').length;
+  let varcUsed = memoryDb.getPracticeUsage(userId, 'VARC').length;
+  let dilrUsed = memoryDb.getPracticeUsage(userId, 'DILR').length;
+  let qaUsed = memoryDb.getPracticeUsage(userId, 'QA').length;
+
+  if (supabase) {
+    try {
+      const { data: usageRows } = await supabase
+        .from('cat_practice_usage')
+        .select('section, question_id')
+        .eq('user_id', userId)
+        .abortSignal(AbortSignal.timeout(3000));
+      if (usageRows && usageRows.length > 0) {
+        varcUsed = Math.max(varcUsed, usageRows.filter((r) => r.section === 'VARC').length);
+        dilrUsed = Math.max(dilrUsed, usageRows.filter((r) => r.section === 'DILR').length);
+        qaUsed = Math.max(qaUsed, usageRows.filter((r) => r.section === 'QA').length);
+      }
+    } catch {
+      // ignore
+    }
+  }
 
   return {
     authenticated: true,
     userId,
-    catPaid: Boolean(catGrant),
-    catExpiry: catGrant ? catGrant.expires_at : null,
+    catPaid,
+    catExpiry,
     sprintTrial: sprintTrialState,
     practiceUsage: {
       VARC: varcUsed,
@@ -148,8 +270,8 @@ export async function getUserAccessState(userId) {
       allowance: FREE_ACCESS_CONFIG.catPracticeFreeAllowancePerSection
     },
     nismGrants,
-    nismBundleActive: Boolean(bundleGrant),
-    nismBundleExpiry: bundleGrant ? bundleGrant.expires_at : null,
+    nismBundleActive,
+    nismBundleExpiry,
     freeMockIds: {
       catPyqs: FREE_ACCESS_CONFIG.catFreePyqIds,
       nism: FREE_ACCESS_CONFIG.nismFreeMockIds
@@ -162,12 +284,12 @@ export async function getUserAccessState(userId) {
  * Requires signed-in account.
  * Allowed if: CAT paid plan active OR 120-hour trial active.
  */
-export async function authorizeSprintAccess(userId, explicitStartTrial = false) {
+export async function authorizeSprintAccess(userId, explicitStartTrial = false, userToken = null) {
   if (!userId) {
     return { authorized: false, reason: 'AUTH_REQUIRED' };
   }
 
-  const access = await getUserAccessState(userId);
+  const access = await getUserAccessState(userId, userToken);
   if (access.catPaid) {
     return { authorized: true, via: 'paid', expiresAt: access.catExpiry };
   }
@@ -176,7 +298,7 @@ export async function authorizeSprintAccess(userId, explicitStartTrial = false) 
   if (!access.sprintTrial.started) {
     if (explicitStartTrial) {
       memoryDb.startSprintTrial(userId);
-      const updated = await getUserAccessState(userId);
+      const updated = await getUserAccessState(userId, userToken);
       return { authorized: true, via: 'trial', remainingSeconds: updated.sprintTrial.remainingSeconds };
     }
     return {
@@ -203,12 +325,12 @@ export async function authorizeSprintAccess(userId, explicitStartTrial = false) 
  * Unlimited for CAT paid plan.
  * Limited to 10 distinct questions per section for free accounts.
  */
-export async function authorizePracticeQuestion(userId, section, questionId) {
+export async function authorizePracticeQuestion(userId, section, questionId, userToken = null) {
   if (!userId) {
     return { authorized: false, reason: 'AUTH_REQUIRED' };
   }
 
-  const access = await getUserAccessState(userId);
+  const access = await getUserAccessState(userId, userToken);
   if (access.catPaid) {
     return { authorized: true, isPaid: true };
   }
@@ -247,7 +369,7 @@ export async function authorizePracticeQuestion(userId, section, questionId) {
  * Free mocks: cat-2024-slot-1 and cat-2024-slot-2.
  * Other 12 slots require CAT paid plan.
  */
-export async function authorizeCatPyqAccess(userId, paperId) {
+export async function authorizeCatPyqAccess(userId, paperId, userToken = null) {
   if (!userId) {
     return { authorized: false, reason: 'AUTH_REQUIRED' };
   }
@@ -256,7 +378,7 @@ export async function authorizeCatPyqAccess(userId, paperId) {
     return { authorized: true, isFreeMock: true };
   }
 
-  const access = await getUserAccessState(userId);
+  const access = await getUserAccessState(userId, userToken);
   if (access.catPaid) {
     return { authorized: true, isFreeMock: false, expiresAt: access.catExpiry };
   }
@@ -277,7 +399,7 @@ export async function authorizeCatPyqAccess(userId, paperId) {
  * 2. User has active grant for that specific certification; OR
  * 3. User has active all-NISM bundle grant.
  */
-export async function authorizeNismMockAccess(userId, mockId) {
+export async function authorizeNismMockAccess(userId, mockId, userToken = null) {
   if (!userId) {
     return { authorized: false, reason: 'AUTH_REQUIRED' };
   }
@@ -293,7 +415,7 @@ export async function authorizeNismMockAccess(userId, mockId) {
     return { authorized: true, isFreeMock: true, certificationId: certId };
   }
 
-  const access = await getUserAccessState(userId);
+  const access = await getUserAccessState(userId, userToken);
   const certAccess = access.nismGrants[certId];
 
   if (certAccess?.active) {

@@ -22,9 +22,11 @@ import {
 } from 'lucide-react';
 import { checkPracticeQuestionAllowance, fetchUserAccess, type UserAccessResponse } from '../../services/billingService';
 import PricingModal from '../../components/billing/PricingModal';
+import { useAuth } from '../../contexts/AuthContext';
 
 export default function PracticeSessionPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { toggleBookmark, isBookmarked, savePracticeSessionResult, loading: progressLoading, syncError, retrySync } = useCatPractice();
 
   const [submitting, setSubmitting] = useState(false);
@@ -43,7 +45,7 @@ export default function PracticeSessionPage() {
 
   useEffect(() => {
     fetchUserAccess().then(setAccess);
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     try {

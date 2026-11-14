@@ -5,6 +5,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
+  const authHeader = req.headers.authorization || req.headers.Authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.substring(7).trim() : null;
+
   const user = await getAuthenticatedUser(req);
   if (!user) {
     return res.status(401).json({ ok: false, error: 'Authentication required. Please sign in to practice.' });
@@ -20,7 +23,7 @@ export default async function handler(req, res) {
   }
 
   // Transactionally record and verify allowance
-  const authResult = await authorizePracticeQuestion(user.id, section, questionId);
+  const authResult = await authorizePracticeQuestion(user.id, section, questionId, token);
 
   if (!authResult.authorized) {
     return res.status(403).json({

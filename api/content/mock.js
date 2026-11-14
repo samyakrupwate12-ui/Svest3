@@ -12,6 +12,9 @@ export default async function handler(req, res) {
   }
 
   // 1. Authenticate user
+  const authHeader = req.headers.authorization || req.headers.Authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.substring(7).trim() : null;
+
   const user = await getAuthenticatedUser(req);
   if (!user) {
     return res.status(401).json({
@@ -23,9 +26,9 @@ export default async function handler(req, res) {
   // 2. Authorize mock test access
   let authResult;
   if (testId.startsWith('cat-')) {
-    authResult = await authorizeCatPyqAccess(user.id, testId);
+    authResult = await authorizeCatPyqAccess(user.id, testId, token);
   } else {
-    authResult = await authorizeNismMockAccess(user.id, testId);
+    authResult = await authorizeNismMockAccess(user.id, testId, token);
   }
 
   if (!authResult.authorized) {

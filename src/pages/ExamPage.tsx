@@ -117,7 +117,7 @@ export default function ExamPage() {
       setAccess(data);
       setAccessLoading(false);
     });
-  }, []);
+  }, [user]);
 
   const certScope = (() => {
     if (testId?.startsWith('mf-') || testId === 'nism-mfd') return 'nism-series-va';

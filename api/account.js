@@ -1,5 +1,5 @@
 import { getAuthenticatedUser, getUserAccessState } from '../server/lib/accessControl.js';
-import { memoryDb } from '../server/lib/db.js';
+import { memoryDb, getSupabaseServer } from '../server/lib/db.js';
 import { PLANS } from '../server/lib/config.js';
 
 export default async function handler(req, res) {
@@ -7,13 +7,41 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
+  const authHeader = req.headers.authorization || req.headers.Authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.substring(7).trim() : null;
+
   const user = await getAuthenticatedUser(req);
   if (!user) {
     return res.status(401).json({ ok: false, error: 'Authentication required' });
   }
 
-  const access = await getUserAccessState(user.id);
-  const grants = memoryDb.getAllUserGrants(user.id);
+  const access = await getUserAccessState(user.id, token);
+
+  // Get grants from Supabase as well as memoryDb
+  let dbGrants = [];
+  const supabase = getSupabaseServer(token);
+  if (supabase) {
+    try {
+      const { data } = await supabase
+        .from('access_grants')
+        .select('*')
+        .eq('user_id', user.id);
+      if (data) dbGrants = data;
+    } catch {
+      // ignore
+    }
+  }
+
+  const memGrants = memoryDb.getAllUserGrants(user.id);
+  const grantMap = new Map();
+  for (const g of memGrants) {
+    grantMap.set(g.id || `${g.user_id}:${g.scope}`, g);
+  }
+  for (const g of dbGrants) {
+    grantMap.set(g.id || `${g.user_id}:${g.scope}`, g);
+  }
+  const grants = Array.from(grantMap.values());
+  const now = new Date();
   const orders = memoryDb.getUserOrders(user.id);
   const payments = memoryDb.getUserPayments(user.id);
 
@@ -48,7 +76,10 @@ export default async function handler(req, res) {
       startsAt: g.starts_at,
       expiresAt: g.expires_at,
       isRevoked: g.is_revoked,
-      isActive: !g.is_revoked && new Date(g.expires_at) > new Date()
+      isActive:
+        !g.is_revoked &&
+        (!g.starts_at || new Date(g.starts_at) <= now) &&
+        (!g.expires_at || new Date(g.expires_at) > now)
     })),
     billingHistory
   });

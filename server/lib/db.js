@@ -3,15 +3,26 @@ import { getServerEnv, PLANS } from './config.js';
 
 let _supabaseServer = null;
 
-export function getSupabaseServer() {
-  if (_supabaseServer) return _supabaseServer;
+export function getSupabaseServer(userToken = null) {
   const { supabaseUrl, supabaseServiceKey } = getServerEnv();
+  if (!supabaseUrl || !supabaseServiceKey) return null;
 
-  if (supabaseUrl && supabaseServiceKey) {
-    _supabaseServer = createClient(supabaseUrl, supabaseServiceKey, {
-      auth: { persistSession: false, autoRefreshToken: false }
+  if (userToken) {
+    return createClient(supabaseUrl, supabaseServiceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: {
+        headers: {
+          Authorization: `Bearer ${userToken}`
+        }
+      }
     });
   }
+
+  if (_supabaseServer) return _supabaseServer;
+
+  _supabaseServer = createClient(supabaseUrl, supabaseServiceKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
   return _supabaseServer;
 }
 
@@ -65,7 +76,11 @@ class MemoryDb {
   getActiveGrants(userId) {
     const now = new Date().toISOString();
     return Array.from(this.accessGrants.values()).filter(
-      (g) => g.user_id === userId && !g.is_revoked && g.expires_at > now
+      (g) =>
+        g.user_id === userId &&
+        !g.is_revoked &&
+        (!g.starts_at || g.starts_at <= now) &&
+        (!g.expires_at || g.expires_at > now)
     );
   }
 

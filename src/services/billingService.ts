@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabaseClient';
+import { supabase } from '../lib/supabaseClient.ts';
 
 export interface PlanItem {
   id: string;
@@ -49,6 +49,124 @@ export interface UserAccessResponse {
   };
 }
 
+export interface AccessGrantRecord {
+  id?: string;
+  user_id?: string;
+  scope: string;
+  payment_id?: string | null;
+  starts_at?: string | null;
+  expires_at?: string | null;
+  is_revoked: boolean;
+  revoked_reason?: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export function isGrantActive(grant: AccessGrantRecord, now = new Date()): boolean {
+  if (grant.is_revoked) return false;
+  const nowMs = now.getTime();
+  if (grant.starts_at && new Date(grant.starts_at).getTime() > nowMs) {
+    return false;
+  }
+  if (grant.expires_at && new Date(grant.expires_at).getTime() <= nowMs) {
+    return false;
+  }
+  return true;
+}
+
+export function calculateEntitlementsFromGrants(
+  grants: AccessGrantRecord[],
+  now = new Date()
+): {
+  catPaid: boolean;
+  catExpiry: string | null;
+  nismBundleActive: boolean;
+  nismBundleExpiry: string | null;
+  nismGrants: Record<string, { active: boolean; expiresAt: string | null; viaBundle?: boolean }>;
+} {
+  const activeGrants = (grants || []).filter((g) => isGrantActive(g, now));
+
+  // 1. CAT Entitlement (scope = 'cat')
+  const catGrants = activeGrants.filter((g) => g.scope === 'cat');
+  const catPaid = catGrants.length > 0;
+  let catExpiry: string | null = null;
+  if (catPaid) {
+    if (catGrants.some((g) => !g.expires_at)) {
+      catExpiry = null; // non-expiring grant
+    } else {
+      catExpiry = catGrants.reduce<string | null>((maxExp, g) => {
+        if (!maxExp) return g.expires_at || null;
+        if (!g.expires_at) return maxExp;
+        return new Date(g.expires_at).getTime() > new Date(maxExp).getTime() ? g.expires_at : maxExp;
+      }, null);
+    }
+  }
+
+  // 2. NISM Bundle Entitlement (scope = 'nism-all-bundle')
+  const bundleGrants = activeGrants.filter((g) => g.scope === 'nism-all-bundle');
+  const nismBundleActive = bundleGrants.length > 0;
+  let nismBundleExpiry: string | null = null;
+  if (nismBundleActive) {
+    if (bundleGrants.some((g) => !g.expires_at)) {
+      nismBundleExpiry = null; // non-expiring bundle
+    } else {
+      nismBundleExpiry = bundleGrants.reduce<string | null>((maxExp, g) => {
+        if (!maxExp) return g.expires_at || null;
+        if (!g.expires_at) return maxExp;
+        return new Date(g.expires_at).getTime() > new Date(maxExp).getTime() ? g.expires_at : maxExp;
+      }, null);
+    }
+  }
+
+  // 3. NISM Individual Certification Entitlements
+  const nismGrants: Record<
+    string,
+    { active: boolean; expiresAt: string | null; viaBundle?: boolean }
+  > = {
+    'nism-series-xv': { active: false, expiresAt: null },
+    'nism-series-va': { active: false, expiresAt: null },
+    'nism-series-xa': { active: false, expiresAt: null }
+  };
+
+  for (const cert of Object.keys(nismGrants)) {
+    const directGrants = activeGrants.filter((g) => g.scope === cert);
+    let directExpiry: string | null = null;
+    if (directGrants.length > 0) {
+      if (directGrants.some((g) => !g.expires_at)) {
+        directExpiry = null;
+      } else {
+        directExpiry = directGrants.reduce<string | null>((maxExp, g) => {
+          if (!maxExp) return g.expires_at || null;
+          if (!g.expires_at) return maxExp;
+          return new Date(g.expires_at).getTime() > new Date(maxExp).getTime() ? g.expires_at : maxExp;
+        }, null);
+      }
+    }
+
+    if (nismBundleActive) {
+      nismGrants[cert] = {
+        active: true,
+        expiresAt: nismBundleExpiry,
+        viaBundle: true
+      };
+    } else if (directGrants.length > 0) {
+      nismGrants[cert] = {
+        active: true,
+        expiresAt: directExpiry,
+        viaBundle: false
+      };
+    }
+  }
+
+  return {
+    catPaid,
+    catExpiry,
+    nismBundleActive,
+    nismBundleExpiry,
+    nismGrants
+  };
+}
+
 async function getAuthHeaders(): Promise<HeadersInit> {
   const { data: { session } } = await supabase.auth.getSession();
   const token = session?.access_token;
@@ -73,16 +191,156 @@ export async function fetchPlans(): Promise<{ cat: PlanItem[]; nism: PlanItem[] 
 
 export async function fetchUserAccess(): Promise<UserAccessResponse | null> {
   try {
-    const headers = await getAuthHeaders();
-    const res = await fetch('/api/access', { headers });
-    const data = await res.json();
-    if (data.ok && data.access) {
-      return data.access;
+    const { data: { session } } = await supabase.auth.getSession();
+    const user = session?.user;
+
+    const defaultFreeMockIds = {
+      catPyqs: ['cat-2024-slot-1', 'cat-2024-slot-2'],
+      nism: {
+        'nism-series-xv': 'nism-ra',
+        'nism-series-va': 'mf-mock-1',
+        'nism-series-xa': 'nism-ia'
+      }
+    };
+
+    if (!user) {
+      return {
+        authenticated: false,
+        catPaid: false,
+        catExpiry: null,
+        sprintTrial: { started: false, active: false, remainingSeconds: 0, expired: false, startedAt: null },
+        practiceUsage: { VARC: 0, DILR: 0, QA: 0, allowance: 10 },
+        nismGrants: {
+          'nism-series-xv': { active: false, expiresAt: null },
+          'nism-series-va': { active: false, expiresAt: null },
+          'nism-series-xa': { active: false, expiresAt: null }
+        },
+        nismBundleActive: false,
+        nismBundleExpiry: null,
+        freeMockIds: defaultFreeMockIds
+      };
     }
+
+    // 1. Query public.access_grants from Supabase for the authenticated user
+    let clientGrants: AccessGrantRecord[] = [];
+    try {
+      const { data: grantsData, error: grantsErr } = await supabase
+        .from('access_grants')
+        .select('*')
+        .eq('user_id', user.id)
+        .eq('is_revoked', false);
+
+      if (grantsData && !grantsErr) {
+        clientGrants = grantsData as AccessGrantRecord[];
+      }
+    } catch (err) {
+      console.warn('[fetchUserAccess] Direct Supabase access_grants query failed:', err);
+    }
+
+    const entitlements = calculateEntitlementsFromGrants(clientGrants);
+
+    // 2. Fetch server-side access state (trial & practice usage) via /api/access
+    let serverAccess: UserAccessResponse | null = null;
+    try {
+      const headers = await getAuthHeaders();
+      const res = await fetch('/api/access', { headers });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ok && data.access) {
+          serverAccess = data.access;
+        }
+      }
+    } catch (err) {
+      console.warn('[fetchUserAccess] Server access API unreachable, using client state:', err);
+    }
+
+    // 3. Fallbacks for trial and practice if server is unreachable
+    let sprintTrial = serverAccess?.sprintTrial;
+    let practiceUsage = serverAccess?.practiceUsage;
+
+    if (!sprintTrial) {
+      try {
+        const { data: trialRow } = await supabase
+          .from('cat_trial_status')
+          .select('trial_started_at')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (trialRow?.trial_started_at) {
+          const startedAt = new Date(trialRow.trial_started_at).getTime();
+          const elapsed = Date.now() - startedAt;
+          const totalTrialMs = 120 * 60 * 60 * 1000;
+          const remainingMs = totalTrialMs - elapsed;
+          sprintTrial = {
+            started: true,
+            active: remainingMs > 0,
+            remainingSeconds: Math.max(0, Math.floor(remainingMs / 1000)),
+            expired: remainingMs <= 0,
+            startedAt: trialRow.trial_started_at
+          };
+        } else {
+          sprintTrial = { started: false, active: false, remainingSeconds: 0, expired: false, startedAt: null };
+        }
+      } catch {
+        sprintTrial = { started: false, active: false, remainingSeconds: 0, expired: false, startedAt: null };
+      }
+    }
+
+    if (!practiceUsage) {
+      try {
+        const { data: usageRows } = await supabase
+          .from('cat_practice_usage')
+          .select('section, question_id')
+          .eq('user_id', user.id);
+
+        const rows = (usageRows || []) as Array<{ section: string; question_id: string }>;
+        const varc = rows.filter((r) => r.section === 'VARC').length;
+        const dilr = rows.filter((r) => r.section === 'DILR').length;
+        const qa = rows.filter((r) => r.section === 'QA').length;
+        practiceUsage = { VARC: varc, DILR: dilr, QA: qa, allowance: 10 };
+      } catch {
+        practiceUsage = { VARC: 0, DILR: 0, QA: 0, allowance: 10 };
+      }
+    }
+
+    // Merge entitlements: either client grant or server grant being active unlocks access
+    const mergedCatPaid = entitlements.catPaid || Boolean(serverAccess?.catPaid);
+    const mergedCatExpiry = entitlements.catPaid ? entitlements.catExpiry : serverAccess?.catExpiry ?? null;
+
+    const mergedBundleActive = entitlements.nismBundleActive || Boolean(serverAccess?.nismBundleActive);
+    const mergedBundleExpiry = entitlements.nismBundleActive
+      ? entitlements.nismBundleExpiry
+      : serverAccess?.nismBundleExpiry ?? null;
+
+    const mergedNismGrants: Record<
+      string,
+      { active: boolean; expiresAt: string | null; viaBundle?: boolean }
+    > = { ...entitlements.nismGrants };
+
+    if (serverAccess?.nismGrants) {
+      for (const cert of Object.keys(mergedNismGrants)) {
+        if (!mergedNismGrants[cert].active && serverAccess.nismGrants[cert]?.active) {
+          mergedNismGrants[cert] = serverAccess.nismGrants[cert];
+        }
+      }
+    }
+
+    return {
+      authenticated: true,
+      userId: user.id,
+      catPaid: mergedCatPaid,
+      catExpiry: mergedCatExpiry,
+      sprintTrial,
+      practiceUsage,
+      nismGrants: mergedNismGrants,
+      nismBundleActive: mergedBundleActive,
+      nismBundleExpiry: mergedBundleExpiry,
+      freeMockIds: serverAccess?.freeMockIds || defaultFreeMockIds
+    };
   } catch (err) {
     console.error('[fetchUserAccess error]:', err);
+    return null;
   }
-  return null;
 }
 
 export async function startDailySprintTrial(): Promise<boolean> {
@@ -103,7 +361,7 @@ export async function startDailySprintTrial(): Promise<boolean> {
 export async function checkPracticeQuestionAllowance(
   section: string,
   questionId: string
-): Promise<{ authorized: boolean; reason?: string; usedCount?: number; maxAllowed?: number }> {
+): Promise<{ authorized: boolean; allowed: boolean; reason?: string; usedCount?: number; maxAllowed?: number }> {
   try {
     const headers = await getAuthHeaders();
     const res = await fetch('/api/content/practice', {
@@ -113,16 +371,17 @@ export async function checkPracticeQuestionAllowance(
     });
     const data = await res.json();
     if (data.ok) {
-      return { authorized: true, usedCount: data.usedCount, maxAllowed: data.maxAllowed };
+      return { authorized: true, allowed: true, usedCount: data.usedCount, maxAllowed: data.maxAllowed };
     }
     return {
       authorized: false,
+      allowed: false,
       reason: data.details?.reason || 'LIMIT_REACHED',
       usedCount: data.details?.usedCount,
       maxAllowed: data.details?.maxAllowed
     };
   } catch {
-    return { authorized: true }; // graceful fallback
+    return { authorized: true, allowed: true }; // graceful fallback
   }
 }
 
@@ -148,9 +407,85 @@ export interface AccountDetails {
 
 export async function fetchAccountDetails(): Promise<AccountDetails | null> {
   try {
-    const headers = await getAuthHeaders();
-    const res = await fetch('/api/account', { headers });
-    return await res.json();
+    const { data: { session } } = await supabase.auth.getSession();
+    const user = session?.user;
+
+    const access = await fetchUserAccess();
+
+    let serverDetails: AccountDetails | null = null;
+    try {
+      const headers = await getAuthHeaders();
+      const res = await fetch('/api/account', { headers });
+      if (res.ok) {
+        serverDetails = await res.json();
+      }
+    } catch (err) {
+      console.warn('[fetchAccountDetails] Server account API unreachable:', err);
+    }
+
+    // Direct grants from Supabase
+    let grantsList: Array<{
+      id?: string;
+      scope: string;
+      startsAt?: string | null;
+      expiresAt?: string | null;
+      isRevoked: boolean;
+      isActive: boolean;
+    }> = [];
+
+    if (user) {
+      try {
+        const { data: dbGrants } = await supabase
+          .from('access_grants')
+          .select('*')
+          .eq('user_id', user.id);
+
+        if (dbGrants && dbGrants.length > 0) {
+          const now = new Date();
+          grantsList = (dbGrants as AccessGrantRecord[]).map((g) => ({
+            id: g.id,
+            scope: g.scope,
+            startsAt: g.starts_at,
+            expiresAt: g.expires_at,
+            isRevoked: g.is_revoked,
+            isActive: isGrantActive(g, now)
+          }));
+        }
+      } catch (err) {
+        console.warn('[fetchAccountDetails] Direct Supabase grants query failed:', err);
+      }
+    }
+
+    const serverGrants = (serverDetails as (AccountDetails & { grants?: typeof grantsList }) | null)?.grants;
+    if (serverGrants && serverGrants.length > 0) {
+      const existingIds = new Set(grantsList.map((g) => g.id));
+      for (const g of serverGrants) {
+        if (!existingIds.has(g.id)) {
+          grantsList.push(g);
+        }
+      }
+    }
+
+    const serverBillingHistory = (serverDetails as (AccountDetails & { billingHistory?: unknown[] }) | null)?.billingHistory;
+
+    return {
+      ok: true,
+      user: user
+        ? {
+            id: user.id,
+            email: user.email || '',
+            fullName:
+              (user.user_metadata?.full_name as string) ||
+              (user.user_metadata?.name as string) ||
+              user.email?.split('@')[0] ||
+              'Aspirant',
+            createdAt: user.created_at
+          }
+        : serverDetails?.user,
+      access: access || serverDetails?.access,
+      grants: grantsList,
+      billingHistory: serverBillingHistory || []
+    } as AccountDetails;
   } catch (err) {
     console.error('[fetchAccountDetails error]:', err);
     return null;

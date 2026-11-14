@@ -126,7 +126,7 @@ export default function CatPyqExamPage() {
       setAccess(data);
       setAccessLoading(false);
     });
-  }, []);
+  }, [user]);
 
   const isFreePaper = paperId === 'cat-2024-slot-1' || paperId === 'cat-2024-slot-2';
   const isUnlocked = isFreePaper || Boolean(access?.catPaid);
